@@ -5,7 +5,7 @@ export const desafios = [
  {id:'carta',titulo:'Leia o documento reservado',pistas:['Inspecione o interior da gaveta aberta.','Procure uma folha de papel.','Colete o documento com E e leia sua descrição no inventário.']},
  {id:'cofre',titulo:'Decifre o cofre',pistas:['A carta menciona uma hora.','Observe os ponteiros do relógio.','Digite 0900 no cofre.']},
  {id:'chave-saida',titulo:'Recupere a chave da saída',pistas:['O cofre guarda um objeto.','Olhe dentro do cofre aberto.','Mire na chave e pressione E.']},
- {id:'saida',titulo:'Escape do escritório',pistas:['Use a chave encontrada no cofre.','Selecione a chave da saída no inventário.','Pressione E na porta e, após abrir, pressione E novamente na saída.']}
+ {id:'saida',titulo:'Investigue os outros ambientes',pistas:['O escritório é apenas uma parte da mansão.','Explore o hall e as salas acessíveis.','Os demais mecanismos serão adicionados na próxima etapa.']}
 ];
 export class Enigmas {
  constructor(){this.reiniciar();}
