@@ -1,6 +1,21 @@
 export class Fisica {
- constructor(){this.colisores=[];this.raio=.24;}
- registrar(x,z,largura,profundidade){const colisor={minX:x-largura/2,maxX:x+largura/2,minZ:z-profundidade/2,maxZ:z+profundidade/2};this.colisores.push(colisor);return colisor;}
- livre(x,z){return !this.colisores.some(c=>{if(c.ativo===false)return false;const px=Math.max(c.minX,Math.min(x,c.maxX)),pz=Math.max(c.minZ,Math.min(z,c.maxZ));return (x-px)**2+(z-pz)**2<this.raio**2;});}
- mover(posicao,dx,dz){const passos=Math.max(1,Math.ceil(Math.hypot(dx,dz)/.08));for(let i=0;i<passos;i++){const x=posicao.x+dx/passos,z=posicao.z+dz/passos;if(this.livre(x,posicao.z))posicao.x=x;if(this.livre(posicao.x,z))posicao.z=z;}}
+ constructor(){this.colisores=[];this.raio=.24;this.pisos=[];this.rampas=[];this.nivel=0;}
+ registrar(x,z,largura,profundidade,minY=0,maxY=3.2){const c={minX:x-largura/2,maxX:x+largura/2,minZ:z-profundidade/2,maxZ:z+profundidade/2,minY,maxY};this.colisores.push(c);return c;}
+ registrarPiso(x,z,l,p,y){this.pisos.push({x,z,l,p,y});}
+ registrarRampa(x,l,inicio,fim,h){this.rampas.push({x,l,inicio,fim,h});}
+ suporte(x,z,atual=this.nivel){const op=[0];for(const p of this.pisos)if(Math.abs(x-p.x)<=p.l/2&&Math.abs(z-p.z)<=p.p/2&&Math.abs(p.y-atual)<=.32)op.push(p.y);for(const r of this.rampas)if(Math.abs(x-r.x)<=r.l/2&&z<=r.inicio&&z>=r.fim){const y=r.h*(r.inicio-z)/(r.inicio-r.fim);if(Math.abs(y-atual)<=.32)op.push(y);}return Math.max(...op);}
+ toca(colisor,x,z){
+  const {folha}=colisor;
+  if(folha){
+   const dx=x-folha.x,dz=z-folha.z;
+   const longitudinal=Math.max(0,Math.abs(dx*folha.c-dz*folha.s)-folha.largura/2);
+   const lateral=Math.max(0,Math.abs(dx*folha.s+dz*folha.c)-.085);
+   return longitudinal**2+lateral**2<this.raio**2;
+  }
+  const px=Math.max(colisor.minX,Math.min(x,colisor.maxX));
+  const pz=Math.max(colisor.minZ,Math.min(z,colisor.maxZ));
+  return (x-px)**2+(z-pz)**2<this.raio**2;
+ }
+ livre(x,z,y=this.nivel){return !this.colisores.some(c=>c.ativo!==false&&y<c.maxY-.02&&y+1.65>c.minY&&this.toca(c,x,z));}
+ mover(posicao,dx,dz){const passos=Math.max(1,Math.ceil(Math.hypot(dx,dz)/.055));const tentar=(x,z)=>{const y=this.suporte(x,z);if(Math.abs(y-this.nivel)>.32||!this.livre(x,z,y))return;posicao.x=x;posicao.z=z;this.nivel=y;};for(let i=0;i<passos;i++){tentar(posicao.x+dx/passos,posicao.z);tentar(posicao.x,posicao.z+dz/passos);}}
 }

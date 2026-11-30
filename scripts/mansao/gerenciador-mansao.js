@@ -1,37 +1,139 @@
 import * as THREE from 'three';
-import {decorarMansao, criarPapelEnvelhecido} from './decoracao/ambientes.js';
-export function construirMansao(cena,fisica,grupo){
- const madeira=grupo.getObjectByName('porta-saida').material, piso=grupo.getObjectByName('piso').material;
- const mat=(color,roughness=.8,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
- const nogueira=mat(0x352218), moldura=mat(0x62452b), ouro=mat(0x967341,.42,.65), pedra=mat(0x69635a), teto=mat(0x77736a), vinho=mat(0x482128), couro=mat(0x3b2923,.6), ferro=mat(0x252727,.5,.55), papel=mat(0xb8a27b);
- const inicioMansao=grupo.children.length;
- const parede=new THREE.MeshStandardMaterial({map:criarPapelEnvelhecido(),roughness:.94,bumpScale:.015});parede.bumpMap=parede.map;
- const caixa=(nome,x,y,z,l,a,p,material,col=false)=>{const materialLocal=material===parede?parede.clone():material;if(material===parede){materialLocal.map=parede.map.clone();materialLocal.map.repeat.set(Math.max(.5,Math.max(l,p)/1.8),Math.max(.5,a/1.8));materialLocal.map.needsUpdate=true;materialLocal.bumpMap=materialLocal.map;}const o=new THREE.Mesh(new THREE.BoxGeometry(l,a,p),materialLocal);o.name=nome;o.position.set(x,y,z);o.receiveShadow=true;o.castShadow=true;grupo.add(o);if(col)fisica.registrar(x,z,l,p);return o;};
- const cil=(x,y,z,r1,r2,h,m)=>{const o=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,16),m);o.position.set(x,y,z);o.castShadow=true;grupo.add(o);return o;};
- const linha=(a,b,r,m)=>{const v=new THREE.Vector3(...b).sub(new THREE.Vector3(...a));const o=cil((a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2,r,r,v.length(),m);o.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),v.normalize());return o;};
- const paredeZ=(x,z,l,h=3.4)=>{caixa('parede-mansao',x,h/2,z,l,h,.18,parede,true);for(const y of [.12,1.05,h-.15])caixa('friso',x,y,z,l,.12,.24,nogueira);caixa('lambril',x,.54,z,l,.85,.22,madeira);};
- const paredeX=(x,z,l,h=3.4)=>{caixa('parede-mansao',x,h/2,z,.18,h,l,parede,true);for(const y of [.12,1.05,h-.15])caixa('friso',x,y,z,.24,.12,l,nogueira);caixa('lambril',x,.54,z,.22,.85,l,madeira);};
- const luz=(x,y,z,cor,pot)=>{const l=new THREE.PointLight(cor,pot,12,2);l.position.set(x,y,z);grupo.add(l);};
- const chama=new THREE.MeshBasicMaterial({color:0xffd7a0});
- const lustre=(x,z,h)=>{linha([x,h,z],[x,h-1,z],.025,ferro);cil(x,h-1.02,z,.26,.16,.14,ouro);for(let i=0;i<8;i++){const a=i*Math.PI/4,xx=x+Math.cos(a)*.65,zz=z+Math.sin(a)*.65;linha([x,h-1.05,z],[xx,h-1.22,zz],.035,ouro);cil(xx,h-1.12,zz,.07,.1,.1,ouro);cil(xx,h-.98,zz,.035,.035,.2,papel);cil(xx,h-.85,zz,.012,.035,.09,chama);}luz(x,h-.9,z,0xffbc86,22);};
- const molduraPorta=(x,z,lado)=>{for(const dz of [-.77,.77]){caixa('batente',x,1.23,z+dz,.32,2.46,.16,nogueira);caixa('friso-porta',x-lado*.18,1.23,z+dz,.07,2.46,.055,ouro);}caixa('verga-ornamental',x,2.48,z,.34,.23,1.7,nogueira);caixa('cornija',x,2.65,z,.42,.12,1.9,moldura);};
- const porta=(x,z,lado,aviso)=>{const o=caixa('acesso-bloqueado',x,1.18,z,.15,2.36,1.4,madeira,true);o.userData.avisoMansao=aviso;for(const y of [.65,1.75]){const p=caixa('painel-porta',x-lado*.09,y,z,.045,.86,1.05,nogueira);p.userData.avisoMansao=aviso;for(const dz of [-.52,.52]){const f=caixa('moldura-porta',x-lado*.12,y,z+dz,.045,.92,.055,moldura);f.userData.avisoMansao=aviso;}}const m=cil(x-lado*.16,1.08,z+.48,.055,.055,.1,ouro);m.rotation.z=Math.PI/2;m.userData.avisoMansao=aviso;return o;};
- const mesa=(x,z,l,p)=>{caixa('mesa',x,.83,z,l,.13,p,madeira,true);caixa('saia-mesa',x,.69,z,l-.15,.18,p-.15,nogueira);for(const dx of [-1,1])for(const dz of [-1,1])cil(x+dx*(l/2-.15),.34,z+dz*(p/2-.15),.075,.055,.68,moldura);};
- const cadeira=(x,z,rot=0)=>{const a=grupo.children.length;caixa('assento',x,.48,z,.48,.12,.48,vinho,true);caixa('encosto',x,.87,z+.22,.48,.7,.09,madeira);for(const dx of [-.19,.19])for(const dz of [-.19,.19])cil(x+dx,.22,z+dz,.035,.025,.44,nogueira);if(rot){for(const o of grupo.children.slice(a)){const dx=o.position.x-x,dz=o.position.z-z;o.position.x=x+dx*Math.cos(rot)+dz*Math.sin(rot);o.position.z=z-dx*Math.sin(rot)+dz*Math.cos(rot);o.rotation.y+=rot;}}};
- const sofa=(x,z)=>{caixa('sofa-base',x,.3,z,2.5,.45,.95,nogueira,true);caixa('sofa-encosto',x,.88,z-.38,2.4,.85,.22,couro);for(const dx of [-.72,0,.72])caixa('almofada',x+dx,.58,z,.68,.22,.74,couro);for(const dx of [-1.15,1.15]){caixa('braco-sofa',x+dx,.7,z,.24,.5,.95,couro);const r=cil(x+dx,.96,z,.12,.12,.95,couro);r.rotation.x=Math.PI/2;}for(let i=0;i<9;i++)cil(x-1+i*.25,.95,z-.25,.025,.025,.04,ouro).rotation.x=Math.PI/2;};
- // Hall alto, com portas nas paredes, sem placas comerciais nem obstáculos soltos.
- caixa('piso-hall',0,-.08,10,8,.16,14,piso);caixa('teto-hall',0,6.18,10,8,.16,14,teto);
- paredeZ(-2.3,3.12,3.4,6.1);paredeZ(2.3,3.12,3.4,6.1);caixa('parede-acima-escritorio',0,4.22,3.12,1.2,3.9,.18,parede);paredeZ(0,17.08,8.2,6.1);
- for(const lado of [-1,1]){caixa('parede-alta',lado*4.08,4.78,10,.18,2.7,14,parede);for(const z of [3.35,10,16.65]){caixa('pilastra',lado*3.83,3,z,.32,6,.48,nogueira);for(const y of [.2,3.4,5.85])caixa('capitel',lado*3.8,y,z,.45,.22,.65,moldura);}}
- const salas=[{nome:'Sala de estar',lado:-1,z:6.5},{nome:'Sala de jantar',lado:1,z:6.5},{nome:'Biblioteca',lado:-1,z:13.5},{nome:'Sala de música',lado:1,z:13.5}],portoes=[];
- for(const s of salas){const x=s.lado*7.5;caixa('piso-'+s.nome,x,-.08,s.z,7,.16,7,piso);caixa('teto-'+s.nome,x,3.48,s.z,7,.16,7,teto);paredeX(s.lado*11.08,s.z,7);paredeZ(x,s.z-3.5,7);paredeZ(x,s.z+3.5,7);for(const d of [-1,1])paredeX(s.lado*4.08,s.z+d*2.1,2.8);caixa('verga',s.lado*4.08,2.93,s.z,.18,.94,1.4,parede);molduraPorta(s.lado*4.08,s.z,s.lado);lustre(x,s.z,3.4);caixa('tapete',x,.015,s.z,3.2,.025,3.8,vinho);if(s.nome==='Biblioteca'||s.nome==='Sala de música')portoes.push(porta(s.lado*4.08,s.z,s.lado,'Acesso trancado. O mecanismo será revelado durante a investigação.'));if(s.nome==='Sala de estar'){sofa(x,s.z-2.3);mesa(x,s.z+.25,1.5,.8);cadeira(x-2,s.z+1.8,Math.PI/2);caixa('lareira',x, .65,s.z+3.2,2.1,1.3,.5,pedra,true);caixa('boca-lareira',x,.46,s.z+2.92,1.15,.8,.05,ferro);caixa('cornija-lareira',x,1.36,s.z+3.05,2.3,.15,.7,moldura);}if(s.nome==='Sala de jantar'){mesa(x,s.z,1.2,2.5);for(const d of [-1,1])for(const z of [-.8,.8])cadeira(x+d*1.05,s.z+z,d*Math.PI/2);for(const z of [-.85,0,.85]){cil(x,.97,s.z+z,.12,.12,.025,ouro);cil(x,1.15,s.z+z,.035,.035,.35,papel);}}}
- lustre(0,7,6.1);lustre(0,12.7,6.1);luz(0,2.8,4,0xffbd83,8);luz(0,3.5,15,0x91a9dd,18);
- caixa('passadeira',0,.018,10,1.65,.03,12.4,vinho);for(const x of [-.76,.76])caixa('borda-passadeira',x,.04,10,.035,.012,12.4,ouro);
- const entrada=caixa('entrada-principal',0,1.55,16.91,2.7,3.1,.18,madeira);entrada.userData.avisoMansao='A entrada não cede. Há algo mantendo a mansão fechada.';for(const x of [-1.44,0,1.44]){const o=caixa('moldura-entrada',x,1.55,16.78,.16,3.1,.16,nogueira);o.userData.avisoMansao=entrada.userData.avisoMansao;}for(const x of [-.68,.68])for(const y of [.8,2.1]){const o=caixa('painel-entrada',x,y,16.78,1.1,1.05,.08,nogueira);o.userData.avisoMansao=entrada.userData.avisoMansao;}
- // Escada lateral cenográfica: mantém livre o caminho central e o acesso à biblioteca.
- const sx=-2.65;for(let i=0;i<14;i++){const z=15.95-i*.25,h=(i+1)*.19;caixa('degrau',sx,h/2,z,1.35,h,.27,madeira);caixa('nariz-degrau',sx,h,z-.12,1.43,.06,.07,moldura);for(const x of [sx-.66,sx+.66])cil(x,h+.45,z,.025,.045,.9,nogueira);}for(const x of [sx-.66,sx+.66])linha([x,1.09,15.95],[x,3.56,12.7],.065,moldura);fisica.registrar(sx,14.32,1.5,3.6);const grade=caixa('grade-escada',sx,.8,16.12,1.42,1.6,.08,ferro);grade.visible=false;for(let i=0;i<8;i++){const o=cil(sx-.62+i*.18,.75,16.12,.025,.025,1.5,ferro);o.userData.avisoMansao='A escadaria está interditada.';}linha([sx-.7,1.5,16.12],[sx+.7,1.5,16.12],.035,ferro);
- decorarMansao(grupo,fisica,{caixa,cil,linha,mesa,cadeira,sofa,luz,mat,madeira,nogueira,moldura,ouro,pedra,vinho,papel,ferro});
- // Isolar a decoração e as portas da mansão dos nomes usados pelo escritório.
- for(const objeto of grupo.children.slice(inicioMansao)){objeto.name='mansao:'+objeto.name;}
- return {salas,portoes};
+import {bancada, compactarCenario} from './terreo/cenografia.js';
+import {criarMateriais} from './terreo/materiais.js';
+import {construirSala, ligacoesTerreo, salas} from './terreo/planta.js';
+import {decorarComodo} from './terreo/comodos.js';
+import {construirGaleria} from './terreo/estrutura-superior.js';
+
+// Luzes compartilhadas para manter o mesmo conjunto de shaders ao circular.
+const iluminacao = {
+ hall: [[0,4.56,11.41,132],[.14,2.72,6.3,48],[-3.66,4.91,13.22,97],[.2,4.44,11.48,112,[-1.23,.3,12.1]]],
+ estar: [[-7.5,2.71,6.54,66],[-7.5,.59,9.32,24],[-8.94,2.26,3.28,43],[-7.38,2.81,6.85,70,[-7.77,0,7.45]]],
+ jantar: [[7.5,2.74,6.49,80],[7.43,1.3,6.5,13],[8.95,2.22,9.67,65],[7.58,2.81,6.47,84,[7.5,.73,6.54]]],
+ cozinha: [[14.5,2.86,7.17,56],[14.51,1.59,3.95,32],[16.62,2.12,3.33,54],[14.5,2.95,7.34,62,[14.5,.69,7.77]]],
+ despensa: [[21.6,2.62,6.56,39],[21.58,1.26,6.63,12],[23.9,2.63,9.5,0],[21.58,2.75,6.23,56,[21.3,.61,6.63]]],
+ biblioteca: [[-7.53,2.78,13.29,64],[-8.12,1.26,12.36,17],[-8.37,2.24,16.69,54],[-7.74,2.81,13.27,56,[-7.54,.69,12.62]]],
+ musica: [[14.8,2.78,14.06,55],[12.25,2.08,14.68,23],[14.72,2.23,16.68,62],[15.25,2.9,13.76,56,[15.02,.67,13.65]]],
+ jogos: [[-14.19,2.39,6.5,58],[-16.5,1.79,8.64,17],[-14.03,2.32,9.64,61],[-14.22,2.44,6.51,59,[-14.22,.82,6.51]]],
+ lavabo: [[-21.53,2.64,7.89,37],[-22.51,2.32,9.45,17],[-24.59,2.18,6.06,36],[-21.58,2.57,8.24,34,[-21.55,.76,9.25]]],
+ jardim: [[9.14,1.39,11.2,26],[5.4,1.37,15.36,26],[9.38,3.82,15.12,126],[9.35,3.75,15.25,104,[7.5,.24,13.6]]],
+ escritorio: [[.72,1.27,-1.35,14],[-1.68,2.78,1.57,36],[1.91,2.34,-2.63,49],[.69,2.93,.14,63,[0,.82,-1.13]]]
+};
+
+const vizinhos = Object.fromEntries([...salas.map(s=>s.id),'escritorio'].map(id=>[id,[]]));
+for(const [a,b] of ligacoesTerreo) { vizinhos[a].push(b); vizinhos[b].push(a); }
+
+function criarPoeira(cena) {
+ const posicoes=new Float32Array(52*3);
+ for(let i=0;i<52;i++) {
+  posicoes[i*3]=Math.sin(i*93.7)*2.2;
+  posicoes[i*3+1]=.46+(i*17%53)*.052;
+  posicoes[i*3+2]=Math.cos(i*37.3)*2.2;
+ }
+ const geo=new THREE.BufferGeometry();
+ geo.setAttribute('position',new THREE.BufferAttribute(posicoes,3));
+ const material=new THREE.ShaderMaterial({
+  uniforms:{tempo:{value:0}},
+  vertexShader:`
+   uniform float tempo;
+   varying float brilho;
+   void main() {
+    vec3 p = position;
+    p.x += sin(tempo * .23 + p.y * 3.) * .21;
+    p.y += cos(tempo * .19 + p.z * 2.) * .18;
+    vec4 vista = modelViewMatrix * vec4(p, 1.);
+    gl_Position = projectionMatrix * vista;
+    gl_PointSize = clamp(4. / -vista.z, 1., 3.);
+    brilho = .015 + .11 * smoothstep(.1, 1., sin(p.x * 2. + tempo * .33));
+   }
+  `,
+  fragmentShader:`
+   varying float brilho;
+   void main() {
+    float borda = 1. - smoothstep(.08, .5, length(gl_PointCoord - .5));
+    gl_FragColor = vec4(.91,.79,.62,brilho * borda);
+   }
+  `,
+  transparent:true, depthWrite:false, blending:THREE.AdditiveBlending
+ });
+ const pontos=new THREE.Points(geo,material);
+ pontos.name='poeira em suspensão';
+ cena.add(pontos);
+ return pontos;
+}
+
+function criarIluminacao(cena, comodos) {
+ const poeira=criarPoeira(cena);
+ const ambiente=new THREE.HemisphereLight(0x93a2c6,0x614630,.26);
+ const luzes=[0xffbd82,0xff9b52,0x729fff].map((cor,i)=>new THREE.PointLight(cor,0,i===0?9:6,2));
+ const apoio=new THREE.PointLight(0xffb77b,0,6,2);
+ const foco=new THREE.SpotLight(0xffc892,0,12,.76,.63,2);
+ foco.castShadow=true;
+ foco.shadow.mapSize.set(1024,1024);
+ foco.shadow.camera.near=.19;
+ foco.shadow.bias=-.00025;
+ foco.shadow.normalBias=.022;
+ foco.shadow.autoUpdate=false;
+ cena.add(ambiente,...luzes,apoio,foco,foco.target);
+ let anterior, ultimaSombra=-Infinity;
+ return (posicao, tempo, animacao=false) => {
+  const {x,z}=posicao;
+  const atual=z>17?'hall':salas.find(s=>Math.abs(x-s.x)<=(s.l??7)/2 && Math.abs(z-s.z)<=(s.p??7)/2)?.id ?? 'escritorio';
+  const mudou=atual!==anterior;
+  anterior=atual;
+  const dados=iluminacao[atual];
+  poeira.material.uniforms.tempo.value=tempo*.001;
+  luzes[1].intensity=dados[1][3]*(.46 + .026*Math.sin(tempo*.008) + .017*Math.sin(tempo*.021));
+  const proximo=vizinhos[atual].filter(id=>id!=='jardim').reduce((melhor,id)=>{
+   const [lx,,lz]=iluminacao[id][0];
+   const distancia=(lx-x)**2+(lz-z)**2;
+   return distancia<melhor.distancia?{id,distancia}:melhor;
+  },{distancia:Infinity});
+  if(proximo.id){
+   const [lx,ly,lz,potencia]=iluminacao[proximo.id][0];
+   apoio.position.set(lx,ly,lz);
+   apoio.intensity=potencia*.26;
+  }
+  if(mudou || (animacao && tempo-ultimaSombra>80) || tempo-ultimaSombra>850) {
+   ultimaSombra=tempo;
+   foco.shadow.needsUpdate=true;
+  }
+  if(!mudou)return;
+  poeira.position.set(dados[0][0],atual==='hall'?.88:0,dados[0][2]);
+  const visiveis = new Set([atual,...vizinhos[atual]]);
+  for(const id of vizinhos[atual]) for(const vizinho of vizinhos[id]) visiveis.add(vizinho);
+  for(const [id,comodo] of comodos) comodo.visible=visiveis.has(id);
+  luzes.forEach((luz,i)=>{
+   const [x,y,z,potencia]=dados[i];
+   luz.position.set(x,y,z); luz.intensity=potencia*[.37,.46,.48][i];
+  });
+  const [fx,fy,fz,potencia,alvo]=dados[3];
+  foco.position.set(fx,fy,fz);
+  foco.target.position.set(...alvo);
+  foco.intensity=potencia*.40;
+  foco.color.setHex(atual==='jardim'?0x98c7fd:0xffd0a0);
+ };
+}
+
+export function construirMansao(cena,fisica,grupo,mecanismos) {
+ const material=criarMateriais();
+ material.cortina=material.veludo.clone();
+ const mansao = new THREE.Group();
+ const comodos = new Map();
+ mansao.name = 'mansão · térreo';
+ grupo.add(mansao);
+ for(const sala of salas){
+  const comodo = new THREE.Group();
+  comodo.name = sala.nome;
+  comodos.set(sala.id,comodo);
+  mansao.add(comodo);
+  const h=bancada(comodo,fisica,material,mecanismos);
+  construirSala(h,sala);
+  const deslocamento = sala.id==='jardim' ? -7 : sala.id==='musica' ? 7 : 0;
+  const decoracao = deslocamento ? h.sub('decoração',deslocamento,0,0).grupo : comodo;
+  decorarComodo[sala.id](deslocamento ? bancada(decoracao,fisica,material,mecanismos,deslocamento) : h);
+  if(sala.id==='hall') construirGaleria(h,fisica);
+  compactarCenario(comodo);
+ }
+ return criarIluminacao(cena,comodos);
 }
