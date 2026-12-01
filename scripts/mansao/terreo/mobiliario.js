@@ -1,13 +1,57 @@
+import * as THREE from 'three';
+
 export function vela(h, x, y, z, altura = .25) {
  const {m} = h;
  h.torno(x,y,z,[[0,0],[.11,0],[.11,.018],[.064,.035],[.04,.06],[.028,.12],[.058,.155],[.058,.171]],m.ouro);
  h.cil(x,y+.165+altura/2,z,.032,.038,altura,m.marfim);
  const fogo = h.bola(x,y+.194+altura,z,.037,m.chama,.49,1.43,.49);
  fogo.castShadow = false;
+ for(let i=0;i<3;i++){
+  const a=i*2.4;
+  h.linha([x+Math.cos(a)*.031,y+.16+altura,z+Math.sin(a)*.031],
+   [x+Math.cos(a)*.034,y+.14+altura-(i%2)*.034,z+Math.sin(a)*.034],.006,m.marfim);
+ }
+}
+
+export function candelabro(h,x,y,z){
+ const {m}=h;
+ h.torno(x,y,z,[[0,0],[.13,0],[.14,.025],[.08,.06],[.037,.11],[.03,.25],[.07,.28],[.035,.31]],m.ouro);
+ for(const lado of [-1,1]){
+  h.tubo([[x,y+.19,z],[x+lado*.12,y+.15,z],[x+lado*.24,y+.27,z]],.018,m.ouro);
+  vela(h,x+lado*.24,y+.26,z,.19);
+ }
+ vela(h,x,y+.3,z,.24);
+}
+
+export function luminaria(h,x,y,z){
+ const {m}=h;
+ h.torno(x,y,z,[[0,0],[.16,0],[.18,.025],[.12,.06],[.04,.09],[.035,.26],[.09,.29],[.035,.36]],m.ouro);
+ const tecido=m.pano.clone();tecido.side=THREE.DoubleSide;
+ tecido.emissive=new THREE.Color(0xad6a27);tecido.emissiveIntensity=.27;
+ const pos=[],uv=[],indices=[];
+ for(let i=0;i<=48;i++){
+  const a=i*Math.PI/24,dobra=1+(i%2)*.026;
+  for(const [r,yy] of [[.24,.35],[.115,.65]]){
+   pos.push(x+Math.cos(a)*r*dobra,y+yy,z+Math.sin(a)*r*dobra);uv.push(i/48,yy);
+  }
+  if(i){const k=i*2;indices.push(k-2,k-1,k,k-1,k+1,k);}
+ }
+ const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+ g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(indices);g.computeVertexNormals();
+ h.malha('cúpula de linho pregueado',g,tecido,0,0,0);
+ for(const [r,yy] of [[.24,.35],[.115,.65]]) h.torus(x,y+yy,z,r,.009,m.ouro).rotation.x=Math.PI/2;
+}
+
+export function volumeDeitado(h,x,y,z,indice=0){
+ const capa=[h.m.couro,h.m.vinho,h.m.verde][indice%3];
+ h.caixa('páginas amareladas',x,y+.032,z,.3,.047,.22,h.m.papel,.008);
+ for(const yy of [y+.006,y+.061])h.caixa('capa desgastada',x,yy,z,.33,.012,.24,capa,.007);
+ h.caixa('lombada de couro',x-.16,y+.033,z,.024,.06,.24,capa,.008);
 }
 
 export function lustre(h, x, y, z, r = .6, queda = .74) {
  const {m} = h, centro = y-queda;
+ h.linha([x,y-.07,z],[x,y+.14,z],.023,m.ferro);
  h.cil(x,y-.05,z,.19,.25,.1,m.ouro);
  for (let i = 0; i < Math.floor(queda/.086); i++) {
   const elo = h.torus(x,y-.112-i*.079,z,.041,.012,m.ferro);
@@ -50,6 +94,8 @@ export function assento(h,x,z,l=1,rot=0,material=h.m.veludo) {
  h.colisor(x,z,l,p,1.2,rot);
  t.caixa('base do estofado',0,.32,0,l,.31,p,m.nogueira,.08);
  t.caixa('encosto arredondado',0,.94,-.32,l,.87,.23,material,.10);
+ t.tubo([[-l/2+.04,1.22,-.33],[-l*.24,1.39,-.33],[0,1.42,-.33],[l*.24,1.39,-.33],[l/2-.04,1.22,-.33]],.036,m.nogueira);
+ for(const lado of [-1,1])t.bola(lado*(l/2-.04),1.27,-.33,.058,m.moldura,.72,1,.72);
  t.caixa('rodameio entalhado',0,.29,.417,l-.14,.055,.051,m.moldura,.015);
  const n=l>1.2?3:1;
  for(let i=0;i<n;i++) {
@@ -127,25 +173,39 @@ export function jarra(h,x,y,z,r=.12,altura=.28,mat=h.m.ceramica) {
 }
 
 export function planta(h,x,y,z,altura=.8,flor=false) {
- const {m}=h;
- const r=altura*.22, p=altura*.34;
- h.torno(x,y,z,[[0,0],[r*.67,0],[r*.83,p*.16],[r,p*.84],[r*1.08,p*.86],[r*1.08,p],[r*.9,p]],m.barro);
- h.cil(x,y+p*.9,z,r*.9,r*.87,p*.1,m.escuro);
- for(let i=0;i<13;i++){
+ const {m}=h, r=altura*.17, vaso=altura*.3;
+ h.torno(x,y,z,[[0,0],[r*.67,0],[r*.83,vaso*.16],[r,vaso*.84],[r*1.08,vaso*.86],
+  [r*1.08,vaso],[r*.9,vaso]],m.barro);
+ h.cil(x,y+vaso*.91,z,r*.89,r*.87,vaso*.1,m.escuro);
+ const folha=new THREE.Shape();
+ folha.moveTo(0,0);folha.bezierCurveTo(-.28,.24,-.21,.72,0,1);
+ folha.bezierCurveTo(.22,.68,.25,.22,0,0);
+ const geometria=new THREE.ShapeGeometry(folha,8);
+ const vertices=geometria.attributes.position;
+ for(let i=0;i<vertices.count;i++){
+  const x=vertices.getX(i),y=vertices.getY(i);
+  vertices.setZ(i,Math.sin(y*Math.PI)*.11*(1-Math.min(1,Math.abs(x)*3)));
+ }
+ geometria.computeVertexNormals();
+ for(let i=0;i<11;i++){
   const a=i*2.39996, dx=Math.cos(a), dz=Math.sin(a);
-  const yy=y+altura*(.61+(i*7%12)*.035), rr=altura*(.13+.023*(i*5%9));
-  h.linha([x,y+p,z],[x+dx*rr,yy,z+dz*rr],altura*.008,m.folhas[0]);
-  for(let j=0;j<4;j++){
-   const t=.43+j*.16, d=j%2===0?1:-1;
-   const folha=h.bola(x+dx*rr*t-d*dz*.028, y+p+(yy-y-p)*t,z+dz*rr*t+d*dx*.028,
-    altura*.092,m.folhas[(i+j)%3],.53,.18,1);
-   folha.rotation.set(.34*d,-a,.45);
+  const comprimento=altura*(.24+(i%4)*.038);
+  const yy=y+vaso+altura*(.19+(i*7%9)*.043);
+  const xx=x+dx*comprimento*.7,zz=z+dz*comprimento*.7;
+  h.tubo([[x,y+vaso,z],[x+dx*comprimento*.36,yy-.11, z+dz*comprimento*.36],[xx,yy,zz]],altura*.007,m.folhas[0]);
+  for(const lado of [-1,1]){
+   const material=m.folhas[(i+(lado+1)/2)%3];
+   material.side=THREE.DoubleSide;
+   const o=h.malha('folha lanceolada',geometria.clone(),material,xx,yy,zz);
+   o.rotation.set(-.75-lado*.28,-a+lado*.5, lado*.48);
+   o.scale.setScalar(comprimento*(flor?.8:1.3));
   }
-  if(flor)for(let j=0;j<5;j++){
+  if(flor && i%3===0)for(let j=0;j<5;j++){
    const b=j*Math.PI*.4;
-   h.bola(x+dx*rr+Math.cos(b)*.025,yy,z+dz*rr+Math.sin(b)*.025,.035,i%2?m.veludo:m.marfim,1,.67,1);
+   h.bola(xx+Math.cos(b)*.033,yy+.017,zz+Math.sin(b)*.033,.037,m.vinho,1,.37,.67);
   }
  }
+ geometria.dispose();
 }
 
 export function globo(h,x,y,z,r=.24) {

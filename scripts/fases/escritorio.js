@@ -1,8 +1,9 @@
 import * as THREE from "three";
 import { bancada, compactarCenario } from '../mansao/terreo/cenografia.js';
-import { criarMateriais, materialPBR, texturaTerreo } from '../mansao/terreo/materiais.js';
+import { criarMateriais, materialParede, texturaTerreo } from '../mansao/terreo/materiais.js';
+import { envelhecerSala } from '../mansao/terreo/desgaste.js';
 import { janela, painel } from '../mansao/terreo/planta.js';
-import { estante, pe, planta, vela } from '../mansao/terreo/mobiliario.js';
+import { estante, pe, planta, vela, volumeDeitado } from '../mansao/terreo/mobiliario.js';
 
 function texturaDocumento() {
   const c = document.createElement('canvas');
@@ -54,7 +55,7 @@ export function construirEscritorio(cena, fisica) {
   const m = criarMateriais();
   m.cortina = m.veludo.clone();
   const { madeira, teto, papel, tapete, nogueira: escura, ferro: metal, ouro: latão } = m;
-  const parede = materialPBR('Plaster001', 0x786755, 3, 2);
+  const parede = materialParede(0x786755, 3, 2);
   const material = (color, metalness = 0, roughness = .8) =>
     new THREE.MeshStandardMaterial({ color, metalness, roughness });
   const grupo = new THREE.Group();
@@ -102,10 +103,14 @@ export function construirEscritorio(cena, fisica) {
     caixa("rodape", x, 0.08, 2.97, 3.42, 0.16, 0.07, escura);
   for (const x of [-3.97, 3.97])
     caixa("rodape", x, 0.08, 0, 0.07, 0.16, 6, escura);
-  caixa("porta-saida", 0, 1.08, 2.93, 1.02, 2.16, 0.12, madeira);
+  caixa("porta-saida", 0, 1.086, 2.93, 1.02, 2.188, 0.12, madeira);
   for (const x of [-0.58, 0.58])
     caixa("batente", x, 1.13, 2.83, 0.12, 2.26, 0.14, escura);
   caixa("batente-superior", 0, 2.26, 2.83, 1.28, 0.12, 0.14, escura);
+  for(const x of [-.537,.537])
+    caixa('ressalto-porta-escritorio',x,1.13,3.015,.1,2.26,.05,escura);
+  caixa('ressalto-superior-escritorio',0,2.2,3.015,1.18,.1,.05,escura);
+  for(const y of [.28,1.92]) cilindro('dobradica-porta-escritorio',-.51,y,2.85,.022,.135,latão);
   for (const y of [0.55, 1.57])
     caixa("painel-porta", 0, y, 2.85, 0.76, 0.75, 0.05, escura);
   caixa("macaneta", 0.38, 1.03, 2.77, 0.15, 0.045, 0.12, latão);
@@ -295,6 +300,9 @@ export function construirEscritorio(cena, fisica) {
       madeira
     );
   }
+  estante(h, -3.62, -1.93, Math.PI/2, 1.53, 2.69);
+  volumeDeitado(h,2.97,.966,-2.58,1);
+  envelhecerSala(h,{x:0,z:0,l:8,p:6,h:3.2});
   compactarCenario(decoracao);
   return grupo;
 }

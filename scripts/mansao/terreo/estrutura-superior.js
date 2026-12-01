@@ -3,7 +3,7 @@ import {painel, portal} from './planta.js';
 
 export function construirGaleria(h, fisica) {
  const {m, caixa, linha} = h;
- const altura = 3.28, inicio = 15.46, fim = 9.15, passos = 20;
+ const altura = 3.64, inicio = 15.46, fim = 9.15, passos = 23;
  const x = -1.96, largura = 1.58, degrau = (inicio - fim) / passos;
  const lados = [x - largura / 2, x + largura / 2];
  const balaustre = (x,y,z) => {
@@ -33,7 +33,7 @@ export function construirGaleria(h, fisica) {
   h.colisor(xx,(inicio+fim)/2,.115,inicio-fim,altura+1.08);
   pilar(xx,0,inicio); pilar(xx,altura,fim);
  }
- const tras=3.17, prof=fim-tras, centro=(tras+fim)/2;
+ const tras=3, prof=fim-tras, centro=(tras+fim)/2;
  caixa('tablado do mezanino',0,altura-.13,centro,7.85,.26,prof,m.piso);
  caixa('forro apainelado do mezanino',0,altura-.23,centro,7.85,.082,prof,m.madeira);
  for(const z of [4.17,5.55,6.96,8.34])
@@ -48,11 +48,6 @@ export function construirGaleria(h, fisica) {
   h.colisor((a+b)/2,fim,b-a,.13,altura+1.03,0,altura);
  }
  for(const xx of [-3.89,3.89])h.colisor(xx,centro,.15,prof,6.35,0,altura);
- h.colisor(0,tras,7.85,.18,6.35,0,altura);
- for(const xx of [-2.35,2.35]){
-  const fundo=h.sub('acesso superior fechado',xx,altura,3.28);
-  portal(fundo,0,0,0,'Acesso aos andares superiores fechado.',1.17,2.28);
- }
  const suporte=h.sub('arcada sob o mezanino',0,0,8.96);
  for(const xx of [-3.8,3.8]){
   suporte.caixa('coluna de madeira',xx,1.46,0,.24,2.92,.46,m.nogueira,.027);

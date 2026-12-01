@@ -1,0 +1,627 @@
+{
+  "resolucao": [
+    1600,
+    900
+  ],
+  "resultados": [
+    [
+      "oito ambientes",
+      true
+    ],
+    [
+      "energia indisponivel inicialmente",
+      true
+    ],
+    [
+      "sem luz eletrica: hall",
+      true
+    ],
+    [
+      "sem luz eletrica: estar",
+      true
+    ],
+    [
+      "sem luz eletrica: jantar",
+      true
+    ],
+    [
+      "sem luz eletrica: cozinha",
+      true
+    ],
+    [
+      "sem luz eletrica: despensa",
+      true
+    ],
+    [
+      "sem luz eletrica: biblioteca",
+      true
+    ],
+    [
+      "sem luz eletrica: musica",
+      true
+    ],
+    [
+      "sem luz eletrica: jogos",
+      true
+    ],
+    [
+      "sem luz eletrica: lavabo",
+      true
+    ],
+    [
+      "sem luz eletrica: jardim",
+      true
+    ],
+    [
+      "sem luz eletrica: escritorio",
+      true
+    ],
+    [
+      "sem luz eletrica: corredor",
+      true
+    ],
+    [
+      "sem luz eletrica: principal",
+      true
+    ],
+    [
+      "sem luz eletrica: infantil",
+      true
+    ],
+    [
+      "sem luz eletrica: hospedes",
+      true
+    ],
+    [
+      "sem luz eletrica: banheiro",
+      true
+    ],
+    [
+      "sem luz eletrica: particular",
+      true
+    ],
+    [
+      "sem luz eletrica: costura",
+      true
+    ],
+    [
+      "sem luz eletrica: interditado",
+      true
+    ],
+    [
+      "interruptor sem energia",
+      true
+    ],
+    [
+      "inspecao iluminada: hall",
+      true
+    ],
+    [
+      "inspecao iluminada: estar",
+      true
+    ],
+    [
+      "inspecao iluminada: jantar",
+      true
+    ],
+    [
+      "inspecao iluminada: cozinha",
+      true
+    ],
+    [
+      "inspecao iluminada: despensa",
+      true
+    ],
+    [
+      "inspecao iluminada: biblioteca",
+      true
+    ],
+    [
+      "inspecao iluminada: musica",
+      true
+    ],
+    [
+      "inspecao iluminada: jogos",
+      true
+    ],
+    [
+      "inspecao iluminada: lavabo",
+      true
+    ],
+    [
+      "inspecao iluminada: jardim",
+      true
+    ],
+    [
+      "inspecao iluminada: escritorio",
+      true
+    ],
+    [
+      "inspecao iluminada: corredor",
+      true
+    ],
+    [
+      "inspecao iluminada: principal",
+      true
+    ],
+    [
+      "inspecao iluminada: infantil",
+      true
+    ],
+    [
+      "inspecao iluminada: hospedes",
+      true
+    ],
+    [
+      "inspecao iluminada: banheiro",
+      true
+    ],
+    [
+      "inspecao iluminada: particular",
+      true
+    ],
+    [
+      "inspecao iluminada: costura",
+      true
+    ],
+    [
+      "inspecao iluminada: interditado",
+      true
+    ],
+    [
+      "inspecao preserva estado",
+      true
+    ],
+    [
+      "sair da inspecao restaura escuridao",
+      true
+    ],
+    [
+      "restaurar nao acende automaticamente",
+      true
+    ],
+    [
+      "interruptor com energia",
+      true
+    ],
+    [
+      "interruptor preservado apos inspecao",
+      true
+    ],
+    [
+      "serializacao",
+      true
+    ],
+    [
+      "jardim trancado",
+      true
+    ],
+    [
+      "interditado trancado",
+      true
+    ],
+    [
+      "area interditada bloqueia",
+      true
+    ],
+    [
+      "bloqueio do andar nao invade terreo",
+      true
+    ],
+    [
+      "piso: corredor",
+      true
+    ],
+    [
+      "piso: principal",
+      true
+    ],
+    [
+      "passagem pela porta: principal",
+      true
+    ],
+    [
+      "porta: principal",
+      true
+    ],
+    [
+      "porta fechada colide: principal",
+      true
+    ],
+    [
+      "piso: infantil",
+      true
+    ],
+    [
+      "passagem pela porta: infantil",
+      true
+    ],
+    [
+      "porta: infantil",
+      true
+    ],
+    [
+      "porta fechada colide: infantil",
+      true
+    ],
+    [
+      "piso: hospedes",
+      true
+    ],
+    [
+      "passagem pela porta: hospedes",
+      true
+    ],
+    [
+      "porta: hospedes",
+      true
+    ],
+    [
+      "porta fechada colide: hospedes",
+      true
+    ],
+    [
+      "piso: banheiro",
+      true
+    ],
+    [
+      "passagem pela porta: banheiro",
+      true
+    ],
+    [
+      "porta: banheiro",
+      true
+    ],
+    [
+      "porta fechada colide: banheiro",
+      true
+    ],
+    [
+      "piso: particular",
+      true
+    ],
+    [
+      "passagem pela porta: particular",
+      true
+    ],
+    [
+      "porta: particular",
+      true
+    ],
+    [
+      "porta fechada colide: particular",
+      true
+    ],
+    [
+      "piso: costura",
+      true
+    ],
+    [
+      "passagem pela porta: costura",
+      true
+    ],
+    [
+      "porta: costura",
+      true
+    ],
+    [
+      "porta fechada colide: costura",
+      true
+    ],
+    [
+      "piso: interditado",
+      true
+    ],
+    [
+      "passagem pela porta: interditado",
+      true
+    ],
+    [
+      "porta: interditado",
+      true
+    ],
+    [
+      "porta fechada colide: interditado",
+      true
+    ],
+    [
+      "subida pela escada",
+      true
+    ],
+    [
+      "conexao do mezanino",
+      true
+    ],
+    [
+      "descida pela escada",
+      true
+    ],
+    [
+      "quadro revela chave",
+      true
+    ],
+    [
+      "enigma da gaveta",
+      true
+    ],
+    [
+      "cofre inicial preservado",
+      true
+    ],
+    [
+      "lanterna independente da energia",
+      true
+    ],
+    [
+      "espelho superior",
+      true
+    ],
+    [
+      "raycast interruptor: corredor",
+      true
+    ],
+    [
+      "aproximacao interruptor: corredor",
+      true
+    ],
+    [
+      "E sem energia: corredor",
+      true
+    ],
+    [
+      "E com energia: corredor",
+      true
+    ],
+    [
+      "raycast interruptor: principal",
+      true
+    ],
+    [
+      "aproximacao interruptor: principal",
+      true
+    ],
+    [
+      "E sem energia: principal",
+      true
+    ],
+    [
+      "E com energia: principal",
+      true
+    ],
+    [
+      "raycast interruptor: infantil",
+      true
+    ],
+    [
+      "aproximacao interruptor: infantil",
+      true
+    ],
+    [
+      "E sem energia: infantil",
+      true
+    ],
+    [
+      "E com energia: infantil",
+      true
+    ],
+    [
+      "raycast interruptor: hospedes",
+      true
+    ],
+    [
+      "aproximacao interruptor: hospedes",
+      true
+    ],
+    [
+      "E sem energia: hospedes",
+      true
+    ],
+    [
+      "E com energia: hospedes",
+      true
+    ],
+    [
+      "raycast interruptor: banheiro",
+      true
+    ],
+    [
+      "aproximacao interruptor: banheiro",
+      true
+    ],
+    [
+      "E sem energia: banheiro",
+      true
+    ],
+    [
+      "E com energia: banheiro",
+      true
+    ],
+    [
+      "raycast interruptor: particular",
+      true
+    ],
+    [
+      "aproximacao interruptor: particular",
+      true
+    ],
+    [
+      "E sem energia: particular",
+      true
+    ],
+    [
+      "E com energia: particular",
+      true
+    ],
+    [
+      "raycast interruptor: costura",
+      true
+    ],
+    [
+      "aproximacao interruptor: costura",
+      true
+    ],
+    [
+      "E sem energia: costura",
+      true
+    ],
+    [
+      "E com energia: costura",
+      true
+    ],
+    [
+      "raycast interruptor: interditado",
+      true
+    ],
+    [
+      "aproximacao interruptor: interditado",
+      true
+    ],
+    [
+      "E sem energia: interditado",
+      true
+    ],
+    [
+      "E com energia: interditado",
+      true
+    ],
+    [
+      "controle de luz no menu",
+      true
+    ],
+    [
+      "sair do desenvolvimento",
+      true
+    ],
+    [
+      "vedacao superior: principal",
+      true
+    ],
+    [
+      "abertura animada: principal",
+      true
+    ],
+    [
+      "fechamento animado: principal",
+      true
+    ],
+    [
+      "vedacao superior: infantil",
+      true
+    ],
+    [
+      "abertura animada: infantil",
+      true
+    ],
+    [
+      "fechamento animado: infantil",
+      true
+    ],
+    [
+      "vedacao superior: hospedes",
+      true
+    ],
+    [
+      "abertura animada: hospedes",
+      true
+    ],
+    [
+      "fechamento animado: hospedes",
+      true
+    ],
+    [
+      "vedacao superior: banheiro",
+      true
+    ],
+    [
+      "abertura animada: banheiro",
+      true
+    ],
+    [
+      "fechamento animado: banheiro",
+      true
+    ],
+    [
+      "vedacao superior: particular",
+      true
+    ],
+    [
+      "abertura animada: particular",
+      true
+    ],
+    [
+      "fechamento animado: particular",
+      true
+    ],
+    [
+      "vedacao superior: costura",
+      true
+    ],
+    [
+      "abertura animada: costura",
+      true
+    ],
+    [
+      "fechamento animado: costura",
+      true
+    ],
+    [
+      "vedacao superior: interditado",
+      true
+    ],
+    [
+      "abertura animada: interditado",
+      true
+    ],
+    [
+      "fechamento animado: interditado",
+      true
+    ],
+    [
+      "circulacao continua: corredor",
+      true
+    ],
+    [
+      "circulacao continua: principal",
+      true
+    ],
+    [
+      "circulacao continua: infantil",
+      true
+    ],
+    [
+      "circulacao continua: hospedes",
+      true
+    ],
+    [
+      "circulacao continua: banheiro",
+      true
+    ],
+    [
+      "circulacao continua: particular",
+      true
+    ],
+    [
+      "circulacao continua: costura",
+      true
+    ],
+    [
+      "circulacao continua: interditado",
+      true
+    ],
+    [
+      "inspecao protege interruptores",
+      true
+    ],
+    [
+      "reflexo superior renderizado",
+      true
+    ],
+    [
+      "reflexo superior acompanha camera",
+      true
+    ]
+  ],
+  "falhas": [],
+  "erros": [],
+  "recursos": 40
+}

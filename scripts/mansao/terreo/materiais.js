@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import {papelEnvelhecido,tapetePersa} from './desgaste.js';
 
 const base = new URL("../../../recursos/texturas/terreo/", import.meta.url);
 const carregador = new THREE.TextureLoader();
@@ -46,6 +47,14 @@ export function materialPBR(id, color = 0xffffff, u = 1, v = 1, metalness = 0) {
   });
 }
 
+export function materialParede(color,u=1,v=1,padrao=true){
+ const material=materialPBR('Plaster001',color,u,v);
+ material.map=papelEnvelhecido(padrao).clone();
+ material.map.repeat.set(u,v);
+ material.map.needsUpdate=true;
+ return material;
+}
+
 export function criarMateriais() {
   const cor = (color, roughness = 0.7, metalness = 0) =>
     new THREE.MeshStandardMaterial({ color, roughness, metalness });
@@ -68,8 +77,8 @@ export function criarMateriais() {
     pano: materialPBR("Fabric030", 0xb0a18b),
     marfim: cor(0xd3c3a2, 0.4),
     ceramica: cor(0x827a60, 0.45),
-    barro: cor(0x803d2c),
-    folhas: [cor(0x344325), cor(0x4e5a32), cor(0x69764a)],
+    barro: cor(0x66412e, .92),
+    folhas: [cor(0x1d3824), cor(0x355339), cor(0x506a39)],
     escuro: cor(0x1a1715),
     vinho: cor(0x652d36),
     papel: cor(0xb9a382),
@@ -85,7 +94,7 @@ export function criarMateriais() {
     }),
     chama: new THREE.MeshBasicMaterial({ color: 0xffcb77, toneMapped: false }),
     tapete: new THREE.MeshStandardMaterial({
-      map: texturaTerreo("tapete.jpg"),
+      map: tapetePersa(),
       roughness: 0.98,
     }),
   };

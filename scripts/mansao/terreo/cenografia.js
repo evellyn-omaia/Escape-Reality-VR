@@ -10,7 +10,7 @@ const modelos = new Map();
 const cima = new THREE.Vector3(0, 1, 0);
 const retratos = new Map();
 
-export function bancada(grupo, fisica, m, mecanismos = [], deslocamentoX = 0) {
+export function bancada(grupo, fisica, m, mecanismos = [], deslocamentoX = 0, acessos = null, coordenadasLocais = false) {
  const malha = (nome, geo, mat, x, y, z) => {
   const objeto = new THREE.Mesh(geo, mat);
   objeto.name = nome;
@@ -48,9 +48,16 @@ export function bancada(grupo, fisica, m, mecanismos = [], deslocamentoX = 0) {
   local.position.set(x, y, z);
   local.rotation.y = rot;
   grupo.add(local);
-  return bancada(local, fisica, m, mecanismos, deslocamentoX);
+  return bancada(local, fisica, m, mecanismos, deslocamentoX, acessos, coordenadasLocais);
  };
  const colisor = (x, z, l, p, altura = 1.4, rot = 0, baseY = 0) => {
+  if(coordenadasLocais){
+   grupo.updateWorldMatrix(true,false);
+   const centro=new THREE.Vector3(x,baseY,z).applyMatrix4(grupo.matrixWorld);
+   const angulo=new THREE.Euler().setFromRotationMatrix(grupo.matrixWorld).y+rot;
+   const c=Math.abs(Math.cos(angulo)),s=Math.abs(Math.sin(angulo));
+   return fisica.registrar(centro.x,centro.z,c*l+s*p,s*l+c*p,centro.y,centro.y+altura);
+  }
   const c = Math.abs(Math.cos(rot)), s = Math.abs(Math.sin(rot));
   return fisica.registrar(x + deslocamentoX, z, c * l + s * p, s * l + c * p, baseY, altura);
  };
@@ -85,8 +92,13 @@ export function bancada(grupo, fisica, m, mecanismos = [], deslocamentoX = 0) {
   }
   for (const dx of [-l / 2, l / 2]) for (const dy of [-a / 2, a / 2])
    h.bola(dx, dy, .076, .047, m.ouro, 1, 1, .35);
+  for(const lado of [-1,1]){
+   h.tubo([[0,a/2+.025,.068],[lado*.08,a/2+.15,.069],[lado*.19,a/2+.09,.069],
+    [lado*.12,a/2+.038,.069]],.017,m.ouro);
+   for(let i=0;i<3;i++)h.bola(lado*(l/2+.026),a*(.27-i*.27),.079,.025,m.ouro,.6,1.7,.45);
+  }
  };
- return {grupo, m, fisica, mecanismos, malha, caixa, cil, bola, linha, tubo, torno, torus, sub, colisor, modelo, quadro};
+ return {grupo, m, fisica, mecanismos, acessos, malha, caixa, cil, bola, linha, tubo, torno, torus, sub, colisor, modelo, quadro};
 }
 
 // Agrupa malhas opacas por material dentro de cada cômodo, mantendo malhas de interação separadas.
@@ -96,7 +108,7 @@ export function compactarCenario(grupo) {
  const lotes = new Map();
  grupo.traverse(o => {
   if (!o.isMesh || Array.isArray(o.material) || o.material.transparent) return;
-  for(let pai=o; pai && pai!==grupo; pai=pai.parent) if(pai.userData.avisoMansao || pai.userData.mecanismo) return;
+  for(let pai=o; pai && pai!==grupo; pai=pai.parent) if(pai.userData.avisoMansao || pai.userData.interruptor || pai.userData.preparacaoEnigma || pai.userData.mecanismo) return;
   const chave=o.material.id+':'+o.castShadow;
   if (!lotes.has(chave)) lotes.set(chave, []);
   lotes.get(chave).push(o);
@@ -111,6 +123,8 @@ export function compactarCenario(grupo) {
   const geo = mergeGeometries(geometrias);
   geometrias.forEach(g => g.dispose());
   if (!geo) continue;
+  geo.computeBoundingBox();
+  geo.computeBoundingSphere();
   for (const o of objetos) {
    o.removeFromParent();
    o.geometry.dispose();

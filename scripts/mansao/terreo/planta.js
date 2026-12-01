@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import { materialPBR } from "./materiais.js";
+import { materialParede } from "./materiais.js";
 import { Mecanismo } from "../../objetos/mecanismo.js";
 
 export const salas = [
@@ -11,10 +11,11 @@ export const salas = [
     l: 8,
     p: 14,
     h: 6.35,
+    piso: "pedra",
     cor: 0x786755,
   },
   { id: "estar", nome: "Sala de estar", x: -7.5, z: 6.5, cor: 0x8a7665 },
-  { id: "jantar", nome: "Sala de jantar", x: 7.5, z: 6.5, cor: 0x885154 },
+  { id: "jantar", nome: "Sala de jantar", x: 7.5, z: 6.5, cor: 0x857b6d },
   {
     id: "cozinha",
     nome: "Cozinha",
@@ -104,7 +105,7 @@ export function painel(h, x, y, z, l, a, material = h.m.madeira) {
   }
 }
 
-export function portal(h, x, z, rot, fechado, l = 1.45, a = 2.43, rotulo) {
+export function portal(h, x, z, rot, fechado, l = 1.45, a = 2.43, rotulo, ambiente) {
   const p = h.sub("portal de madeira entalhada", x, 0, z, rot);
   const { caixa, m } = p;
   for (const lado of [-1, 1]) {
@@ -121,7 +122,7 @@ export function portal(h, x, z, rot, fechado, l = 1.45, a = 2.43, rotulo) {
       m.moldura
     );
     for (const y of [0.13, a - 0.06])
-      caixa("capitel", dx, y, 0, 0.26, 0.17, 0.37, m.moldura, 0.022);
+      caixa("capitel", dx + lado * (rotulo || ambiente ? .045 : 0), y, 0, 0.26, 0.17, 0.37, m.moldura, 0.022);
   }
   for (const [y, largura, altura, prof] of [
     [a + 0.04, l + 0.29, 0.15, 0.3],
@@ -140,18 +141,28 @@ export function portal(h, x, z, rot, fechado, l = 1.45, a = 2.43, rotulo) {
       0.018
     );
   if (fechado || rotulo) {
-    const largura = l - 0.16;
+    const refinar = !!(rotulo || ambiente);
+    const largura = l - (refinar ? 0.09 : 0.16);
+    const altura = refinar ? a - 0.042 : a - 0.025;
+    if(refinar){
+      for(const lado of [-1,1])
+        caixa('ressalto de fechamento lateral',lado*(l/2-.025),a/2,.0775,.1,a,.05,m.nogueira);
+      caixa('ressalto de fechamento superior',0,a-.035,.0775,l+.05,.1,.05,m.nogueira);
+      for(const y of [.28,a-.31]){
+        p.cil(-largura/2,y,-.08,.022,.022,.135,m.ouro);
+      }
+    }
     const folha = p.sub("folha da porta", 0, 0, 0);
     folha.caixa(
       "painel maciço",
       0,
-      a / 2,
+      refinar ? (a-.058)/2 : a/2,
       0,
       largura,
-      a - 0.025,
+      altura,
       0.105,
       m.nogueira,
-      0.015
+      0
     );
     for (const lado of [-1, 1]) {
       const face = folha.sub(
@@ -176,19 +187,21 @@ export function portal(h, x, z, rot, fechado, l = 1.45, a = 2.43, rotulo) {
       );
       face.bola(lado * largura * 0.38, 1.06, 0.119, 0.046, m.ouro, 1, 0.78, 1);
     }
-    if (fechado) folha.grupo.userData.avisoMansao = fechado;
+    if (fechado && !ambiente) folha.grupo.userData.avisoMansao = fechado;
     else {
       const mecanismo = new Mecanismo(
         p.grupo,
         [folha.grupo.name],
-        [-largura / 2, 0, 0],
+        [-largura / 2, 0, -0.08],
         h.fisica,
         (pivo, t) => {
           pivo.rotation.y = (t * Math.PI) / 2;
         },
         rotulo
       );
-      mecanismo.usarColisaoDaFolha(largura, a);
+      mecanismo.usarColisaoDaFolha(largura, a-.05, .08);
+      mecanismo.acessos=h.acessos;
+      mecanismo.ambiente=ambiente;
       h.mecanismos.push(mecanismo);
     }
   }
@@ -362,7 +375,7 @@ function parede(h, sala, dx, dz) {
   const escritorio = sala.id === "hall" && dz === -1;
   const frente = sala.id === "hall" && dz === 1;
   const material = (l, a) =>
-    materialPBR("Plaster001", sala.cor, Math.max(0.5, l / 2), a / 2);
+    materialParede(sala.cor, Math.max(0.5, l / 2), a / 2, !sala.piso);
   const trecho = (a, b) => lambril(w, a, b, altura, material);
   const colisao = (a, b) => {
     const meio = (a + b) / 2;
@@ -375,6 +388,21 @@ function parede(h, sala, dx, dz) {
       rot
     );
   };
+  if(escritorio){
+    h.caixa('soleira de fechamento do escritório',x,.012,z,1.16,.024,.4,h.m.nogueira);
+    for(const [a,b] of [[-comprimento/2,-.58],[.58,comprimento/2]]){
+      lambril(w,a,b,3.28,material);
+      const meio=(a+b)/2;h.colisor(x+meio,z,b-a,.2,3.28);
+    }
+    w.caixa('verga do escritório',0,2.765,-.045,1.16,1.03,.09,material(1.16,1.03));
+    for(const [a,b] of [[-4,-1.3],[1.3,4]]){
+      w.caixa('parede superior do hall',(a+b)/2,4.85,-.045,b-a,3.15,.09,material(b-a,3.15));
+      h.colisor(x+(a+b)/2,z,b-a,.2,6.35,0,3.28);
+    }
+    w.caixa('verga do acesso ao corredor',0,6.25,-.045,2.6,.2,.09,h.m.nogueira);
+    portal(w,0,.13,0,'',1.16,2.25);
+    return;
+  }
   if (sala.id === "hall" && dx) {
     for (const [a, b] of [
       [-7, -4.23],
@@ -405,9 +433,9 @@ function parede(h, sala, dx, dz) {
         trancada ? aviso : "",
         1.46,
         2.43,
-        `porta da ${salas.find((s) => s.id === destino).nome.toLowerCase()}`
+        `porta da ${salas.find((s) => s.id === destino).nome.toLowerCase()}`,
+        destino
       );
-      if (trancada) h.colisor(x, z + dx * c, 1.46, 0.14, 2.43, rot);
     }
     return;
   }
@@ -432,7 +460,7 @@ function parede(h, sala, dx, dz) {
       material(meia * 2, altura - topo)
     );
     if (frente) {
-      portal(w, 0, -0.091, 0, "", meia * 2, topo, "porta de entrada");
+      portal(w, 0, -0.091, 0, "", meia * 2, topo, "porta de entrada", "exterior");
       h.caixa(
         "patamar de entrada em pedra",
         0,
@@ -471,7 +499,7 @@ function parede(h, sala, dx, dz) {
       h.colisor(0, z + 3.3, 4, 0.24, 1.15);
     } else if (!escritorio) {
       if (entrada[0] === sala.id)
-        portal(w, 0, -0.091, 0, "", meia * 2, topo, "porta");
+        portal(w, 0, -0.091, 0, "", meia * 2, topo, "porta", entrada[1]);
     } else portal(w, 0, 0.13, 0, "", 1.16, 2.25);
   } else if (sala.id === "jardim" && dz === 1) {
     w.caixa(

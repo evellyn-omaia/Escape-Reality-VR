@@ -8,7 +8,7 @@ export class Renderizador {
   const gerador=new THREE.PMREMGenerator(this.webgl);
   this.reflexos=gerador.fromScene(ambiente,.028);
   cena.environment=this.reflexos.texture;
-  cena.environmentIntensity=.095;
+  cena.environmentIntensity=.045;
   ambiente.dispose();
   gerador.dispose();
  }

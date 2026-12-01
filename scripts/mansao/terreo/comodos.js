@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import {Reflector} from 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/objects/Reflector.js';
 import {janela, painel} from './planta.js';
-import {armario, arandela, assento, cadeira, estante, globo, jarra, livro, lustre, mesa, pe, planta, vela} from './mobiliario.js';
+import {armario, arandela, assento, cadeira, candelabro, estante, globo, jarra, livro, luminaria, lustre, mesa, pe, planta, vela, volumeDeitado} from './mobiliario.js';
 
 const PI = Math.PI;
 
@@ -60,7 +60,7 @@ function hall(h) {
  for(const [x,z,r] of [[3.43,4.15,-PI/2],[3.43,10.47,-PI/2],[3.43,15.51,-PI/2],[-3.43,4.15,PI/2]]){
   console(h,x,z,r);
   h.modelo('antique_ceramic_vase_01',x,.87,z-.27,.31);
-  vela(h,x,.86,z+.29,.28);
+  if(z!==15.51)vela(h,x,.86,z+.29,.28);
   h.quadro(Math.sign(x)*3.89,1.98,z,.88,1.12,r,1+Math.floor(z)%4);
   arandela(h,Math.sign(x)*3.87,2.28,z+.8,r);
  }
@@ -72,9 +72,18 @@ function hall(h) {
  }
  janela(h,-3.88,3.69,13.2,1.62,2.28,PI/2,false,true);
  janela(h,3.88,3.7,13.2,1.43,2.22,-PI/2,false);
- const t=mesa(h,1.77,11.14,1.02,.9,0,.84);
- globo(t,0,.84,0,.24);
- assento(h,3.1,8.92,1.32,-PI/2,m.couro);
+ const t=h.sub('mesa redonda do globo',1.52,0,11.24);
+ h.colisor(1.52,11.24,1.12,1.12,.85);
+ t.cil(0,.798,0,.56,.56,.09,m.carvalho);
+ t.torno(0,0,0,[[.32,0],[.36,.04],[.21,.13],[.11,.2],[.09,.48],[.16,.59],[.29,.66],[.36,.75]],m.nogueira);
+ for(let i=0;i<3;i++){const a=i*PI*2/3;t.tubo([[0,.24,0],[Math.cos(a)*.26,.1,Math.sin(a)*.26],[Math.cos(a)*.42,.045,Math.sin(a)*.42]],.055,m.nogueira);}
+ globo(t,-.08,.843,0,.26);
+ vela(t,.29,.843,.15,.17);
+ assento(h,3.1,8.92,1.08,-PI/2,m.couro);
+ const apoio=mesa(h,3.25,7.52,.72,.62,0,.75);
+ luminaria(apoio,0,.75,0);
+ volumeDeitado(apoio,-.1,.75,.17);
+ candelabro(h.sub('casti?al do aparador',3.43,0,15.53,-PI/2),0,.86,0);
  lustre(h,0,6.25,11.41,.79,1.75);
  lustre(h,.25,3.26,6.4,.43,.45);
  const c=h.sub('relógio de caixa alta',3.48,0,12.04,-PI/2);
@@ -91,7 +100,7 @@ function hall(h) {
  c.linha([0,1.89,.234],[0,2.035,.234],.01,m.escuro);
  for(const lado of [-1,1]){
   const molduras=h.sub('guarnições altas do hall',lado*3.884,0,10,-lado*PI/2);
-  for(const x of [-5.82,-2.16,.2,5.66]){
+  for(const x of [-5.82,-1.68,.2,5.66]){
    painel(molduras,x,4.7,.02,1.23,2.39,m.nogueira);
    molduras.quadro(x,4.65,.08,.66,.92,0,1+Math.round(Math.abs(x))%4);
   }
@@ -109,45 +118,47 @@ function estar(h) {
  const {m}=h;
  tapete(h,-7.5,6.76,4.88,4.48);
  lareira(h,-7.5,9.68);
- h.quadro(-7.5,2.23,9.88,1.17,.91,PI,2);
+ h.quadro(-7.5,2.31,9.88,1.4,1.12,PI,2);
  for(const [x,i,lado] of [[-9.15,3,-1],[-5.86,4,1]]) {
   h.quadro(x,1.94,9.88,.49,.63,PI,i);
   arandela(h,x+lado*.56,2.08,9.78,PI);
  }
  janela(h,-8.94,.91,3.12,1.42,2.05);
- assento(h,-7.5,4.62,2.65);
- assento(h,-9.45,8.18,1.03,PI/2);
- assento(h,-5.63,8.23,1.1,-PI/2);
+ assento(h,-9.96,4.87,2.3,PI/2);
+ assento(h,-9.18,7.95,1.03,PI*.7);
+ assento(h,-5.63,8.23,1.1,-PI*.7);
  h.modelo('gothic_coffee_table',-7.52,0,6.75,.53);
  h.colisor(-7.52,6.75,1.37,1.37,.53);
  const album=h.sub('álbum aberto na mesa de centro',-7.74,.53,6.7,-.16);
  album.caixa('capa',0,.014,0,.36,.028,.25,m.couro,.01);
  for(const lado of [-1,1]) album.caixa('folhas do álbum',lado*.084,.032,0,.163,.017,.224,m.papel,.006);
  vela(h,-7.12,.53,6.98,.16);
- const lateral=mesa(h,-9.6,4.91,.68,.61,.12,.68);
+ const lateral=mesa(h,-8.86,3.71,.68,.61,.12,.68);
  lateral.modelo('tea_set_01',0,.68,0,.49,0,'x');
  h.quadro(-5.18,2.12,3.12,.62,.84,0,1);
  console(h,-5.39,3.55,0);
- h.modelo('antique_ceramic_vase_01',-5.37,.86,3.55,.4);
+ h.modelo('antique_ceramic_vase_01',-5.63,.86,3.55,.4);
+ candelabro(h,-4.99,.86,3.55);
  lustre(h,-7.5,3.32,6.58,.54);
 }
 
 function jantar(h) {
  tapete(h,7.5,6.53,4.82,5.16,0xdae1cf);
- const t=mesa(h,7.5,6.5,1.29,2.98,0,.87),{m}=t;
- t.caixa('caminho de mesa',0,.874,0,.44,.012,2.86,m.veludo,.004);
- for(const dz of [-1.03,0,1.03]){
+ const t=mesa(h,7.5,6.5,1.55,3.52,0,.87),{m}=t;
+ t.caixa('caminho de mesa',0,.876,0,.48,.012,3.48,m.tapete,.004);
+ for(const lado of [-1,1])t.caixa('queda do caminho de mesa',0,.705,lado*1.77,.48,.34,.016,m.tapete);
+ for(const dz of [-1.19,0,1.19]){
   for(const dx of [-1,1]){
-   cadeira(h,7.5+dx*1.04,6.5+dz,dx===1?-PI/2:PI/2,1.08);
-   const x=dx*.405;
+   cadeira(h,7.5+dx*1.18,6.5+dz,dx===1?-PI/2:PI/2,1.08);
+   const x=dx*.49;
    t.torno(x,.877,dz,[[0,0],[.109,0],[.149,.02],[.15,.035],[.092,.019],[0,.018]],m.marfim);
    t.linha([x+dx*.174,.89,dz+.108],[x+dx*.174,.89,dz-.104],.008,m.ouro);
    t.cil(x-dx*.143,.943,dz-.159,.029,.022,.13,m.marfim);
   }
-  if(dz) vela(t,0,.88,dz,.28);
+  if(dz) candelabro(t,0,.88,dz);
  }
- cadeira(h,7.5,4.54,0,1.14);
- cadeira(h,7.5,8.45,PI,1.14);
+ cadeira(h,7.5,4.28,0,1.14);
+ cadeira(h,7.5,8.72,PI,1.14);
  t.torno(0,.88,0,[[0,0],[.12,0],[.13,.025],[.075,.057],[.09,.085],[.23,.115],[.24,.148],[.218,.145],[.11,.11],[0,.105]],m.ouro);
  for(const [x,z,r] of [[-.09,.017,.074],[.04,.08,.081],[.08,-.06,.073],[-.03,-.05,.085]])
   t.bola(x,1.035,z,r,z>0?m.barro:m.verde,1,.83,1);
@@ -156,6 +167,19 @@ function jantar(h) {
  const a=armario(h,8.46,3.63,2,.58,.96,0,3);
  a.modelo('antique_ceramic_vase_01',-.62,.96,0,.37);
  a.modelo('tea_set_01',.4,.96,0,.61,0,'x');
+ const cristaleira=h.sub('cristaleira vitoriana',10.49,0,8.52,-PI/2);
+ h.colisor(10.49,8.52,1.62,.57,2.53,-PI/2);
+ cristaleira.caixa('base fechada',0,.42,0,1.62,.84,.57,m.nogueira,.025);
+ cristaleira.caixa('fundo da cristaleira',0,1.69,-.25,1.62,1.7,.07,m.nogueira,.016);
+ for(const dx of [-.79,.79])cristaleira.caixa('coluna da cristaleira',dx,1.71,0,.09,1.76,.59,m.nogueira,.018);
+ for(const y of [.87,1.38,1.91,2.5]){
+  cristaleira.caixa('prateleira da lou?a',0,y,0,1.69,.07,.61,m.madeira,.014);
+  if(y<2.5)for(const x of [-.51,0,.51]){
+   const prato=cristaleira.cil(x,y+.227,-.09,.18,.18,.027,m.marfim);prato.rotation.x=PI/2;
+   cristaleira.torus(x,y+.227,-.068,.15,.007,m.ouro);
+  }
+ }
+ for(const dx of [-.4,.4])cristaleira.caixa('vidro da porta',dx,1.72,.295,.73,1.49,.018,m.vidro);
  arandela(h,7.46,2.28,3.09,0);
  console(h,5.32,9.53,PI);
  vela(h,5.04,.86,9.53,.2);
@@ -210,6 +234,16 @@ function cozinha(h) {
  t.caixa('gaveta de utensílios',.64,.658,.497,.7,.131,.045,m.nogueira,.018);
  t.tubo([[.49,.67,.526],[.64,.64,.558],[.79,.67,.526]],.015,m.ouro);
  lustre(h,14.48,3.36,7.23,.39,.52);
+ const provisoes=h.sub('potes sobre a bancada',12.31,.92,3.51);
+ for(const [x,r,a] of [[-.52,.11,.25],[-.18,.13,.31],[.27,.09,.19]]){
+  jarra(provisoes,x,0,.03,r,a,m.ceramica);
+  provisoes.cil(x,a+.008,.03,r*.64,r*.64,.023,m.madeira);
+ }
+ const prateleiraBaixa=h.sub('prateleira lateral de cozinha',17.74,0,8.59,-PI/2);
+ for(const y of [1.24,1.94]){
+  prateleiraBaixa.caixa('t?bua',0,y,0,1.67,.08,.35,m.nogueira,.015);
+  for(let i=0;i<4;i++)jarra(prateleiraBaixa,-.58+i*.39,y+.04,0,.09,.19+(i%2)*.07,m.barro);
+ }
  arandela(h,12.23,1.89,9.86,PI);
  arandela(h,16.8,1.89,9.86,PI);
 }
@@ -245,9 +279,15 @@ function despensa(h){
  }
  const t=mesa(h,21.67,6.62,1.76,.81,.08,.82);
  t.modelo('antique_ceramic_vase_01',-.49,.82,0,.38);
- vela(t,.33,.82,.14,.26);
- t.caixa('caderno de inventário',.06,.84,-.11,.28,.04,.21,m.couro,.009);
+
+ t.caixa('caderno de inventário',-.03,.84,.23,.28,.04,.21,m.couro,.009);
  lustre(h,21.6,3.36,6.56,.34,.69);
+ candelabro(t,.29,.82,-.07);
+ for(const [xx,zz] of [[19.14,8.77],[23.01,4.23]]){
+  h.colisor(xx,zz,.62,.52,.6);
+  h.bola(xx,.28,zz,.32,m.pano,.9,.85,.8);
+  h.torno(xx,.48,zz,[[.11,0],[.12,.04],[.07,.075],[.05,.13]],m.pano);
+ }
  for(const [x,z] of [[19.02,4.32],[23.4,8.62]]) {
   h.colisor(x,z,.63,.62,.83);
   h.torno(x,0,z,[[.232,0],[.29,.1],[.32,.38],[.31,.55],[.258,.78],[.25,.82],[0,.82]],m.madeira);
@@ -260,25 +300,39 @@ function despensa(h){
 function biblioteca(h){
  tapete(h,-7.74,13.48,4.76,4.62,0xbfcdae);
  for(const z of [11.28,13.46,15.65])estante(h,-10.57,z,PI/2,1.9,2.75);
- for(const x of [-9.39,-7.15])estante(h,x,10.46,0,1.97,2.76);
- h.modelo('wooden_bookshelf_worn',-4.57,0,11.42,2.27,-PI/2);
+ for(const x of [-9.39,-7.15])estante(h,x,16.55,PI,1.97,2.76);
+ estante(h,-4.57,11.42,-PI/2,1.65,2.9);
  h.colisor(-4.57,11.42,1.52,.65,2.27,-PI/2);
  estante(h,-5.2,16.55,PI,1.69,2.66);
- janela(h,-8.37,.67,16.88,1.77,2.41,PI);
- const esc=h.sub('escada de mão da biblioteca',-9.91,0,15.31,PI/2);
+ janela(h,-8.37,.67,10.12,1.77,2.41,0);
+ const esc=h.sub('escada de mão da biblioteca',-9.91,0,13.13,PI/2);
  for(const x of [-.22,.22])esc.linha([x,.03,.44],[x,2.77,-.13],.036,h.m.moldura);
  for(let i=1;i<10;i++){const y=.264*i,z=.44-y*.206;esc.linha([-.22,y,z],[.22,y,z],.027,h.m.madeira);}
- h.colisor(-9.73,15.31,.39,.57,2.73);
- const t=mesa(h,-7.54,12.55,1.65,.83,PI/9,.81);
- globo(t,.48,.81,-.04,.21); vela(t,-.61,.81,-.18,.25);
- livro(t,-.28,.9,.11,.061,.18,.214,1);
- cadeira(h,-7.62,11.66,PI/9,1.08);
- assento(h,-6.81,15.61,1.02,PI,h.m.couro);
- const apoio=mesa(h,-5.83,15.25,.61,.6,0,.72);
+ h.colisor(-9.73,13.13,.39,.57,2.73);
+ const t=mesa(h,-7.8,14.05,1.92,.94,-PI/14,.81);
+ globo(t,.6,.81,-.1,.21); luminaria(t,-.63,.81,-.13);
+ volumeDeitado(t,-.24,.81,.06,1);
+ volumeDeitado(t,-.23,.878,.06,2);
+ for(const [x,z,rot] of [[-10.57,11.28,PI/2],[-10.57,13.46,PI/2],[-10.57,15.65,PI/2]]){
+  const remate=h.sub('coroamento da biblioteca',x,0,z,rot);
+  remate.caixa('entablamento',0,3.05,0,2.05,.21,.57,h.m.nogueira,.028);
+  remate.caixa('friso',0,3.15,.05,2.09,.055,.63,h.m.moldura,.016);
+ }
+ for(const z of [11.75,14.84]){
+  const hera=h.sub('hera sobre os livros',-10.22,2.96,z,PI/2);
+  hera.tubo([[0,0,0],[.03,-.26,.04],[-.08,-.49,.09],[.04,-.79,.07],[-.07,-1.03,.08]],.009,h.m.folhas[0]);
+  for(let i=0;i<9;i++)for(const lado of [-1,1]){
+   const folha=hera.bola(lado*.073+.03*Math.sin(i),-i*.115,.081,.073,h.m.folhas[i%3],.65,1,.13);
+   folha.rotation.z=lado*.48;
+  }
+ }
+ cadeira(h,-7.62,15.02,PI-PI/14,1.08);
+ assento(h,-7.03,11.39,1.02,0,h.m.couro);
+ const apoio=mesa(h,-5.83,11.39,.61,.6,0,.72);
  apoio.modelo('marble_bust_01',-.07,.72,0,.36,PI);
  vela(apoio,.19,.72,.13,.13);
  h.quadro(-4.13,2.18,15.88,.69,.93,-PI/2,2);
- arandela(h,-6.31,2.19,16.86,PI);
+ arandela(h,-6.31,2.19,10.14,0);
  lustre(h,-7.5,3.36,13.24,.49,.68);
 }
 
@@ -336,6 +390,7 @@ function musica(h){
  }
  h.colisor(5.56,14.66,.52,.55,1.5);
  const a=armario(h,9.86,11.13,1.37,.44,.88,0,2);
+ candelabro(a,-.45,.88,-.05);
  a.caixa('capa do álbum de partituras',-.21,.897,.038,.33,.033,.28,m.vinho,.009);
  a.modelo('antique_ceramic_vase_01',.42,.88,0,.33);
  h.quadro(9.86,1.87,10.13,.64,.86,0,3);
@@ -378,6 +433,7 @@ function jogos(h){
  }
  for(const sx of [-1,1])for(let i=0;i<8;i++)pe(t,(i-3.5)*.052,.818,sx*.137,.06+i%3*.012,.022,sx===1?m.marfim:m.escuro);
  cadeira(h,-16.43,7.73,0,.89);
+ candelabro(t,-.3,.77,.25);
  assento(h,-16.38,4.17,1.09,.33,m.couro);
  const suporte=h.sub('porta-tacos de bilhar',-13.64,1.14,3.15);
  for(const y of [-.67,.48]) suporte.caixa('apoio entalhado dos tacos',0,y,.06,.79,.1,.16,m.nogueira,.022);
@@ -424,7 +480,7 @@ function lavabo(h){
  planta(h,-22.09,.895,9.23,.37,true);
  p.caixa('saboneteira',-.52,.908,.04,.19,.026,.13,m.ouro,.012);
  p.caixa('sabão',-.52,.941,.04,.115,.045,.076,m.marfim,.014);
- const t=h.sub('toalheiro com linho',-18.18,1.48,8.46,-PI/2);
+ const t=h.sub('toalheiro com linho',-24.82,1.48,8.42,PI/2);
  t.linha([-.34,0,0],[.34,0,0],.021,m.ouro);
  for(let i=0;i<6;i++)t.caixa('queda do linho',(i-2.5)*.067,-.34,(i%2)*.018,.083,.68,.062,m.pano,.027);
  const a=armario(h,-23.47,3.61,1.57,.59,.92,0);
@@ -434,6 +490,7 @@ function lavabo(h){
  tapete(h,-21.55,7.72,1.88,1.62,0xb1bab4);
  const banco=mesa(h,-24.15,8.62,1.15,.47,PI/2,.49);
  banco.caixa('almofada do banco',0,.545,0,1.1,.11,.43,m.verde,.046);
+ candelabro(a,.61,.92,-.12);
  const azulejos=h.sub('painel de azulejos do lavatório',-21.55,0,9.67,PI);
  for(let i=-6;i<=6;i++)for(let j=0;j<4;j++)
   azulejos.caixa('azulejo esmaltado',i*.26,.331+j*.205,.012,.25,.195,.028,(i+j)%2===0?m.jade:m.ceramica,.014);
@@ -494,13 +551,22 @@ function jardim(h){
  superficie.onBeforeRender=()=>{ondulacao.uniforms.tempo.value=performance.now()*.001;};
  const aguaDosJatos=new THREE.MeshPhysicalMaterial({color:0x8ec3c7,emissive:0x1b454d,emissiveIntensity:.22,
   roughness:.15,metalness:.13,clearcoat:1,transparent:true,opacity:.57,depthWrite:false});
+ h.torno(x,1.51,z,[[.08,0],[.16,.025],[.22,.08],[.215,.125],[.18,.13],[.13,.092],[.065,.1],
+  [.05,.21],[.075,.26],[.04,.31],[0,.34]],m.marmore,40);
+ h.cil(x,1.622,z,.178,.178,.008,agua);
+ for(let i=0;i<6;i++){
+  const a=i*PI/3,dx=Math.cos(a),dz=Math.sin(a);
+  const jato=h.tubo([[x+dx*.205,1.624,z+dz*.205],[x+dx*.25,1.55,z+dz*.25],
+   [x+dx*.29,1.32,z+dz*.29],[x+dx*.31,1.084,z+dz*.31]],.006,aguaDosJatos);
+  jato.castShadow=false;
+ }
  for(let i=0;i<9;i++){
   const a=i*PI*2/9,dx=Math.cos(a),dz=Math.sin(a);
   const jato=h.tubo([[x+dx*.424,1.086,z+dz*.424],[x+dx*.51,1.04,z+dz*.51],
    [x+dx*.606,.786,z+dz*.606],[x+dx*.722,.406,z+dz*.722]],.009,aguaDosJatos);
   jato.castShadow=false;
  }
- for(const [xx,zz,r] of [[11.73,15.15,PI/2],[16.77,16.35,PI]]){
+ for(const [xx,zz,r] of [[11.73,15.15,PI/2],[15.9,16.35,PI]]){
   const b=h.sub('banco do jardim',xx,0,zz,r);
   h.colisor(xx,zz,1.51,.63,.98,r);
   for(let i=0;i<5;i++){
@@ -515,6 +581,23 @@ function jardim(h){
   [17.13,11.12,1.7,false],[17.34,12.97,1.4,true],[17.22,14.71,1.83,false],[15.86,15.75,.74,true],[12.36,11.55,.84,false]]){
   planta(h,xx,0,zz,a,flor);
   h.colisor(xx,zz,a*.45,a*.45,a*.39);
+ }
+ for(const [xx,zz] of [[11.63,16.45],[17.26,16.43]]){
+  planta(h,xx,0,zz,2.3);
+  h.colisor(xx,zz,.8,.8,.75);
+ }
+ for(const [xx,zz] of [[12.13,11.04],[16.84,15.58]]){
+  h.torno(xx,2.49,zz,[[0,0],[.17,0],[.25,.14],[.27,.25],[.23,.28]],m.nogueira);
+  for(let i=0;i<3;i++){
+   const a=i*PI*2/3;
+   h.linha([xx+Math.cos(a)*.24,2.75,zz+Math.sin(a)*.24],[xx,3.3,zz],.009,m.ferro);
+  }
+  h.linha([xx,3.3,zz],[xx,3.91,zz],.014,m.ferro);
+  for(let i=0;i<9;i++){
+   const a=i*2.4,dx=Math.cos(a)*.21,dz=Math.sin(a)*.21;
+   h.tubo([[xx,2.75,zz],[xx+dx*1.2,2.66,zz+dz*1.2],[xx+dx,2.15+(i%3)*.12,zz+dz]],.009,m.folhas[0]);
+   for(let j=0;j<4;j++)h.bola(xx+dx,2.64-j*.117,zz+dz,.085,m.folhas[(i+j)%3],.52,.9,.35);
+  }
  }
  for(const [xx,zz] of [[12.57,15.48],[16.19,14.52],[15.51,10.72]]) {
   const suporte=mesa(h,xx,zz,.61,.54,0,.68);

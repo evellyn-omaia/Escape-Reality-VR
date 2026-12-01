@@ -1,5 +1,5 @@
 export class Fisica {
- constructor(){this.colisores=[];this.raio=.24;this.pisos=[];this.rampas=[];this.nivel=0;}
+ constructor(){this.colisores=[];this.raio=.24;this.pisos=[];this.rampas=[];this.areas=[];this.nivel=0;}
  registrar(x,z,largura,profundidade,minY=0,maxY=3.2){const c={minX:x-largura/2,maxX:x+largura/2,minZ:z-profundidade/2,maxZ:z+profundidade/2,minY,maxY};this.colisores.push(c);return c;}
  registrarPiso(x,z,l,p,y){this.pisos.push({x,z,l,p,y});}
  registrarRampa(x,l,inicio,fim,h){this.rampas.push({x,l,inicio,fim,h});}
@@ -16,6 +16,9 @@ export class Fisica {
   const pz=Math.max(colisor.minZ,Math.min(z,colisor.maxZ));
   return (x-px)**2+(z-pz)**2<this.raio**2;
  }
- livre(x,z,y=this.nivel){return !this.colisores.some(c=>c.ativo!==false&&y<c.maxY-.02&&y+1.65>c.minY&&this.toca(c,x,z));}
+ livre(x,z,y=this.nivel){
+  if(this.areas.some(a=>!a.permite()&&y>=(a.minY??0)-.1&&y<(a.maxY??3.2)&&Math.abs(x-a.x)<a.l/2&&Math.abs(z-a.z)<a.p/2))return false;
+  return !this.colisores.some(c=>c.ativo!==false&&y<c.maxY-.02&&y+1.65>c.minY&&this.toca(c,x,z));
+ }
  mover(posicao,dx,dz){const passos=Math.max(1,Math.ceil(Math.hypot(dx,dz)/.055));const tentar=(x,z)=>{const y=this.suporte(x,z);if(Math.abs(y-this.nivel)>.32||!this.livre(x,z,y))return;posicao.x=x;posicao.z=z;this.nivel=y;};for(let i=0;i<passos;i++){tentar(posicao.x+dx/passos,posicao.z);tentar(posicao.x,posicao.z+dz/passos);}}
 }

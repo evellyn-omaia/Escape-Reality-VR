@@ -1,0 +1,482 @@
+{
+  "resolucao": [
+    1600,
+    900
+  ],
+  "falhas": [],
+  "resultados": [
+    [
+      "início normal no escritório",
+      true
+    ],
+    [
+      "trancas iniciais",
+      true
+    ],
+    [
+      "saída do escritório bloqueada antes do enigma",
+      true
+    ],
+    [
+      "quadro revela a chave",
+      true
+    ],
+    [
+      "coleta da chave pequena",
+      true
+    ],
+    [
+      "gaveta desbloqueada",
+      true
+    ],
+    [
+      "coleta do documento",
+      true
+    ],
+    [
+      "abertura do painel do cofre",
+      true
+    ],
+    [
+      "combinação do cofre",
+      true
+    ],
+    [
+      "coleta da chave de saída",
+      true
+    ],
+    [
+      "enigma libera hall e porta",
+      true
+    ],
+    [
+      "enigma do escritório preserva a tranca do jardim",
+      true
+    ],
+    [
+      "porta liberada no modo normal 4.0,6.5",
+      true
+    ],
+    [
+      "porta liberada no modo normal -4.0,13.5",
+      true
+    ],
+    [
+      "porta liberada no modo normal -4.0,6.5",
+      true
+    ],
+    [
+      "porta liberada no modo normal 0.0,17",
+      true
+    ],
+    [
+      "porta liberada no modo normal -11.0,6.5",
+      true
+    ],
+    [
+      "porta liberada no modo normal 11.0,6.5",
+      true
+    ],
+    [
+      "porta liberada no modo normal 18.0,6.5",
+      true
+    ],
+    [
+      "porta liberada no modo normal 14.5,10",
+      true
+    ],
+    [
+      "porta liberada no modo normal -18.0,6.5",
+      true
+    ],
+    [
+      "porta do jardim no modo normal",
+      true
+    ],
+    [
+      "proteção central do jardim",
+      true
+    ],
+    [
+      "bloqueio central impede acesso alternativo com folha aberta",
+      true
+    ],
+    [
+      "desbloqueio por ambiente",
+      true
+    ],
+    [
+      "inspeção preserva estado original",
+      true
+    ],
+    [
+      "mira na porta 4.0,6.5",
+      true
+    ],
+    [
+      "abertura em desenvolvimento 4.0,6.5",
+      true
+    ],
+    [
+      "soleira livre 4.0,6.5",
+      true
+    ],
+    [
+      "atravessar porta 4.0,6.5",
+      true
+    ],
+    [
+      "fechamento com E 4.0,6.5",
+      true
+    ],
+    [
+      "mira na porta 4.0,13.5",
+      true
+    ],
+    [
+      "abertura em desenvolvimento 4.0,13.5",
+      true
+    ],
+    [
+      "soleira livre 4.0,13.5",
+      true
+    ],
+    [
+      "atravessar porta 4.0,13.5",
+      true
+    ],
+    [
+      "fechamento com E 4.0,13.5",
+      true
+    ],
+    [
+      "mira na porta -4.0,13.5",
+      true
+    ],
+    [
+      "abertura em desenvolvimento -4.0,13.5",
+      true
+    ],
+    [
+      "soleira livre -4.0,13.5",
+      true
+    ],
+    [
+      "atravessar porta -4.0,13.5",
+      true
+    ],
+    [
+      "fechamento com E -4.0,13.5",
+      true
+    ],
+    [
+      "mira na porta -4.0,6.5",
+      true
+    ],
+    [
+      "abertura em desenvolvimento -4.0,6.5",
+      true
+    ],
+    [
+      "soleira livre -4.0,6.5",
+      true
+    ],
+    [
+      "atravessar porta -4.0,6.5",
+      true
+    ],
+    [
+      "fechamento com E -4.0,6.5",
+      true
+    ],
+    [
+      "mira na porta 0.0,17",
+      true
+    ],
+    [
+      "abertura em desenvolvimento 0.0,17",
+      true
+    ],
+    [
+      "soleira livre 0.0,17",
+      true
+    ],
+    [
+      "atravessar porta 0.0,17",
+      true
+    ],
+    [
+      "fechamento com E 0.0,17",
+      true
+    ],
+    [
+      "mira na porta -11.0,6.5",
+      true
+    ],
+    [
+      "abertura em desenvolvimento -11.0,6.5",
+      true
+    ],
+    [
+      "soleira livre -11.0,6.5",
+      true
+    ],
+    [
+      "atravessar porta -11.0,6.5",
+      true
+    ],
+    [
+      "fechamento com E -11.0,6.5",
+      true
+    ],
+    [
+      "mira na porta 11.0,6.5",
+      true
+    ],
+    [
+      "abertura em desenvolvimento 11.0,6.5",
+      true
+    ],
+    [
+      "soleira livre 11.0,6.5",
+      true
+    ],
+    [
+      "atravessar porta 11.0,6.5",
+      true
+    ],
+    [
+      "fechamento com E 11.0,6.5",
+      true
+    ],
+    [
+      "mira na porta 18.0,6.5",
+      true
+    ],
+    [
+      "abertura em desenvolvimento 18.0,6.5",
+      true
+    ],
+    [
+      "soleira livre 18.0,6.5",
+      true
+    ],
+    [
+      "atravessar porta 18.0,6.5",
+      true
+    ],
+    [
+      "fechamento com E 18.0,6.5",
+      true
+    ],
+    [
+      "mira na porta 14.5,10",
+      true
+    ],
+    [
+      "abertura em desenvolvimento 14.5,10",
+      true
+    ],
+    [
+      "soleira livre 14.5,10",
+      true
+    ],
+    [
+      "atravessar porta 14.5,10",
+      true
+    ],
+    [
+      "fechamento com E 14.5,10",
+      true
+    ],
+    [
+      "mira na porta -18.0,6.5",
+      true
+    ],
+    [
+      "abertura em desenvolvimento -18.0,6.5",
+      true
+    ],
+    [
+      "soleira livre -18.0,6.5",
+      true
+    ],
+    [
+      "atravessar porta -18.0,6.5",
+      true
+    ],
+    [
+      "fechamento com E -18.0,6.5",
+      true
+    ],
+    [
+      "circulação em hall",
+      true
+    ],
+    [
+      "circulação em estar",
+      true
+    ],
+    [
+      "circulação em jantar",
+      true
+    ],
+    [
+      "circulação em cozinha",
+      true
+    ],
+    [
+      "circulação em despensa",
+      true
+    ],
+    [
+      "circulação em biblioteca",
+      true
+    ],
+    [
+      "circulação em musica",
+      true
+    ],
+    [
+      "circulação em jogos",
+      true
+    ],
+    [
+      "circulação em lavabo",
+      true
+    ],
+    [
+      "circulação em jardim",
+      true
+    ],
+    [
+      "circulação em escritorio",
+      true
+    ],
+    [
+      "subida ao mezanino",
+      true
+    ],
+    [
+      "descida do mezanino",
+      true
+    ],
+    [
+      "aplicar trancas originais em desenvolvimento",
+      true
+    ],
+    [
+      "retorno ao modo normal e reinício",
+      true
+    ],
+    [
+      "recursos de desenvolvimento desabilitados fora de servidor local",
+      true
+    ],
+    [
+      "configuração pelo menu",
+      true
+    ],
+    [
+      "trancas originais pelo menu",
+      true
+    ],
+    [
+      "visualização do estado original",
+      true
+    ]
+  ],
+  "portasTestadas": [
+    [
+      4,
+      6.5
+    ],
+    [
+      4,
+      13.5
+    ],
+    [
+      -4,
+      13.5
+    ],
+    [
+      -4,
+      6.5
+    ],
+    [
+      0,
+      17
+    ],
+    [
+      -11,
+      6.5
+    ],
+    [
+      11,
+      6.5
+    ],
+    [
+      18,
+      6.5
+    ],
+    [
+      14.5,
+      10
+    ],
+    [
+      -18,
+      6.5
+    ]
+  ],
+  "circulacao": [
+    [
+      "hall",
+      1936
+    ],
+    [
+      "estar",
+      442
+    ],
+    [
+      "jantar",
+      561
+    ],
+    [
+      "cozinha",
+      739
+    ],
+    [
+      "despensa",
+      528
+    ],
+    [
+      "biblioteca",
+      535
+    ],
+    [
+      "musica",
+      645
+    ],
+    [
+      "jogos",
+      674
+    ],
+    [
+      "lavabo",
+      851
+    ],
+    [
+      "jardim",
+      440
+    ],
+    [
+      "escritorio",
+      735
+    ]
+  ],
+  "espelho": {
+    "pixelsComCor": 196608,
+    "pixelsAlterados": 194878
+  },
+  "erros": []
+}
