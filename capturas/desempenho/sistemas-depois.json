@@ -1,0 +1,114 @@
+[
+  {
+    "posicao": [
+      0,
+      1.7,
+      8
+    ],
+    "colisores": 299,
+    "sistemas": [
+      {
+        "nome": "raycast e mecanismos",
+        "media": 0.9483333334326745,
+        "p95": 1.100000023841858,
+        "n": 120
+      },
+      {
+        "nome": "colisoes: oito consultas",
+        "media": 0.038333333035310106,
+        "p95": 0.10000002384185791,
+        "n": 120
+      },
+      {
+        "nome": "iluminacao",
+        "media": 0.009166666865348816,
+        "p95": 0.10000002384185791,
+        "n": 120
+      }
+    ]
+  },
+  {
+    "posicao": [
+      -7.5,
+      1.7,
+      6.5
+    ],
+    "colisores": 299,
+    "sistemas": [
+      {
+        "nome": "raycast e mecanismos",
+        "media": 0.6508333330353101,
+        "p95": 0.7000000476837158,
+        "n": 120
+      },
+      {
+        "nome": "colisoes: oito consultas",
+        "media": 0.011666666964689891,
+        "p95": 0.10000002384185791,
+        "n": 120
+      },
+      {
+        "nome": "iluminacao",
+        "media": 0.0066666667660077415,
+        "p95": 0.09999996423721313,
+        "n": 120
+      }
+    ]
+  },
+  {
+    "posicao": [
+      0,
+      5.34,
+      1.5
+    ],
+    "colisores": 299,
+    "sistemas": [
+      {
+        "nome": "raycast e mecanismos",
+        "media": 0.7625,
+        "p95": 0.9000000357627869,
+        "n": 120
+      },
+      {
+        "nome": "colisoes: oito consultas",
+        "media": 0.029166666666666667,
+        "p95": 0.10000002384185791,
+        "n": 120
+      },
+      {
+        "nome": "iluminacao",
+        "media": 0.004166666666666667,
+        "p95": 0,
+        "n": 120
+      }
+    ]
+  },
+  {
+    "posicao": [
+      7.5,
+      5.34,
+      6.5
+    ],
+    "colisores": 299,
+    "sistemas": [
+      {
+        "nome": "raycast e mecanismos",
+        "media": 1.0566666662693023,
+        "p95": 1.199999988079071,
+        "n": 120
+      },
+      {
+        "nome": "colisoes: oito consultas",
+        "media": 0.029166666169961292,
+        "p95": 0.10000002384185791,
+        "n": 120
+      },
+      {
+        "nome": "iluminacao",
+        "media": 0.0033333331346511843,
+        "p95": 0,
+        "n": 120
+      }
+    ]
+  }
+]

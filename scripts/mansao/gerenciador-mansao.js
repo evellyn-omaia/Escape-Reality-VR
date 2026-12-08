@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import {marcarArquitetura,separarDecoracao,definirVisibilidade} from './visibilidade.js';
 import {bancada, compactarCenario} from './terreo/cenografia.js';
 import {criarMateriais} from './terreo/materiais.js';
 import {construirSala, ligacoesTerreo, salas} from './terreo/planta.js';
@@ -117,12 +118,14 @@ function criarIluminacao(cena, comodos, grupo, energia) {
   luz.shadow.normalBias=.022;
   return luz;
  };
- const foco=criarFoco(), apoio=criarFoco();
+ const foco=criarFoco(), apoio=criarFoco();foco.userData.prioridadeSombra=3;
+ // A luz do lustre divide a vaga de sombra com o luar do andar superior.
+ Object.assign(luzes[0].userData,{prioridadeSombra:2,vagaSombra:'luz principal do andar',andar:'terreo'});
  cena.add(ambiente,...luzes,...luzes.map(luz=>luz.target),apoio,apoio.target,foco,foco.target);
  let anterior, assinaturaAnterior, ultimaSombra=-Infinity;
  const atualizar=(posicao, tempo, animacao=false) => {
   const {x,z}=posicao;
-  if(posicao.y>4.44){for(const luz of [...luzes,foco,apoio])luz.intensity=0;for(const [id,comodo] of comodos)comodo.visible=id==='hall';anterior=null;return;}
+  if(posicao.y>4.44){for(const luz of [...luzes,foco,apoio])luz.intensity=0;for(const [id,comodo] of comodos)definirVisibilidade(comodo,id==='hall');anterior=null;return;}
   const atual=z>17?'hall':salas.find(s=>Math.abs(x-s.x)<=(s.l??7)/2 && Math.abs(z-s.z)<=(s.p??7)/2)?.id ?? 'escritorio';
   const ligado=energia.acesa(atual), dados=iluminacao[atual];
   poeira.material.uniforms.tempo.value=tempo*.001;
@@ -149,7 +152,7 @@ function criarIluminacao(cena, comodos, grupo, energia) {
   },{distancia:Infinity});
   colocarFoco(apoio,proximo.id??atual,proximo.id ? .26 : 0);
   const assinatura=atual+':'+energia.disponivel+':'+energia.iluminacaoTotal+':'+[...estados.values()].join(',');
-  if(assinatura!==assinaturaAnterior || (animacao && tempo-ultimaSombra>80) || tempo-ultimaSombra>850){
+  if(assinatura!==assinaturaAnterior || (animacao && tempo-ultimaSombra>80)){
    for(const luz of [...luzes,foco,apoio])luz.shadow.needsUpdate=luz.intensity>0;
    ultimaSombra=tempo;
    assinaturaAnterior=assinatura;
@@ -159,7 +162,7 @@ function criarIluminacao(cena, comodos, grupo, energia) {
   poeira.position.set(dados[0][0],atual==='hall'?.88:0,dados[0][2]);
   const visiveis=new Set([atual,...vizinhos[atual]]);
   for(const id of vizinhos[atual]) for(const vizinho of vizinhos[id]) visiveis.add(vizinho);
-  for(const [id,comodo] of comodos) comodo.visible=visiveis.has(id);
+  for(const [id,comodo] of comodos) definirVisibilidade(comodo,visiveis.has(id));
  };
  atualizar.estados=estados;
  grupo.traverse(o=>{if(o.material?.emissive?.getHex()){let id='escritorio';for(const [chave,comodo] of comodos){for(let pai=o;pai;pai=pai.parent)if(pai===comodo)id=chave;}energia.registrarMaterial(id,o.material);}});
@@ -185,12 +188,14 @@ export function construirMansao(cena,fisica,grupo,mecanismos,acessos,energia) {
   const h=bancada(comodo,fisica,material,mecanismos,0,acessos);
   fisica.areas.push({x:sala.x,z:sala.z,l:sala.l??7,p:sala.p??7,permite:()=>acessos.permite(sala.id)});
   construirSala(h,sala);
+  marcarArquitetura(comodo);
   const deslocamento = sala.id==='jardim' ? -7 : sala.id==='musica' ? 7 : 0;
   const decoracao = deslocamento ? h.sub('decoração',deslocamento,0,0).grupo : comodo;
   decorarComodo[sala.id](deslocamento ? bancada(decoracao,fisica,material,mecanismos,deslocamento,acessos) : h);
-  if(sala.id==='hall') construirGaleria(h,fisica);
+  if(sala.id==='hall'){const existentes=new Set(comodo.children);construirGaleria(h,fisica);for(const filho of comodo.children)if(!existentes.has(filho))marcarArquitetura(filho);}
   envelhecerSala(h,sala);
   compactarCenario(comodo);
+  separarDecoracao(comodo);
  }
  return criarIluminacao(cena,comodos,grupo,energia);
 }

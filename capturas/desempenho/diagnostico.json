@@ -1,0 +1,40 @@
+{
+  "data": "2026-12-07T23:47:00.634Z",
+  "host": {
+    "cpu": "12th Gen Intel(R) Core(TM) i3-1215U",
+    "ram": 12596011008
+  },
+  "tipo": "diagnostico curto",
+  "limitacoes": "Câmera programada: não mede caminhada física, controles, inventário ou custo de raycast. cpuMs inclui submissão WebGL e não é tempo de GPU.",
+  "erros": [
+    "Uncaught (in promise)",
+    "Uncaught (in promise)"
+  ],
+  "resultados": [
+    {
+      "hardware": "ANGLE (Intel, Intel(R) UHD Graphics (0x000046B3) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "navegador": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+      "perfil": "media",
+      "perfilFinal": "media",
+      "pixelRatioFinal": 0.9,
+      "resolucao": "1280x720",
+      "duracao": 11.615900000000002,
+      "amostras": 1,
+      "fps": 0.0860888953933832,
+      "low1": 0.0860888953933832,
+      "p95": 11615.900000000001,
+      "p99": 11615.900000000001,
+      "cpuMs": 172.69999998807907,
+      "drawCalls": 618,
+      "triangulos": 1241920,
+      "travadas": 1,
+      "travadasMs": 11615.900000000001,
+      "memoria": 564389214,
+      "geometrias": 1208,
+      "texturas": 57,
+      "programas": 57,
+      "texturasSemImagem": 0,
+      "desligar": null
+    }
+  ]
+}

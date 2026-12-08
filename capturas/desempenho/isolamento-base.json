@@ -1,0 +1,103 @@
+{
+  "limites": "Vistas fixas, aquecimento de 2 s e coleta de 5 s. Não são resultados finais. Antialias exige novo contexto; colisões e raycasts são medidos separadamente. Decoração não isolada por estar compactada com a arquitetura.",
+  "resultados": [
+    {
+      "vista": "hall",
+      "modo": "base",
+      "amostras": 150,
+      "fps": 30.002400192015504,
+      "drawCalls": 174
+    },
+    {
+      "vista": "hall",
+      "modo": "sombras",
+      "amostras": 150,
+      "fps": 30.002400192015504,
+      "drawCalls": 174
+    },
+    {
+      "vista": "hall",
+      "modo": "reflexos",
+      "amostras": 150,
+      "fps": 30.003000300030006,
+      "drawCalls": 174
+    },
+    {
+      "vista": "hall",
+      "modo": "luzes",
+      "amostras": 150,
+      "fps": 30.001800108006762,
+      "drawCalls": 174
+    },
+    {
+      "vista": "hall",
+      "modo": "pbr",
+      "amostras": 150,
+      "fps": 30.006001200240046,
+      "drawCalls": 174
+    },
+    {
+      "vista": "hall",
+      "modo": "particulas",
+      "amostras": 150,
+      "fps": 30.00180010800641,
+      "drawCalls": 173
+    },
+    {
+      "vista": "hall",
+      "modo": "resolucao",
+      "amostras": 150,
+      "fps": 30.002400192015504,
+      "drawCalls": 174
+    },
+    {
+      "vista": "espelho",
+      "modo": "base",
+      "amostras": 150,
+      "fps": 30.00180010800641,
+      "drawCalls": 350
+    },
+    {
+      "vista": "espelho",
+      "modo": "sombras",
+      "amostras": 27,
+      "fps": 29.999999999999996,
+      "drawCalls": 350
+    },
+    {
+      "vista": "espelho",
+      "modo": "reflexos",
+      "amostras": 150,
+      "fps": 30.003600432052053,
+      "drawCalls": 83
+    },
+    {
+      "vista": "espelho",
+      "modo": "luzes",
+      "amostras": 150,
+      "fps": 30.002400192015504,
+      "drawCalls": 350
+    },
+    {
+      "vista": "espelho",
+      "modo": "pbr",
+      "amostras": 150,
+      "fps": 30.00120004800199,
+      "drawCalls": 350
+    },
+    {
+      "vista": "espelho",
+      "modo": "particulas",
+      "amostras": 150,
+      "fps": 30.003000300030006,
+      "drawCalls": 350
+    },
+    {
+      "vista": "espelho",
+      "modo": "resolucao",
+      "amostras": 143,
+      "fps": 28.69814766501455,
+      "drawCalls": 350
+    }
+  ]
+}

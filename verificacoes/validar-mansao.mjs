@@ -32,7 +32,7 @@ try{
  await send('Page.navigate',{url:'about:blank'});await delay(500);await send('Page.navigate',{url:'http://127.0.0.1:5500/?modo=desenvolvimento'});
  for(let n=0;n<30&&!await evaluate('!!window.__qa');n++)await delay(1000);
  assert(await evaluate('!!window.__qa'),await evaluate("document.querySelector('#mensagem')?.textContent"));
- await evaluate('__qa.renderizador.webgl.setAnimationLoop(null);true');await delay(5000);
+ await evaluate('(async()=>{await __qa.pronto;__qa.renderizador.webgl.setAnimationLoop(null);return true;})()');await delay(5000);
  console.log('INICIALIZADO',files.size,'recursos');
  const resultados=await evaluate(`(async()=>{
  const a=__qa,f=a.fisica,e=a.energia,i=a.interacao,resultados=[];
@@ -122,6 +122,7 @@ try{
  e.restaurar();e.definirInspecao(true);const original=JSON.stringify(e.serializar());e.alternar('principal');t('inspecao protege interruptores',JSON.stringify(e.serializar())===original);
  const refletor=a.superior.ambientes.find(r=>r.sala.id==='banheiro').grupo.getObjectsByProperty('isReflector',true)[0];
  const gl=a.renderizador.webgl,alvo=refletor.getRenderTarget(),antes=new Uint16Array(384*512*4),depois=new Uint16Array(antes.length);
+ a.renderizador.qualidade('alta');
  const refletir=(x,z,buffer)=>{a.camera.position.set(x,5.34,z);a.camera.lookAt(9.1,5.47,9.82);a.iluminar(a.camera.position,performance.now());a.superior.atualizar(a.camera.position);gl.render(a.cena,a.camera);gl.readRenderTargetPixels(alvo,0,0,384,512,buffer);};
  refletir(8.1,7.25,antes);refletir(7.3,7.6,depois);let coloridos=0,alterados=0;
  for(let n=0;n<antes.length;n+=4){if(antes[n]||antes[n+1]||antes[n+2])coloridos++;if(antes[n]!==depois[n]||antes[n+1]!==depois[n+1]||antes[n+2]!==depois[n+2])alterados++;}
@@ -153,5 +154,5 @@ try{
   const foto=await send('Page.captureScreenshot',{format:'png'});await fs.writeFile(path.join(pasta,nome+'.png'),Buffer.from(foto.data,'base64'));
  }
  const relatorio={resolucao:[1600,900],resultados,falhas:resultados.filter(r=>!r[1]),erros:[...errors],recursos:files.size};
- await fs.writeFile(path.join(pasta,'validacao.json'),JSON.stringify(relatorio,null,2));console.log('RESULTADO',resultados.length,'falhas',relatorio.falhas,'erros',relatorio.erros);await fs.cp(pasta,'capturas/superior',{recursive:true});assert.deepEqual(relatorio.falhas,[]);assert.deepEqual(relatorio.erros,[]);
+ await fs.writeFile(path.join(pasta,'validacao.json'),JSON.stringify(relatorio,null,2));console.log('RESULTADO',resultados.length,'falhas',relatorio.falhas,'erros',relatorio.erros);await fs.cp(pasta,process.env.CAPTURAS_DESTINO??'capturas/superior',{recursive:true});assert.deepEqual(relatorio.falhas,[]);assert.deepEqual(relatorio.erros,[]);
 }catch(erro){console.error(erro,JSON.stringify(erro));process.exitCode=1;}finally{ws.close();}

@@ -22,9 +22,9 @@ export function iluminarSuperior(cena,ambientes,energia){
  const luzes=[0,1].map(()=>{
   const luz=new THREE.PointLight(0xffc28c,0,8,2);luz.castShadow=true;luz.shadow.autoUpdate=false;luz.shadow.mapSize.set(512,512);luz.shadow.bias=-.001;luz.shadow.normalBias=.035;cena.add(luz);return luz;
  });
- const luar=new THREE.SpotLight(0x749de2,3,7,1.05,.8,2);luar.castShadow=true;luar.shadow.autoUpdate=false;luar.shadow.mapSize.set(256,256);cena.add(luar,luar.target);
+ const luar=new THREE.SpotLight(0x749de2,3,7,1.05,.8,2);luar.castShadow=true;Object.assign(luar.userData,{prioridadeSombra:2,vagaSombra:'luz principal do andar',andar:'superior'});luar.shadow.autoUpdate=false;luar.shadow.mapSize.set(256,256);cena.add(luar,luar.target);
  let ultimaSombra=-Infinity,assinaturaAnterior='';
- return posicao=>{
+ return (posicao,animacao=false)=>{
   const superior=posicao.y>alturaSuperior+.8;
   const atual=ambientes.find(({sala:s})=>Math.abs(posicao.x-s.x)<=s.l/2&&Math.abs(posicao.z-s.z)<=s.p/2)?.sala;
   const proximos=registros.filter(r=>energia.acesa(r.id)).sort((a,b)=>Math.hypot(a.x-posicao.x,a.z-posicao.z)-Math.hypot(b.x-posicao.x,b.z-posicao.z));
@@ -37,7 +37,7 @@ export function iluminarSuperior(cena,ambientes,energia){
   luar.intensity=superior&&atual?2.6:0;
   if(atual){luar.position.set(atual.x,alturaSuperior+2.1,atual.z+(atual.entradaSul?-3.2:3.2));luar.target.position.set(atual.x,alturaSuperior,atual.z);}
   const tempo=performance.now(),assinatura=superior+':'+atual?.id+':'+luzes.map(l=>l.intensity+','+l.position.x+','+l.position.z).join(';');
-  if(assinatura!==assinaturaAnterior||tempo-ultimaSombra>100){
+  if(assinatura!==assinaturaAnterior||(animacao&&tempo-ultimaSombra>100)){
    for(const luz of [...luzes,luar])luz.shadow.needsUpdate=luz.intensity>0;
    assinaturaAnterior=assinatura;ultimaSombra=tempo;
   }

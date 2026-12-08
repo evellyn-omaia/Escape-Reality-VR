@@ -6,12 +6,6 @@ export function espelho(h,x,y,z,rot=0,real=false){
  let vidro;
  if(real){
   vidro=new Reflector(geo,{color:0xaeb8bf,textureWidth:384,textureHeight:512,multisample:0,clipBias:.002});
-  const renderizar=vidro.onBeforeRender;
-  vidro.onBeforeRender=function(...args){
-   const cena=args[1],ocultos=[];
-   cena.traverse(o=>{if(o!==vidro&&o.isReflector&&o.visible){ocultos.push(o);o.visible=false;}});
-   try{renderizar.apply(this,args);}finally{ocultos.forEach(o=>o.visible=true);}
-  };
   b.grupo.add(vidro);
  }else vidro=b.malha('prata envelhecida',geo,new THREE.MeshStandardMaterial({color:0x7b868b,metalness:1,roughness:.18}),0,0,0);
  const curva=new THREE.EllipseCurve(0,0,.46,.67,0,Math.PI*2);

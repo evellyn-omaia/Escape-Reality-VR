@@ -1,0 +1,144 @@
+{
+  "perfil": "media",
+  "viewport": [
+    1280,
+    720
+  ],
+  "pixelRatio": 0.9,
+  "duracaoAtiva": 60.012899999999995,
+  "fps": 58.22081585792388,
+  "low1": 25.85697399527141,
+  "p95": 16.900000000001455,
+  "p99": 33.400000000001455,
+  "cpuMs": 11.765197481454681,
+  "drawCalls": 447.0686891814539,
+  "triangulos": 932094.9361763023,
+  "travadas": 1,
+  "travadasDetalhe": [
+    {
+      "tempo": 19.97,
+      "ms": 199.8,
+      "cpuQuadroAnterior": 202.8,
+      "programas": 109,
+      "posicao": [
+        0.81,
+        5.34,
+        1.28
+      ],
+      "lanterna": false
+    }
+  ],
+  "distancia": 119.23392000000055,
+  "alturaCamera": [
+    1.7,
+    5.34
+  ],
+  "chegadas": [
+    {
+      "indice": 0,
+      "tempo": 3.0832000000000006,
+      "nivel": 3.64
+    },
+    {
+      "indice": 1,
+      "tempo": 4.483,
+      "nivel": 3.64
+    },
+    {
+      "indice": 2,
+      "tempo": 8.016399999999999,
+      "nivel": 3.64
+    },
+    {
+      "indice": 3,
+      "tempo": 11.7327,
+      "nivel": 3.64
+    },
+    {
+      "indice": 4,
+      "tempo": 13.449399999999999,
+      "nivel": 3.64
+    },
+    {
+      "indice": 5,
+      "tempo": 15.7324,
+      "nivel": 3.64
+    },
+    {
+      "indice": 6,
+      "tempo": 22.732,
+      "nivel": 3.64
+    },
+    {
+      "indice": 7,
+      "tempo": 24.6652,
+      "nivel": 3.64
+    },
+    {
+      "indice": 8,
+      "tempo": 27.1652,
+      "nivel": 3.64
+    },
+    {
+      "indice": 9,
+      "tempo": 33.9146,
+      "nivel": 3.64
+    },
+    {
+      "indice": 10,
+      "tempo": 37.4476,
+      "nivel": 3.64
+    },
+    {
+      "indice": 11,
+      "tempo": 38.847699999999996,
+      "nivel": 3.64
+    },
+    {
+      "indice": 12,
+      "tempo": 42.4475,
+      "nivel": 0
+    },
+    {
+      "indice": 0,
+      "tempo": 46.6472,
+      "nivel": 3.64
+    },
+    {
+      "indice": 1,
+      "tempo": 48.047,
+      "nivel": 3.64
+    },
+    {
+      "indice": 2,
+      "tempo": 51.5801,
+      "nivel": 3.64
+    },
+    {
+      "indice": 3,
+      "tempo": 55.2966,
+      "nivel": 3.64
+    },
+    {
+      "indice": 4,
+      "tempo": 57.01299999999999,
+      "nivel": 3.64
+    },
+    {
+      "indice": 5,
+      "tempo": 59.296499999999995,
+      "nivel": 3.64
+    },
+    {
+      "indice": 6,
+      "tempo": 66.14590000000001,
+      "nivel": 3.64
+    }
+  ],
+  "bloqueios": [],
+  "inventarioConcluido": true,
+  "energiaRestaurada": true,
+  "estadoAudio": "running",
+  "reinicioSemAcumulo": true,
+  "nota": "Loop real MotorJogo.quadro com controles programados, física, raycasts, HUD e mecanismos. Inventário 360 graus por 3 s, excluído das estatísticas ativas; áudio com volume zero e estado registrado. Não substitui teste manual ou VR."
+}

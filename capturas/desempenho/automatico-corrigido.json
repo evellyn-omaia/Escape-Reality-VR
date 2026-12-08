@@ -1,0 +1,62 @@
+{
+  "data": "2026-12-08T00:43:03.296Z",
+  "host": {
+    "cpu": "12th Gen Intel(R) Core(TM) i3-1215U",
+    "ram": 12596011008
+  },
+  "tipo": "percurso sintetico de renderizacao",
+  "limitacoes": "Câmera programada: não mede caminhada física, controles, inventário ou custo de raycast. cpuMs inclui submissão WebGL e não é tempo de GPU.",
+  "erros": [],
+  "resultados": [
+    {
+      "hardware": "ANGLE (Intel, Intel(R) UHD Graphics (0x000046B3) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "navegador": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+      "perfil": "automatica",
+      "perfilFinal": "media",
+      "pixelRatioFinal": 0.9,
+      "resolucao": "1280x720",
+      "duracao": 60.0128,
+      "amostras": 3229,
+      "fps": 53.805188226511675,
+      "low1": 24.368630926008027,
+      "p95": 33.30000000000291,
+      "p99": 33.5,
+      "cpuMs": 12.839114277419677,
+      "drawCalls": 579.6639826571694,
+      "triangulos": 1282637.6810157944,
+      "travadas": 4,
+      "travadasMs": 200.59999999999854,
+      "memoria": 291936121,
+      "geometrias": 1524,
+      "texturas": 59,
+      "programas": 113,
+      "texturasSemImagem": 0,
+      "desligar": null
+    },
+    {
+      "hardware": "ANGLE (Intel, Intel(R) UHD Graphics (0x000046B3) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "navegador": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+      "perfil": "automatica",
+      "perfilFinal": "baixa",
+      "pixelRatioFinal": 0.675,
+      "resolucao": "1920x1080",
+      "duracao": 60.01290000000001,
+      "amostras": 3442,
+      "fps": 57.354335484537486,
+      "low1": 27.55037783375122,
+      "p95": 17,
+      "p99": 33.400000000001455,
+      "cpuMs": 11.077484020602904,
+      "drawCalls": 469.0194654270773,
+      "triangulos": 849624.4744334689,
+      "travadas": 2,
+      "travadasMs": 150,
+      "memoria": 262452023,
+      "geometrias": 1524,
+      "texturas": 55,
+      "programas": 98,
+      "texturasSemImagem": 0,
+      "desligar": null
+    }
+  ]
+}

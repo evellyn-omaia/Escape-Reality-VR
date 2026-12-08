@@ -1,0 +1,760 @@
+{
+  "resolucao": [
+    1600,
+    900
+  ],
+  "falhas": [],
+  "resultados": [
+    [
+      "início normal no escritório",
+      true
+    ],
+    [
+      "trancas iniciais",
+      true
+    ],
+    [
+      "saída do escritório bloqueada antes do enigma",
+      true
+    ],
+    [
+      "quadro revela a chave",
+      true
+    ],
+    [
+      "coleta da chave pequena",
+      true
+    ],
+    [
+      "gaveta desbloqueada",
+      true
+    ],
+    [
+      "coleta do documento",
+      true
+    ],
+    [
+      "abertura do painel do cofre",
+      true
+    ],
+    [
+      "combinação do cofre",
+      true
+    ],
+    [
+      "coleta da chave de saída",
+      true
+    ],
+    [
+      "enigma libera hall e porta",
+      true
+    ],
+    [
+      "enigma do escritório preserva a tranca do jardim",
+      true
+    ],
+    [
+      "porta liberada no modo normal 4.0,6.5",
+      true
+    ],
+    [
+      "porta liberada no modo normal -4.0,13.5",
+      true
+    ],
+    [
+      "porta liberada no modo normal -4.0,6.5",
+      true
+    ],
+    [
+      "porta liberada no modo normal 0.0,17",
+      true
+    ],
+    [
+      "porta liberada no modo normal -11.0,6.5",
+      true
+    ],
+    [
+      "porta liberada no modo normal 11.0,6.5",
+      true
+    ],
+    [
+      "porta liberada no modo normal 18.0,6.5",
+      true
+    ],
+    [
+      "porta liberada no modo normal 14.5,10",
+      true
+    ],
+    [
+      "porta liberada no modo normal -18.0,6.5",
+      true
+    ],
+    [
+      "porta do jardim no modo normal",
+      true
+    ],
+    [
+      "proteção central do jardim",
+      true
+    ],
+    [
+      "bloqueio central impede acesso alternativo com folha aberta",
+      true
+    ],
+    [
+      "desbloqueio por ambiente",
+      true
+    ],
+    [
+      "inspeção preserva estado original",
+      true
+    ],
+    [
+      "onze interruptores do terreo",
+      true
+    ],
+    [
+      "luzes principais inicialmente apagadas",
+      true
+    ],
+    [
+      "raycast interruptor hall",
+      true
+    ],
+    [
+      "aproximacao do interruptor hall",
+      true
+    ],
+    [
+      "acender com E hall",
+      true
+    ],
+    [
+      "independencia hall",
+      true
+    ],
+    [
+      "persistencia ao circular hall",
+      true
+    ],
+    [
+      "apagar com E hall",
+      true
+    ],
+    [
+      "raycast interruptor estar",
+      true
+    ],
+    [
+      "aproximacao do interruptor estar",
+      true
+    ],
+    [
+      "acender com E estar",
+      true
+    ],
+    [
+      "independencia estar",
+      true
+    ],
+    [
+      "persistencia ao circular estar",
+      true
+    ],
+    [
+      "apagar com E estar",
+      true
+    ],
+    [
+      "raycast interruptor jantar",
+      true
+    ],
+    [
+      "aproximacao do interruptor jantar",
+      true
+    ],
+    [
+      "acender com E jantar",
+      true
+    ],
+    [
+      "independencia jantar",
+      true
+    ],
+    [
+      "persistencia ao circular jantar",
+      true
+    ],
+    [
+      "apagar com E jantar",
+      true
+    ],
+    [
+      "raycast interruptor cozinha",
+      true
+    ],
+    [
+      "aproximacao do interruptor cozinha",
+      true
+    ],
+    [
+      "acender com E cozinha",
+      true
+    ],
+    [
+      "independencia cozinha",
+      true
+    ],
+    [
+      "persistencia ao circular cozinha",
+      true
+    ],
+    [
+      "apagar com E cozinha",
+      true
+    ],
+    [
+      "raycast interruptor despensa",
+      true
+    ],
+    [
+      "aproximacao do interruptor despensa",
+      true
+    ],
+    [
+      "acender com E despensa",
+      true
+    ],
+    [
+      "independencia despensa",
+      true
+    ],
+    [
+      "persistencia ao circular despensa",
+      true
+    ],
+    [
+      "apagar com E despensa",
+      true
+    ],
+    [
+      "raycast interruptor biblioteca",
+      true
+    ],
+    [
+      "aproximacao do interruptor biblioteca",
+      true
+    ],
+    [
+      "acender com E biblioteca",
+      true
+    ],
+    [
+      "independencia biblioteca",
+      true
+    ],
+    [
+      "persistencia ao circular biblioteca",
+      true
+    ],
+    [
+      "apagar com E biblioteca",
+      true
+    ],
+    [
+      "raycast interruptor jardim",
+      true
+    ],
+    [
+      "aproximacao do interruptor jardim",
+      true
+    ],
+    [
+      "acender com E jardim",
+      true
+    ],
+    [
+      "independencia jardim",
+      true
+    ],
+    [
+      "persistencia ao circular jardim",
+      true
+    ],
+    [
+      "apagar com E jardim",
+      true
+    ],
+    [
+      "raycast interruptor musica",
+      true
+    ],
+    [
+      "aproximacao do interruptor musica",
+      true
+    ],
+    [
+      "acender com E musica",
+      true
+    ],
+    [
+      "independencia musica",
+      true
+    ],
+    [
+      "persistencia ao circular musica",
+      true
+    ],
+    [
+      "apagar com E musica",
+      true
+    ],
+    [
+      "raycast interruptor jogos",
+      true
+    ],
+    [
+      "aproximacao do interruptor jogos",
+      true
+    ],
+    [
+      "acender com E jogos",
+      true
+    ],
+    [
+      "independencia jogos",
+      true
+    ],
+    [
+      "persistencia ao circular jogos",
+      true
+    ],
+    [
+      "apagar com E jogos",
+      true
+    ],
+    [
+      "raycast interruptor lavabo",
+      true
+    ],
+    [
+      "aproximacao do interruptor lavabo",
+      true
+    ],
+    [
+      "acender com E lavabo",
+      true
+    ],
+    [
+      "independencia lavabo",
+      true
+    ],
+    [
+      "persistencia ao circular lavabo",
+      true
+    ],
+    [
+      "apagar com E lavabo",
+      true
+    ],
+    [
+      "raycast interruptor escritorio",
+      true
+    ],
+    [
+      "aproximacao do interruptor escritorio",
+      true
+    ],
+    [
+      "acender com E escritorio",
+      true
+    ],
+    [
+      "independencia escritorio",
+      true
+    ],
+    [
+      "persistencia ao circular escritorio",
+      true
+    ],
+    [
+      "apagar com E escritorio",
+      true
+    ],
+    [
+      "mira na porta 4.0,6.5",
+      true
+    ],
+    [
+      "abertura em desenvolvimento 4.0,6.5",
+      true
+    ],
+    [
+      "soleira livre 4.0,6.5",
+      true
+    ],
+    [
+      "atravessar porta 4.0,6.5",
+      true
+    ],
+    [
+      "fechamento com E 4.0,6.5",
+      true
+    ],
+    [
+      "mira na porta 4.0,13.5",
+      true
+    ],
+    [
+      "abertura em desenvolvimento 4.0,13.5",
+      true
+    ],
+    [
+      "soleira livre 4.0,13.5",
+      true
+    ],
+    [
+      "atravessar porta 4.0,13.5",
+      true
+    ],
+    [
+      "fechamento com E 4.0,13.5",
+      true
+    ],
+    [
+      "mira na porta -4.0,13.5",
+      true
+    ],
+    [
+      "abertura em desenvolvimento -4.0,13.5",
+      true
+    ],
+    [
+      "soleira livre -4.0,13.5",
+      true
+    ],
+    [
+      "atravessar porta -4.0,13.5",
+      true
+    ],
+    [
+      "fechamento com E -4.0,13.5",
+      true
+    ],
+    [
+      "mira na porta -4.0,6.5",
+      true
+    ],
+    [
+      "abertura em desenvolvimento -4.0,6.5",
+      true
+    ],
+    [
+      "soleira livre -4.0,6.5",
+      true
+    ],
+    [
+      "atravessar porta -4.0,6.5",
+      true
+    ],
+    [
+      "fechamento com E -4.0,6.5",
+      true
+    ],
+    [
+      "mira na porta 0.0,17",
+      true
+    ],
+    [
+      "abertura em desenvolvimento 0.0,17",
+      true
+    ],
+    [
+      "soleira livre 0.0,17",
+      true
+    ],
+    [
+      "atravessar porta 0.0,17",
+      true
+    ],
+    [
+      "fechamento com E 0.0,17",
+      true
+    ],
+    [
+      "mira na porta -11.0,6.5",
+      true
+    ],
+    [
+      "abertura em desenvolvimento -11.0,6.5",
+      true
+    ],
+    [
+      "soleira livre -11.0,6.5",
+      true
+    ],
+    [
+      "atravessar porta -11.0,6.5",
+      true
+    ],
+    [
+      "fechamento com E -11.0,6.5",
+      true
+    ],
+    [
+      "mira na porta 11.0,6.5",
+      true
+    ],
+    [
+      "abertura em desenvolvimento 11.0,6.5",
+      true
+    ],
+    [
+      "soleira livre 11.0,6.5",
+      true
+    ],
+    [
+      "atravessar porta 11.0,6.5",
+      true
+    ],
+    [
+      "fechamento com E 11.0,6.5",
+      true
+    ],
+    [
+      "mira na porta 18.0,6.5",
+      true
+    ],
+    [
+      "abertura em desenvolvimento 18.0,6.5",
+      true
+    ],
+    [
+      "soleira livre 18.0,6.5",
+      true
+    ],
+    [
+      "atravessar porta 18.0,6.5",
+      true
+    ],
+    [
+      "fechamento com E 18.0,6.5",
+      true
+    ],
+    [
+      "mira na porta 14.5,10",
+      true
+    ],
+    [
+      "abertura em desenvolvimento 14.5,10",
+      true
+    ],
+    [
+      "soleira livre 14.5,10",
+      true
+    ],
+    [
+      "atravessar porta 14.5,10",
+      true
+    ],
+    [
+      "fechamento com E 14.5,10",
+      true
+    ],
+    [
+      "mira na porta -18.0,6.5",
+      true
+    ],
+    [
+      "abertura em desenvolvimento -18.0,6.5",
+      true
+    ],
+    [
+      "soleira livre -18.0,6.5",
+      true
+    ],
+    [
+      "atravessar porta -18.0,6.5",
+      true
+    ],
+    [
+      "fechamento com E -18.0,6.5",
+      true
+    ],
+    [
+      "vedacao das bordas das onze portas em ambos os lados",
+      true
+    ],
+    [
+      "circulação em hall",
+      true
+    ],
+    [
+      "circulação em estar",
+      true
+    ],
+    [
+      "circulação em jantar",
+      true
+    ],
+    [
+      "circulação em cozinha",
+      true
+    ],
+    [
+      "circulação em despensa",
+      true
+    ],
+    [
+      "circulação em biblioteca",
+      true
+    ],
+    [
+      "circulação em musica",
+      true
+    ],
+    [
+      "circulação em jogos",
+      true
+    ],
+    [
+      "circulação em lavabo",
+      true
+    ],
+    [
+      "circulação em jardim",
+      true
+    ],
+    [
+      "circulação em escritorio",
+      true
+    ],
+    [
+      "subida ao mezanino",
+      true
+    ],
+    [
+      "descida do mezanino",
+      true
+    ],
+    [
+      "aplicar trancas originais em desenvolvimento",
+      true
+    ],
+    [
+      "retorno ao modo normal e reinício",
+      true
+    ],
+    [
+      "recursos de desenvolvimento desabilitados fora de servidor local",
+      true
+    ],
+    [
+      "configuração pelo menu",
+      true
+    ],
+    [
+      "trancas originais pelo menu",
+      true
+    ],
+    [
+      "visualização do estado original",
+      true
+    ]
+  ],
+  "portasTestadas": [
+    [
+      4,
+      6.5
+    ],
+    [
+      4,
+      13.5
+    ],
+    [
+      -4,
+      13.5
+    ],
+    [
+      -4,
+      6.5
+    ],
+    [
+      0,
+      17
+    ],
+    [
+      -11,
+      6.5
+    ],
+    [
+      11,
+      6.5
+    ],
+    [
+      18,
+      6.5
+    ],
+    [
+      14.5,
+      10
+    ],
+    [
+      -18,
+      6.5
+    ]
+  ],
+  "circulacao": [
+    [
+      "hall",
+      1936
+    ],
+    [
+      "estar",
+      440
+    ],
+    [
+      "jantar",
+      558
+    ],
+    [
+      "cozinha",
+      736
+    ],
+    [
+      "despensa",
+      525
+    ],
+    [
+      "biblioteca",
+      532
+    ],
+    [
+      "musica",
+      637
+    ],
+    [
+      "jogos",
+      671
+    ],
+    [
+      "lavabo",
+      848
+    ],
+    [
+      "jardim",
+      437
+    ],
+    [
+      "escritorio",
+      734
+    ]
+  ],
+  "raiosFechamento": 2904,
+  "frestas": [],
+  "espelho": {
+    "pixelsComCor": 196608,
+    "pixelsAlterados": 196521
+  },
+  "erros": []
+}

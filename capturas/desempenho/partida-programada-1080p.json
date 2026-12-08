@@ -1,0 +1,552 @@
+{
+  "perfil": "media",
+  "viewport": [
+    1920,
+    1080
+  ],
+  "pixelRatio": 0.9,
+  "duracaoAtiva": 60.029,
+  "fps": 42.262906261973384,
+  "low1": 19.446522064321417,
+  "p95": 33.5,
+  "p99": 50.10000000000582,
+  "cpuMs": 13.422191564544336,
+  "drawCalls": 429.2096964919196,
+  "triangulos": 911377.2274339772,
+  "travadas": 35,
+  "travadasDetalhe": [
+    {
+      "tempo": 12.28,
+      "ms": 50.1,
+      "cpuQuadroAnterior": 11.2,
+      "programas": 113,
+      "posicao": [
+        -7.4,
+        5.34,
+        1.5
+      ],
+      "lanterna": true
+    },
+    {
+      "tempo": 12.45,
+      "ms": 50.1,
+      "cpuQuadroAnterior": 14.3,
+      "programas": 113,
+      "posicao": [
+        -7.41,
+        5.34,
+        1.74
+      ],
+      "lanterna": true
+    },
+    {
+      "tempo": 13.17,
+      "ms": 66.8,
+      "cpuQuadroAnterior": 11.6,
+      "programas": 113,
+      "posicao": [
+        -7.47,
+        5.34,
+        3.42
+      ],
+      "lanterna": true
+    },
+    {
+      "tempo": 16.47,
+      "ms": 50.1,
+      "cpuQuadroAnterior": 28.3,
+      "programas": 113,
+      "posicao": [
+        -7.5,
+        5.34,
+        1.62
+      ],
+      "lanterna": true
+    },
+    {
+      "tempo": 16.52,
+      "ms": 50.1,
+      "cpuQuadroAnterior": 15.3,
+      "programas": 113,
+      "posicao": [
+        -7.38,
+        5.34,
+        1.61
+      ],
+      "lanterna": true
+    },
+    {
+      "tempo": 16.68,
+      "ms": 50.2,
+      "cpuQuadroAnterior": 31.5,
+      "programas": 113,
+      "posicao": [
+        -6.98,
+        5.34,
+        1.6
+      ],
+      "lanterna": true
+    },
+    {
+      "tempo": 16.8,
+      "ms": 50.1,
+      "cpuQuadroAnterior": 14.7,
+      "programas": 113,
+      "posicao": [
+        -6.7,
+        5.34,
+        1.59
+      ],
+      "lanterna": true
+    },
+    {
+      "tempo": 18.12,
+      "ms": 50.2,
+      "cpuQuadroAnterior": 18.5,
+      "programas": 113,
+      "posicao": [
+        -3.54,
+        5.34,
+        1.46
+      ],
+      "lanterna": false
+    },
+    {
+      "tempo": 18.32,
+      "ms": 50.1,
+      "cpuQuadroAnterior": 12.3,
+      "programas": 113,
+      "posicao": [
+        -3.07,
+        5.34,
+        1.44
+      ],
+      "lanterna": false
+    },
+    {
+      "tempo": 20.3,
+      "ms": 50.2,
+      "cpuQuadroAnterior": 18.4,
+      "programas": 113,
+      "posicao": [
+        1.69,
+        5.34,
+        1.24
+      ],
+      "lanterna": false
+    },
+    {
+      "tempo": 23.07,
+      "ms": 50.1,
+      "cpuQuadroAnterior": 27.1,
+      "programas": 113,
+      "posicao": [
+        7.4,
+        5.34,
+        1
+      ],
+      "lanterna": false
+    },
+    {
+      "tempo": 23.3,
+      "ms": 66.8,
+      "cpuQuadroAnterior": 53.6,
+      "programas": 113,
+      "posicao": [
+        7.4,
+        5.34,
+        1
+      ],
+      "lanterna": false
+    },
+    {
+      "tempo": 23.58,
+      "ms": 50.1,
+      "cpuQuadroAnterior": 23.8,
+      "programas": 113,
+      "posicao": [
+        7.42,
+        5.34,
+        1.56
+      ],
+      "lanterna": false
+    },
+    {
+      "tempo": 23.87,
+      "ms": 50.1,
+      "cpuQuadroAnterior": 41.1,
+      "programas": 113,
+      "posicao": [
+        7.44,
+        5.34,
+        2.24
+      ],
+      "lanterna": false
+    },
+    {
+      "tempo": 24.33,
+      "ms": 50.1,
+      "cpuQuadroAnterior": 28.9,
+      "programas": 113,
+      "posicao": [
+        7.47,
+        5.34,
+        3.36
+      ],
+      "lanterna": true
+    },
+    {
+      "tempo": 24.38,
+      "ms": 50.1,
+      "cpuQuadroAnterior": 35.7,
+      "programas": 113,
+      "posicao": [
+        7.48,
+        5.34,
+        3.48
+      ],
+      "lanterna": true
+    },
+    {
+      "tempo": 24.5,
+      "ms": 50.1,
+      "cpuQuadroAnterior": 11.3,
+      "programas": 113,
+      "posicao": [
+        7.49,
+        5.34,
+        3.76
+      ],
+      "lanterna": true
+    },
+    {
+      "tempo": 25.35,
+      "ms": 50.1,
+      "cpuQuadroAnterior": 21.5,
+      "programas": 113,
+      "posicao": [
+        7.5,
+        5.34,
+        4.12
+      ],
+      "lanterna": true
+    },
+    {
+      "tempo": 38.56,
+      "ms": 50.1,
+      "cpuQuadroAnterior": 37.1,
+      "programas": 113,
+      "posicao": [
+        -1.08,
+        5.34,
+        8.55
+      ],
+      "lanterna": true
+    },
+    {
+      "tempo": 43.56,
+      "ms": 50.1,
+      "cpuQuadroAnterior": 48.3,
+      "programas": 113,
+      "posicao": [
+        -1.96,
+        1.7,
+        15.75
+      ],
+      "lanterna": false
+    },
+    {
+      "tempo": 48.36,
+      "ms": 50.1,
+      "cpuQuadroAnterior": 15.3,
+      "programas": 113,
+      "posicao": [
+        -0.04,
+        5.34,
+        8.6
+      ],
+      "lanterna": true
+    },
+    {
+      "tempo": 52.4,
+      "ms": 50.1,
+      "cpuQuadroAnterior": 14.3,
+      "programas": 113,
+      "posicao": [
+        -0.24,
+        5.34,
+        1.6
+      ],
+      "lanterna": true
+    },
+    {
+      "tempo": 60.26,
+      "ms": 50.1,
+      "cpuQuadroAnterior": 17.1,
+      "programas": 113,
+      "posicao": [
+        -6.94,
+        5.34,
+        1.6
+      ],
+      "lanterna": true
+    },
+    {
+      "tempo": 60.33,
+      "ms": 50.1,
+      "cpuQuadroAnterior": 16,
+      "programas": 113,
+      "posicao": [
+        -6.78,
+        5.34,
+        1.59
+      ],
+      "lanterna": true
+    },
+    {
+      "tempo": 63.55,
+      "ms": 50.1,
+      "cpuQuadroAnterior": 9.9,
+      "programas": 113,
+      "posicao": [
+        0.93,
+        5.34,
+        1.27
+      ],
+      "lanterna": true
+    },
+    {
+      "tempo": 63.86,
+      "ms": 50.2,
+      "cpuQuadroAnterior": 45.5,
+      "programas": 113,
+      "posicao": [
+        1.69,
+        5.34,
+        1.24
+      ],
+      "lanterna": true
+    },
+    {
+      "tempo": 64.1,
+      "ms": 50.1,
+      "cpuQuadroAnterior": 39.4,
+      "programas": 113,
+      "posicao": [
+        2.25,
+        5.34,
+        1.22
+      ],
+      "lanterna": true
+    },
+    {
+      "tempo": 64.18,
+      "ms": 50.2,
+      "cpuQuadroAnterior": 18.7,
+      "programas": 113,
+      "posicao": [
+        2.45,
+        5.34,
+        1.21
+      ],
+      "lanterna": true
+    },
+    {
+      "tempo": 64.26,
+      "ms": 50.2,
+      "cpuQuadroAnterior": 9.7,
+      "programas": 113,
+      "posicao": [
+        2.65,
+        5.34,
+        1.2
+      ],
+      "lanterna": true
+    },
+    {
+      "tempo": 64.55,
+      "ms": 50.2,
+      "cpuQuadroAnterior": 14.2,
+      "programas": 113,
+      "posicao": [
+        3.33,
+        5.34,
+        1.17
+      ],
+      "lanterna": true
+    },
+    {
+      "tempo": 66.78,
+      "ms": 50.1,
+      "cpuQuadroAnterior": 13.6,
+      "programas": 113,
+      "posicao": [
+        7.44,
+        5.34,
+        1
+      ],
+      "lanterna": false
+    },
+    {
+      "tempo": 66.9,
+      "ms": 50.1,
+      "cpuQuadroAnterior": 28.9,
+      "programas": 113,
+      "posicao": [
+        7.44,
+        5.34,
+        1
+      ],
+      "lanterna": false
+    },
+    {
+      "tempo": 67.03,
+      "ms": 50.2,
+      "cpuQuadroAnterior": 14.8,
+      "programas": 113,
+      "posicao": [
+        7.45,
+        5.34,
+        1.24
+      ],
+      "lanterna": false
+    },
+    {
+      "tempo": 67.5,
+      "ms": 50.1,
+      "cpuQuadroAnterior": 12,
+      "programas": 113,
+      "posicao": [
+        7.47,
+        5.34,
+        2.36
+      ],
+      "lanterna": false
+    },
+    {
+      "tempo": 67.93,
+      "ms": 50.3,
+      "cpuQuadroAnterior": 7.7,
+      "programas": 113,
+      "posicao": [
+        7.49,
+        5.34,
+        3.4
+      ],
+      "lanterna": false
+    }
+  ],
+  "distancia": 119.14199999999984,
+  "alturaCamera": [
+    1.6999999999999997,
+    5.34
+  ],
+  "chegadas": [
+    {
+      "indice": 0,
+      "tempo": 3.0165,
+      "nivel": 3.64
+    },
+    {
+      "indice": 1,
+      "tempo": 4.449699999999997,
+      "nivel": 3.64
+    },
+    {
+      "indice": 2,
+      "tempo": 8.016300000000003,
+      "nivel": 3.64
+    },
+    {
+      "indice": 3,
+      "tempo": 11.7325,
+      "nivel": 3.64
+    },
+    {
+      "indice": 4,
+      "tempo": 13.499100000000006,
+      "nivel": 3.64
+    },
+    {
+      "indice": 5,
+      "tempo": 15.815600000000005,
+      "nivel": 3.64
+    },
+    {
+      "indice": 6,
+      "tempo": 22.698800000000002,
+      "nivel": 3.64
+    },
+    {
+      "indice": 7,
+      "tempo": 24.6985,
+      "nivel": 3.64
+    },
+    {
+      "indice": 8,
+      "tempo": 27.215,
+      "nivel": 3.64
+    },
+    {
+      "indice": 9,
+      "tempo": 33.981,
+      "nivel": 3.64
+    },
+    {
+      "indice": 10,
+      "tempo": 37.514199999999995,
+      "nivel": 3.64
+    },
+    {
+      "indice": 11,
+      "tempo": 38.914100000000005,
+      "nivel": 3.64
+    },
+    {
+      "indice": 12,
+      "tempo": 42.51389999999999,
+      "nivel": 0
+    },
+    {
+      "indice": 0,
+      "tempo": 46.713699999999996,
+      "nivel": 3.64
+    },
+    {
+      "indice": 1,
+      "tempo": 48.130199999999995,
+      "nivel": 3.64
+    },
+    {
+      "indice": 2,
+      "tempo": 51.663399999999996,
+      "nivel": 3.64
+    },
+    {
+      "indice": 3,
+      "tempo": 55.3965,
+      "nivel": 3.64
+    },
+    {
+      "indice": 4,
+      "tempo": 57.113,
+      "nivel": 3.64
+    },
+    {
+      "indice": 5,
+      "tempo": 59.396100000000004,
+      "nivel": 3.64
+    },
+    {
+      "indice": 6,
+      "tempo": 66.2791,
+      "nivel": 3.64
+    }
+  ],
+  "bloqueios": [],
+  "inventarioConcluido": true,
+  "energiaRestaurada": true,
+  "estadoAudio": "running",
+  "reinicioSemAcumulo": true,
+  "nota": "Loop real MotorJogo.quadro com controles programados, física, raycasts, HUD e mecanismos. Inventário 360 graus por 3 s, excluído das estatísticas ativas; áudio com volume zero e estado registrado. Não substitui teste manual ou VR."
+}

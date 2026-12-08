@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import {marcarArquitetura,separarDecoracao,definirVisibilidade} from '../visibilidade.js';
 import {bancada,compactarCenario} from '../terreo/cenografia.js';
 import {criarMateriais} from '../terreo/materiais.js';
 import {envelhecerSala} from '../terreo/desgaste.js';
@@ -17,15 +18,20 @@ export function construirAndarSuperior(cena,fisica,grupo,mecanismos,acessos,ener
   const comodo=new THREE.Group();comodo.name=sala.numero+'. '+sala.nome;comodo.position.set(sala.x,alturaSuperior,sala.z);andar.add(comodo);
   const h=bancada(comodo,fisica,materiais,mecanismos,0,acessos,true);
   if(sala.id==='corredor')arquiteturaCorredor(h,ambientesSuperiores);else arquiteturaComodo(h,sala);
+  marcarArquitetura(comodo);
   decorar[sala.id](h);envelhecerSala(h,{...sala,x:0,z:0,h:alturaComodos});
   fisica.registrarPiso(sala.x,sala.z,sala.l,sala.p,alturaSuperior);
   fisica.areas.push({x:sala.x,z:sala.z,l:sala.l,p:sala.p,minY:alturaSuperior,maxY:alturaSuperior+alturaComodos,permite:()=>acessos.permite(sala.id)});
   ambientes.push({sala,h,grupo:comodo});
  }
  const iluminar=iluminarSuperior(cena,ambientes,energia);
- for(const {grupo} of ambientes)compactarCenario(grupo);
- return {ambientes,atualizar(posicao){
-  iluminar(posicao);
-  for(const {grupo,sala} of ambientes)grupo.visible=posicao.y>alturaSuperior+.6 && (sala.id==='corredor'||Math.hypot(posicao.x-sala.x,posicao.z-sala.z)<8.5);
+ for(const {grupo} of ambientes){compactarCenario(grupo);separarDecoracao(grupo);}
+ return {ambientes,atualizar(posicao,animacao=false){
+  iluminar(posicao,animacao);
+  for(const {grupo,sala} of ambientes){
+   const anterior=grupo.decoracaoCenario.visible;
+   const limite=anterior?13:11;
+   definirVisibilidade(grupo,posicao.y>alturaSuperior+.4&&(sala.id==='corredor'||Math.hypot(posicao.x-sala.x,posicao.z-sala.z)<limite));
+  }
  }};
 }

@@ -1,0 +1,149 @@
+{
+  "limites": "Vistas fixas, aquecimento de 2 s e coleta de pelo menos 5 s. Diagnóstico, não benchmark final. Luzes são atualizadas e animação é sinalizada em cada quadro. O teste de luzes zera intensidades, mantendo a quantidade de fontes nos shaders. Antialias exige novo contexto; colisões e raycasts são medidos separadamente. Decoração pode ser isolada no motor atualizado. gpuMs é tempo da GPU quando timer queries não disjuntas estão disponíveis.",
+  "resultados": [
+    {
+      "vista": "hall",
+      "modo": "base",
+      "amostras": 300,
+      "fps": 59.80265125087212,
+      "drawCalls": 352,
+      "gpuMs": 10.264664909698988,
+      "amostrasGPU": 299
+    },
+    {
+      "vista": "hall",
+      "modo": "sombras",
+      "amostras": 301,
+      "fps": 60.00438570260928,
+      "drawCalls": 203,
+      "gpuMs": 10.007122273333342,
+      "amostrasGPU": 300
+    },
+    {
+      "vista": "hall",
+      "modo": "reflexos",
+      "amostras": 301,
+      "fps": 60.00677817427876,
+      "drawCalls": 351.5049833887043,
+      "gpuMs": 10.374492802675581,
+      "amostrasGPU": 299
+    },
+    {
+      "vista": "hall",
+      "modo": "luzes",
+      "amostras": 301,
+      "fps": 60.003189538314054,
+      "drawCalls": 351.5049833887043,
+      "gpuMs": 9.672759433333333,
+      "amostrasGPU": 300
+    },
+    {
+      "vista": "hall",
+      "modo": "pbr",
+      "amostras": 301,
+      "fps": 60.003189538314054,
+      "drawCalls": 351.5049833887043,
+      "gpuMs": 7.5891500800000085,
+      "amostrasGPU": 300
+    },
+    {
+      "vista": "hall",
+      "modo": "particulas",
+      "amostras": 301,
+      "fps": 60.00558191459691,
+      "drawCalls": 352.98006644518273,
+      "gpuMs": 10.21062852,
+      "amostrasGPU": 300
+    },
+    {
+      "vista": "hall",
+      "modo": "resolucao",
+      "amostras": 301,
+      "fps": 60.003189538314395,
+      "drawCalls": 351.5049833887043,
+      "gpuMs": 9.495938566666661,
+      "amostrasGPU": 300
+    },
+    {
+      "vista": "hall",
+      "modo": "decoracao",
+      "amostras": 300,
+      "fps": 59.806227821857384,
+      "drawCalls": 242.12333333333333,
+      "gpuMs": 8.221507515050165,
+      "amostrasGPU": 299
+    },
+    {
+      "vista": "espelho",
+      "modo": "base",
+      "amostras": 301,
+      "fps": 60.00438570260928,
+      "drawCalls": 266.9202657807309,
+      "gpuMs": 9.543991488294306,
+      "amostrasGPU": 299
+    },
+    {
+      "vista": "espelho",
+      "modo": "sombras",
+      "amostras": 251,
+      "fps": 50.031892840057516,
+      "drawCalls": 218.85657370517927,
+      "gpuMs": 8.927408512000005,
+      "amostrasGPU": 250
+    },
+    {
+      "vista": "espelho",
+      "modo": "reflexos",
+      "amostras": 301,
+      "fps": 60.00438570260964,
+      "drawCalls": 202.9734219269103,
+      "gpuMs": 8.681142059999999,
+      "amostrasGPU": 300
+    },
+    {
+      "vista": "espelho",
+      "modo": "luzes",
+      "amostras": 301,
+      "fps": 60.003189538314395,
+      "drawCalls": 266.9202657807309,
+      "gpuMs": 9.068967137123746,
+      "amostrasGPU": 299
+    },
+    {
+      "vista": "espelho",
+      "modo": "pbr",
+      "amostras": 301,
+      "fps": 60.003189538314054,
+      "drawCalls": 266.9202657807309,
+      "gpuMs": 8.187239643333333,
+      "amostrasGPU": 300
+    },
+    {
+      "vista": "espelho",
+      "modo": "particulas",
+      "amostras": 301,
+      "fps": 60.003189538314054,
+      "drawCalls": 264.3887043189369,
+      "gpuMs": 9.058367603333334,
+      "amostrasGPU": 300
+    },
+    {
+      "vista": "espelho",
+      "modo": "resolucao",
+      "amostras": 301,
+      "fps": 60.00677817427876,
+      "drawCalls": 269.4518272425249,
+      "gpuMs": 8.492684882943143,
+      "amostrasGPU": 299
+    },
+    {
+      "vista": "espelho",
+      "modo": "decoracao",
+      "amostras": 301,
+      "fps": 60.00438570260928,
+      "drawCalls": 151.51495016611295,
+      "gpuMs": 8.16746360666667,
+      "amostrasGPU": 300
+    }
+  ]
+}

@@ -1,0 +1,489 @@
+{
+  "resultados": [
+    [
+      "recursos prontos",
+      true
+    ],
+    [
+      "inicio liberado",
+      true
+    ],
+    [
+      "cinco perfis",
+      true
+    ],
+    [
+      "adaptacao disponivel",
+      true
+    ],
+    [
+      "preparacao de perfil preserva energia",
+      true
+    ],
+    [
+      "preparacao de perfil preserva camera",
+      true
+    ],
+    [
+      "preparacao de perfil preserva lanterna",
+      true
+    ],
+    [
+      "preparacao de perfil preserva renderer",
+      true
+    ],
+    [
+      "preparacao de perfil libera cena",
+      true
+    ],
+    [
+      "uma unica atualizacao de buffer por ratio",
+      true
+    ],
+    [
+      "baixa: mesmo renderer",
+      true
+    ],
+    [
+      "baixa: todas imagens prontas",
+      true
+    ],
+    [
+      "baixa: sem imagens provisorias",
+      true
+    ],
+    [
+      "baixa: limites para raycast",
+      true
+    ],
+    [
+      "baixa: orcamento de sombras",
+      true
+    ],
+    [
+      "baixa: colisores preservados",
+      true
+    ],
+    [
+      "baixa: mecanismos preservados",
+      true
+    ],
+    [
+      "baixa: limites de anisotropia",
+      true
+    ],
+    [
+      "baixa: alvo 3cba7289-46f8-474b-8699-28dc1e5200ae",
+      true
+    ],
+    [
+      "baixa: material 3cba7289-46f8-474b-8699-28dc1e5200ae",
+      true
+    ],
+    [
+      "baixa: alvo 816ddea5-4172-4df4-be1b-2e752239e945",
+      true
+    ],
+    [
+      "baixa: material 816ddea5-4172-4df4-be1b-2e752239e945",
+      true
+    ],
+    [
+      "baixa: vaga compartilhada com uma luz por andar",
+      true
+    ],
+    [
+      "baixa: vaga de sombra no terreo",
+      true
+    ],
+    [
+      "baixa: vaga de sombra no superior",
+      true
+    ],
+    [
+      "baixa: vaga de sombra no terreo",
+      true
+    ],
+    [
+      "media: mesmo renderer",
+      true
+    ],
+    [
+      "media: todas imagens prontas",
+      true
+    ],
+    [
+      "media: sem imagens provisorias",
+      true
+    ],
+    [
+      "media: limites para raycast",
+      true
+    ],
+    [
+      "media: orcamento de sombras",
+      true
+    ],
+    [
+      "media: colisores preservados",
+      true
+    ],
+    [
+      "media: mecanismos preservados",
+      true
+    ],
+    [
+      "media: limites de anisotropia",
+      true
+    ],
+    [
+      "media: alvo 3cba7289-46f8-474b-8699-28dc1e5200ae",
+      true
+    ],
+    [
+      "media: material 3cba7289-46f8-474b-8699-28dc1e5200ae",
+      true
+    ],
+    [
+      "media: alvo 816ddea5-4172-4df4-be1b-2e752239e945",
+      true
+    ],
+    [
+      "media: material 816ddea5-4172-4df4-be1b-2e752239e945",
+      true
+    ],
+    [
+      "media: vaga compartilhada com uma luz por andar",
+      true
+    ],
+    [
+      "media: vaga de sombra no terreo",
+      true
+    ],
+    [
+      "media: vaga de sombra no superior",
+      true
+    ],
+    [
+      "media: vaga de sombra no terreo",
+      true
+    ],
+    [
+      "alta: mesmo renderer",
+      true
+    ],
+    [
+      "alta: todas imagens prontas",
+      true
+    ],
+    [
+      "alta: sem imagens provisorias",
+      true
+    ],
+    [
+      "alta: limites para raycast",
+      true
+    ],
+    [
+      "alta: orcamento de sombras",
+      true
+    ],
+    [
+      "alta: colisores preservados",
+      true
+    ],
+    [
+      "alta: mecanismos preservados",
+      true
+    ],
+    [
+      "alta: limites de anisotropia",
+      true
+    ],
+    [
+      "alta: alvo 3cba7289-46f8-474b-8699-28dc1e5200ae",
+      true
+    ],
+    [
+      "alta: material 3cba7289-46f8-474b-8699-28dc1e5200ae",
+      true
+    ],
+    [
+      "alta: alvo 816ddea5-4172-4df4-be1b-2e752239e945",
+      true
+    ],
+    [
+      "alta: material 816ddea5-4172-4df4-be1b-2e752239e945",
+      true
+    ],
+    [
+      "alta: vaga compartilhada com uma luz por andar",
+      true
+    ],
+    [
+      "alta: vaga de sombra no terreo",
+      true
+    ],
+    [
+      "alta: vaga de sombra no superior",
+      true
+    ],
+    [
+      "alta: vaga de sombra no terreo",
+      true
+    ],
+    [
+      "ultra: mesmo renderer",
+      true
+    ],
+    [
+      "ultra: todas imagens prontas",
+      true
+    ],
+    [
+      "ultra: sem imagens provisorias",
+      true
+    ],
+    [
+      "ultra: limites para raycast",
+      true
+    ],
+    [
+      "ultra: orcamento de sombras",
+      true
+    ],
+    [
+      "ultra: colisores preservados",
+      true
+    ],
+    [
+      "ultra: mecanismos preservados",
+      true
+    ],
+    [
+      "ultra: limites de anisotropia",
+      true
+    ],
+    [
+      "ultra: alvo 3cba7289-46f8-474b-8699-28dc1e5200ae",
+      true
+    ],
+    [
+      "ultra: material 3cba7289-46f8-474b-8699-28dc1e5200ae",
+      true
+    ],
+    [
+      "ultra: alvo 816ddea5-4172-4df4-be1b-2e752239e945",
+      true
+    ],
+    [
+      "ultra: material 816ddea5-4172-4df4-be1b-2e752239e945",
+      true
+    ],
+    [
+      "ultra: vaga compartilhada com uma luz por andar",
+      true
+    ],
+    [
+      "ultra: vaga de sombra no terreo",
+      true
+    ],
+    [
+      "ultra: vaga de sombra no superior",
+      true
+    ],
+    [
+      "ultra: vaga de sombra no terreo",
+      true
+    ],
+    [
+      "automatica: mesmo renderer",
+      true
+    ],
+    [
+      "automatica: todas imagens prontas",
+      true
+    ],
+    [
+      "automatica: sem imagens provisorias",
+      true
+    ],
+    [
+      "automatica: limites para raycast",
+      true
+    ],
+    [
+      "automatica: orcamento de sombras",
+      true
+    ],
+    [
+      "automatica: colisores preservados",
+      true
+    ],
+    [
+      "automatica: mecanismos preservados",
+      true
+    ],
+    [
+      "automatica: limites de anisotropia",
+      true
+    ],
+    [
+      "automatica: alvo 3cba7289-46f8-474b-8699-28dc1e5200ae",
+      true
+    ],
+    [
+      "automatica: material 3cba7289-46f8-474b-8699-28dc1e5200ae",
+      true
+    ],
+    [
+      "automatica: alvo 816ddea5-4172-4df4-be1b-2e752239e945",
+      true
+    ],
+    [
+      "automatica: material 816ddea5-4172-4df4-be1b-2e752239e945",
+      true
+    ],
+    [
+      "automatica: vaga compartilhada com uma luz por andar",
+      true
+    ],
+    [
+      "automatica: vaga de sombra no terreo",
+      true
+    ],
+    [
+      "automatica: vaga de sombra no superior",
+      true
+    ],
+    [
+      "automatica: vaga de sombra no terreo",
+      true
+    ],
+    [
+      "troca de andar nao compila shaders",
+      true
+    ],
+    [
+      "quatro mapas clonados do assoalho",
+      true
+    ],
+    [
+      "clones com imagens reais",
+      true
+    ],
+    [
+      "estrutura visivel: corredor",
+      true
+    ],
+    [
+      "estrutura independente da decoracao: corredor",
+      true
+    ],
+    [
+      "decoracao separada: corredor",
+      true
+    ],
+    [
+      "estrutura visivel: principal",
+      true
+    ],
+    [
+      "estrutura independente da decoracao: principal",
+      true
+    ],
+    [
+      "decoracao separada: principal",
+      true
+    ],
+    [
+      "estrutura visivel: infantil",
+      true
+    ],
+    [
+      "estrutura independente da decoracao: infantil",
+      true
+    ],
+    [
+      "decoracao separada: infantil",
+      true
+    ],
+    [
+      "estrutura visivel: hospedes",
+      true
+    ],
+    [
+      "estrutura independente da decoracao: hospedes",
+      true
+    ],
+    [
+      "decoracao separada: hospedes",
+      true
+    ],
+    [
+      "estrutura visivel: banheiro",
+      true
+    ],
+    [
+      "estrutura independente da decoracao: banheiro",
+      true
+    ],
+    [
+      "decoracao separada: banheiro",
+      true
+    ],
+    [
+      "estrutura visivel: particular",
+      true
+    ],
+    [
+      "estrutura independente da decoracao: particular",
+      true
+    ],
+    [
+      "decoracao separada: particular",
+      true
+    ],
+    [
+      "estrutura visivel: costura",
+      true
+    ],
+    [
+      "estrutura independente da decoracao: costura",
+      true
+    ],
+    [
+      "decoracao separada: costura",
+      true
+    ],
+    [
+      "estrutura visivel: interditado",
+      true
+    ],
+    [
+      "estrutura independente da decoracao: interditado",
+      true
+    ],
+    [
+      "decoracao separada: interditado",
+      true
+    ],
+    [
+      "automatico reduz custo sustentado",
+      true
+    ],
+    [
+      "pausa nao adapta",
+      true
+    ],
+    [
+      "reinicio nao acumula colisores",
+      true
+    ],
+    [
+      "reinicio preserva energia desligada",
+      true
+    ]
+  ],
+  "falhas": []
+}

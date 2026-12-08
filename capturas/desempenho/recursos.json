@@ -1,0 +1,371 @@
+{
+  "imagens": [
+    {
+      "arquivo": "recursos\\texturas\\terreo\\pbr\\WoodFloor055-cor.jpg",
+      "bytes": 207116,
+      "dimensoes": [
+        1024,
+        1024
+      ],
+      "estimativaRGBA8ComMipmaps": 5592406
+    },
+    {
+      "arquivo": "recursos\\texturas\\terreo\\tapete.jpg",
+      "bytes": 133365,
+      "dimensoes": [
+        768,
+        512
+      ],
+      "estimativaRGBA8ComMipmaps": 2097152
+    },
+    {
+      "arquivo": "recursos\\texturas\\terreo\\pbr\\Fabric030-normal.jpg",
+      "bytes": 124101,
+      "dimensoes": [
+        512,
+        512
+      ],
+      "estimativaRGBA8ComMipmaps": 1398102
+    },
+    {
+      "arquivo": "recursos\\texturas\\terreo\\pbr\\Fabric030-oclusao.jpg",
+      "bytes": 108909,
+      "dimensoes": [
+        512,
+        512
+      ],
+      "estimativaRGBA8ComMipmaps": 1398102
+    },
+    {
+      "arquivo": "recursos\\texturas\\terreo\\pbr\\Fabric030-rugosidade.jpg",
+      "bytes": 104539,
+      "dimensoes": [
+        512,
+        512
+      ],
+      "estimativaRGBA8ComMipmaps": 1398102
+    },
+    {
+      "arquivo": "recursos\\texturas\\terreo\\pbr\\Fabric030-cor.jpg",
+      "bytes": 76706,
+      "dimensoes": [
+        512,
+        512
+      ],
+      "estimativaRGBA8ComMipmaps": 1398102
+    },
+    {
+      "arquivo": "recursos\\texturas\\terreo\\pbr\\Marble006-cor.jpg",
+      "bytes": 69072,
+      "dimensoes": [
+        512,
+        512
+      ],
+      "estimativaRGBA8ComMipmaps": 1398102
+    },
+    {
+      "arquivo": "recursos\\texturas\\terreo\\pbr\\Leather001-rugosidade.jpg",
+      "bytes": 56245,
+      "dimensoes": [
+        512,
+        512
+      ],
+      "estimativaRGBA8ComMipmaps": 1398102
+    },
+    {
+      "arquivo": "recursos\\texturas\\terreo\\pbr\\Plaster001-normal.jpg",
+      "bytes": 55541,
+      "dimensoes": [
+        512,
+        512
+      ],
+      "estimativaRGBA8ComMipmaps": 1398102
+    },
+    {
+      "arquivo": "recursos\\texturas\\terreo\\pbr\\Wood051-rugosidade.jpg",
+      "bytes": 52653,
+      "dimensoes": [
+        512,
+        512
+      ],
+      "estimativaRGBA8ComMipmaps": 1398102
+    },
+    {
+      "arquivo": "recursos\\texturas\\terreo\\pbr\\Marble018-rugosidade.jpg",
+      "bytes": 51966,
+      "dimensoes": [
+        512,
+        512
+      ],
+      "estimativaRGBA8ComMipmaps": 1398102
+    },
+    {
+      "arquivo": "recursos\\texturas\\terreo\\pbr\\Tiles001-rugosidade.jpg",
+      "bytes": 46527,
+      "dimensoes": [
+        512,
+        512
+      ],
+      "estimativaRGBA8ComMipmaps": 1398102
+    },
+    {
+      "arquivo": "recursos\\texturas\\terreo\\pbr\\Marble018-cor.jpg",
+      "bytes": 43928,
+      "dimensoes": [
+        512,
+        512
+      ],
+      "estimativaRGBA8ComMipmaps": 1398102
+    },
+    {
+      "arquivo": "recursos\\texturas\\terreo\\pbr\\WoodFloor055-rugosidade.jpg",
+      "bytes": 43176,
+      "dimensoes": [
+        512,
+        512
+      ],
+      "estimativaRGBA8ComMipmaps": 1398102
+    },
+    {
+      "arquivo": "recursos\\texturas\\terreo\\pbr\\Wood051-normal.jpg",
+      "bytes": 42913,
+      "dimensoes": [
+        512,
+        512
+      ],
+      "estimativaRGBA8ComMipmaps": 1398102
+    },
+    {
+      "arquivo": "recursos\\texturas\\terreo\\pbr\\Leather001-normal.jpg",
+      "bytes": 39496,
+      "dimensoes": [
+        512,
+        512
+      ],
+      "estimativaRGBA8ComMipmaps": 1398102
+    },
+    {
+      "arquivo": "recursos\\texturas\\terreo\\pbr\\Marble006-rugosidade.jpg",
+      "bytes": 38681,
+      "dimensoes": [
+        512,
+        512
+      ],
+      "estimativaRGBA8ComMipmaps": 1398102
+    },
+    {
+      "arquivo": "recursos\\texturas\\terreo\\pbr\\Wood051-cor.jpg",
+      "bytes": 37471,
+      "dimensoes": [
+        512,
+        512
+      ],
+      "estimativaRGBA8ComMipmaps": 1398102
+    },
+    {
+      "arquivo": "recursos\\texturas\\terreo\\pbr\\Leather001-cor.jpg",
+      "bytes": 34116,
+      "dimensoes": [
+        512,
+        512
+      ],
+      "estimativaRGBA8ComMipmaps": 1398102
+    },
+    {
+      "arquivo": "recursos\\texturas\\terreo\\pbr\\WoodFloor055-oclusao.jpg",
+      "bytes": 32838,
+      "dimensoes": [
+        512,
+        512
+      ],
+      "estimativaRGBA8ComMipmaps": 1398102
+    },
+    {
+      "arquivo": "recursos\\texturas\\terreo\\pbr\\Tiles001-normal.jpg",
+      "bytes": 31151,
+      "dimensoes": [
+        512,
+        512
+      ],
+      "estimativaRGBA8ComMipmaps": 1398102
+    },
+    {
+      "arquivo": "recursos\\texturas\\terreo\\pbr\\Plaster001-cor.jpg",
+      "bytes": 29646,
+      "dimensoes": [
+        512,
+        512
+      ],
+      "estimativaRGBA8ComMipmaps": 1398102
+    },
+    {
+      "arquivo": "recursos\\texturas\\terreo\\pbr\\Tiles001-cor.jpg",
+      "bytes": 29201,
+      "dimensoes": [
+        512,
+        512
+      ],
+      "estimativaRGBA8ComMipmaps": 1398102
+    },
+    {
+      "arquivo": "recursos\\texturas\\terreo\\pbr\\Plaster001-rugosidade.jpg",
+      "bytes": 28363,
+      "dimensoes": [
+        512,
+        512
+      ],
+      "estimativaRGBA8ComMipmaps": 1398102
+    },
+    {
+      "arquivo": "recursos\\texturas\\terreo\\retrato-01.jpg",
+      "bytes": 26934,
+      "dimensoes": [
+        384,
+        512
+      ],
+      "estimativaRGBA8ComMipmaps": 1048576
+    },
+    {
+      "arquivo": "recursos\\texturas\\terreo\\retrato-02.jpg",
+      "bytes": 25608,
+      "dimensoes": [
+        384,
+        512
+      ],
+      "estimativaRGBA8ComMipmaps": 1048576
+    },
+    {
+      "arquivo": "recursos\\texturas\\terreo\\retrato-04.jpg",
+      "bytes": 23639,
+      "dimensoes": [
+        384,
+        512
+      ],
+      "estimativaRGBA8ComMipmaps": 1048576
+    },
+    {
+      "arquivo": "recursos\\texturas\\terreo\\retrato-03.jpg",
+      "bytes": 22232,
+      "dimensoes": [
+        384,
+        512
+      ],
+      "estimativaRGBA8ComMipmaps": 1048576
+    },
+    {
+      "arquivo": "recursos\\texturas\\terreo\\pbr\\Metal032-rugosidade.jpg",
+      "bytes": 15685,
+      "dimensoes": [
+        512,
+        512
+      ],
+      "estimativaRGBA8ComMipmaps": 1398102
+    },
+    {
+      "arquivo": "recursos\\texturas\\terreo\\pbr\\WoodFloor055-normal.jpg",
+      "bytes": 13553,
+      "dimensoes": [
+        512,
+        512
+      ],
+      "estimativaRGBA8ComMipmaps": 1398102
+    },
+    {
+      "arquivo": "recursos\\texturas\\terreo\\pbr\\Metal032-cor.jpg",
+      "bytes": 12354,
+      "dimensoes": [
+        512,
+        512
+      ],
+      "estimativaRGBA8ComMipmaps": 1398102
+    },
+    {
+      "arquivo": "recursos\\texturas\\terreo\\pbr\\Metal032-normal.jpg",
+      "bytes": 7029,
+      "dimensoes": [
+        512,
+        512
+      ],
+      "estimativaRGBA8ComMipmaps": 1398102
+    },
+    {
+      "arquivo": "recursos\\texturas\\terreo\\pbr\\Marble006-normal.jpg",
+      "bytes": 7018,
+      "dimensoes": [
+        512,
+        512
+      ],
+      "estimativaRGBA8ComMipmaps": 1398102
+    },
+    {
+      "arquivo": "recursos\\texturas\\terreo\\pbr\\Marble018-normal.jpg",
+      "bytes": 7013,
+      "dimensoes": [
+        512,
+        512
+      ],
+      "estimativaRGBA8ComMipmaps": 1398102
+    },
+    {
+      "arquivo": "recursos\\texturas\\terreo\\pbr\\Metal032-metal.jpg",
+      "bytes": 6410,
+      "dimensoes": [
+        512,
+        512
+      ],
+      "estimativaRGBA8ComMipmaps": 1398102
+    }
+  ],
+  "modelos": [
+    {
+      "arquivo": "recursos\\modelos\\terreo\\gothic_coffee_table.glb",
+      "bytes": 3265684,
+      "vertices": 21890,
+      "triangulosPorPrimitivas": 23836
+    },
+    {
+      "arquivo": "recursos\\modelos\\terreo\\wooden_bookshelf_worn.glb",
+      "bytes": 2776164,
+      "vertices": 6479,
+      "triangulosPorPrimitivas": 10106
+    },
+    {
+      "arquivo": "recursos\\modelos\\terreo\\tea_set_01.glb",
+      "bytes": 2276156,
+      "vertices": 21875,
+      "triangulosPorPrimitivas": 40296
+    },
+    {
+      "arquivo": "recursos\\modelos\\terreo\\potted_plant_04.glb",
+      "bytes": 2119832,
+      "vertices": 5882,
+      "triangulosPorPrimitivas": 8929
+    },
+    {
+      "arquivo": "recursos\\modelos\\terreo\\dining_chair_02.glb",
+      "bytes": 920096,
+      "vertices": 12891,
+      "triangulosPorPrimitivas": 22013
+    },
+    {
+      "arquivo": "recursos\\modelos\\terreo\\marble_bust_01.glb",
+      "bytes": 897260,
+      "vertices": 9746,
+      "triangulosPorPrimitivas": 17456
+    },
+    {
+      "arquivo": "recursos\\modelos\\terreo\\ornate_mirror_01.glb",
+      "bytes": 676260,
+      "vertices": 8978,
+      "triangulosPorPrimitivas": 14246
+    },
+    {
+      "arquivo": "recursos\\modelos\\terreo\\antique_ceramic_vase_01.glb",
+      "bytes": 524936,
+      "vertices": 5024,
+      "triangulosPorPrimitivas": 9408
+    }
+  ],
+  "duplicatas": [],
+  "nota": "Estimativa RGBA8 por arquivo, incluindo mipmaps. Não mede VRAM real, texturas procedurais, clones com parâmetros distintos nem texturas embutidas nos GLB. Compressão JPEG em disco não equivale à compressão na GPU."
+}

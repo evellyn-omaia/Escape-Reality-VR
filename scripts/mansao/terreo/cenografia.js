@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import {acompanharRecurso} from '../../motor/recursos.js';
 import {RoundedBoxGeometry} from 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/geometries/RoundedBoxGeometry.js';
 import {GLTFLoader} from 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/GLTFLoader.js';
 import {mergeGeometries} from 'https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/utils/BufferGeometryUtils.js';
@@ -64,7 +65,7 @@ export function bancada(grupo, fisica, m, mecanismos = [], deslocamentoX = 0, ac
  const modelo = (id, x, y, z, medida, rot = 0, eixo = 'y') => {
   const suporte = sub(id, x, y, z, rot).grupo;
   if (!modelos.has(id)) modelos.set(id, loader.loadAsync(new URL(id + '.glb', base).href));
-  modelos.get(id).then(({scene}) => {
+  acompanharRecurso(modelos.get(id).then(({scene}) => {
    const cena = scene.clone();
    const caixa = new THREE.Box3().setFromObject(cena);
    const centro = caixa.getCenter(new THREE.Vector3());
@@ -75,7 +76,7 @@ export function bancada(grupo, fisica, m, mecanismos = [], deslocamentoX = 0, ac
    cena.position.z -= centro.z * escala;
    cena.traverse(o => { if (o.isMesh) o.castShadow = o.receiveShadow = true; });
    suporte.add(cena);
-  }).catch(erro => console.error('Modelo do térreo:', id, erro));
+  }));
   return suporte;
  };
  const quadro = (x, y, z, l, a, rot, indice = 1) => {
@@ -109,7 +110,7 @@ export function compactarCenario(grupo) {
  grupo.traverse(o => {
   if (!o.isMesh || Array.isArray(o.material) || o.material.transparent) return;
   for(let pai=o; pai && pai!==grupo; pai=pai.parent) if(pai.userData.avisoMansao || pai.userData.interruptor || pai.userData.preparacaoEnigma || pai.userData.mecanismo) return;
-  const chave=o.material.id+':'+o.castShadow;
+  const chave=o.material.id+':'+o.castShadow+':'+!!o.userData.arquitetura;
   if (!lotes.has(chave)) lotes.set(chave, []);
   lotes.get(chave).push(o);
  });
@@ -131,6 +132,7 @@ export function compactarCenario(grupo) {
   }
   const o = new THREE.Mesh(geo, objetos[0].material);
   o.name = 'cenário estático';
+  o.userData.arquitetura=!!objetos[0].userData.arquitetura;
   o.castShadow = objetos[0].castShadow;
   o.receiveShadow = true;
   grupo.add(o);

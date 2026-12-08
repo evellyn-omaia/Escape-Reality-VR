@@ -3,6 +3,7 @@ const os = require('node:os');
 const path = require('node:path');
 const assert = require('node:assert/strict');
 async function main() {
+ const destino=process.env.CAPTURAS_DESTINO??'capturas/terreo';
  const target = (await (await fetch('http://127.0.0.1:9222/json/list')).json()).find(t=>t.type==='page');
  const ws = new WebSocket(target.webSocketDebuggerUrl);
  await new Promise(resolve=>ws.addEventListener('open',resolve,{once:true}));
@@ -46,7 +47,7 @@ async function main() {
    await new Promise(r=>setTimeout(r,500));
   }
   await evalPage(`(async()=>{
-   __motor.renderizador.webgl.setAnimationLoop(null);
+   await __motor.pronto;__motor.renderizador.webgl.setAnimationLoop(null);
    window.T=await import('three');
    window.salas=(await import('/scripts/mansao/terreo/planta.js')).salas;
    window.abrirVista=(pos,alvo)=>{
@@ -246,7 +247,7 @@ async function main() {
   }
   const espelho=await evalPage(`(()=>{
    __motor.energia.restaurar();__motor.iluminar.estados.set('lavabo',true);
-   const m=__motor, gl=m.renderizador.webgl;
+   const m=__motor, gl=m.renderizador.webgl;m.renderizador.qualidade('alta');
    const alvo=m.cena.getObjectByName('reflexo do lavatório').getRenderTarget();
    const a=new Uint16Array(384*512*4),b=new Uint16Array(a.length);
    abrirVista([-21.55,1.74,7.14],[-21.55,1.83,9.73]);
@@ -260,11 +261,11 @@ async function main() {
    }
    return {pixelsComCor:cor,pixelsAlterados:alterados};
   })()`);
-  console.log('espelho',espelho,'erros',errors);fs.mkdirSync('capturas/terreo',{recursive:true});fs.writeFileSync('capturas/terreo/validacao-atual.json',JSON.stringify({resolucao:[1600,900],...testes,espelho,erros:errors},null,2));
+  console.log('espelho',espelho,'erros',errors);fs.mkdirSync(destino,{recursive:true});fs.writeFileSync(path.join(destino,'validacao-atual.json'),JSON.stringify({resolucao:[1600,900],...testes,espelho,erros:errors},null,2));
   fs.writeFileSync(path.join(dir,'validacao.json'),JSON.stringify({resolucao:[1600,900],...testes,espelho,erros:errors},null,2));
   assert.deepEqual(testes.falhas,[]);
   assert.deepEqual(errors,[]);
-  assert(espelho.pixelsComCor>20000&&espelho.pixelsAlterados>10000);
+  assert(espelho.pixelsComCor>20000&&espelho.pixelsAlterados>10000);fs.cpSync(dir,destino,{recursive:true});
  } finally {ws.close();}
 }
 main().catch(e=>{console.error(e);process.exitCode=1;});

@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import {acompanharRecurso} from '../../motor/recursos.js';
 import {papelEnvelhecido,tapetePersa} from './desgaste.js';
 
 const base = new URL("../../../recursos/texturas/terreo/", import.meta.url);
@@ -11,10 +12,13 @@ export function texturaTerreo(arquivo, cor = true, u = 1, v = 1) {
   if (!mapas.has(chave)) {
     if (!arquivos.has(arquivo)) {
       const pendentes = [];
+      let concluir, falhar;
+      acompanharRecurso(new Promise((resolve,reject)=>{concluir=resolve;falhar=reject;}));
       const original = carregador.load(new URL(arquivo, base).href, () => {
         for (const textura of pendentes) textura.needsUpdate = true;
         pendentes.length = 0;
-      });
+        concluir();
+      }, undefined, falhar);
       arquivos.set(arquivo, {original, pendentes});
     }
     const {original, pendentes} = arquivos.get(arquivo);
