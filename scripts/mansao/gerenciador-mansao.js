@@ -126,6 +126,8 @@ function criarIluminacao(cena, comodos, grupo, energia) {
  const atualizar=(posicao, tempo, animacao=false) => {
   const {x,z}=posicao;
   if(posicao.y>4.44){for(const luz of [...luzes,foco,apoio])luz.intensity=0;for(const [id,comodo] of comodos)definirVisibilidade(comodo,id==='hall');anterior=null;return;}
+  // Porão e subterrâneo: o térreo fica apagado e só a cozinha (topo da escada) mantém a decoração.
+  if(posicao.y<-1.2){for(const luz of [...luzes,foco,apoio])luz.intensity=0;for(const [id,comodo] of comodos)definirVisibilidade(comodo,id==='cozinha'&&posicao.y>-3.2);anterior=null;return;}
   const atual=z>17?'hall':salas.find(s=>Math.abs(x-s.x)<=(s.l??7)/2 && Math.abs(z-s.z)<=(s.p??7)/2)?.id ?? 'escritorio';
   const ligado=energia.acesa(atual), dados=iluminacao[atual];
   poeira.material.uniforms.tempo.value=tempo*.001;

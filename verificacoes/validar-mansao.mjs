@@ -52,7 +52,8 @@ try{
  const dados=e.serializar();e.reiniciar();e.carregar(dados);t('serializacao',e.acesa('principal'));e.reiniciar();
  a.acessos.configurar(false);t('jardim trancado',!a.acessos.permite('jardim'));t('interditado trancado',!a.acessos.permite('interditado'));
  t('area interditada bloqueia',!f.livre(-7.5,-2,3.64));
- t('bloqueio do andar nao invade terreo',f.areas.filter(r=>r.minY===3.64).length===8);
+ // 8 cômodos + trava da escada do sótão (níveis novos).
+ t('bloqueio do andar nao invade terreo',f.areas.filter(r=>r.minY===3.64).length===9);
  a.acessos.configurar(true);
  for(const m of i.mecanismos){if(m.ambiente){m.valor=m.alvo=1;m.aplicar();}}
  for(const s of salas){

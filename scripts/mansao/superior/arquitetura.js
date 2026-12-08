@@ -33,7 +33,9 @@ export function arquiteturaCorredor(h,salas){
  const piso=h.m.piso.clone();
  for(const chave of ['map','normalMap','roughnessMap','aoMap'])if(piso[chave]){piso[chave]=piso[chave].clone();piso[chave].repeat.set(25,1.5);piso[chave].needsUpdate=true;}
  h.caixa('piso estrutural do corredor',0,-.05,0,50,.1,3,piso);
- h.caixa('teto do corredor',0,altura+.06,0,50,.12,3,h.m.teto);
+ // Vão do alçapão do sótão sobre a escada da extremidade leste (coordenadas locais do corredor).
+ const vaoSotao={x0:21.9,x1:24.7,z0:-1.2,z1:0};
+ h.caixaComVao('teto do corredor',0,altura+.06,0,50,.12,3,h.m.teto,vaoSotao);
  for(const lado of [-1,1]){
   const aberturas=salas.filter(s=>s.id!=='corredor'&&(lado===1?!s.entradaSul:s.entradaSul)).map(s=>[s.x-.75,s.x+.75]);
   if(lado===1)aberturas.push([-1.3,1.3]);
@@ -46,10 +48,16 @@ export function arquiteturaCorredor(h,salas){
   trechoParede(fim,-1.5,1.5,0);
   janela(fim,0,.7,.13,1.2,2.1,0,true,true);
  }
- for(let x=-24;x<25;x+=2)h.caixa('travessa do teto',x,altura-.07,0,.16,.14,3,h.m.nogueira,.014);
- // O acesso futuro é arquitetônico e permanece sem passagem física.
- const acesso=h.sub('alçapão do futuro sótão',23.1,altura-.04,0);
- acesso.caixa('tampa trancada',0,0,0,1.15,.08,1.8,h.m.madeira);
+ for(let x=-24;x<25;x+=2){
+  if(x>vaoSotao.x0&&x<vaoSotao.x1){h.caixa('travessa do teto',x,altura-.07,.75,.16,.14,1.5,h.m.nogueira,.014);continue;}
+  h.caixa('travessa do teto',x,altura-.07,0,.16,.14,3,h.m.nogueira,.014);
+ }
+ // Alçapão articulado; o nível do sótão controla a tranca e a abertura.
+ const acesso=h.sub('alçapão do sótão',vaoSotao.x0,altura+.02,(vaoSotao.z0+vaoSotao.z1)/2);
+ const tampa=acesso.sub('tampa do alçapão',0,0,0);
+ tampa.caixa('tampa trancada',(vaoSotao.x1-vaoSotao.x0)/2,0,0,vaoSotao.x1-vaoSotao.x0-.04,.07,1.16,h.m.madeira);
+ for(const dx of [.4,1.4,2.4])tampa.caixa('ferragem do alçapão',dx,-.045,0,.06,.02,1.1,h.m.ferro);
+ tampa.torus(1.4,-.07,0,.06,.012,h.m.ferro).rotation.x=Math.PI/2;
  acesso.grupo.userData.avisoMansao='O acesso ao sótão permanece selado.';
- h.torus(23.1,altura-.12,.3,.06,.012,h.m.ferro).rotation.x=Math.PI/2;
+ h.grupo.userData.alcapaoSotao={grupo:acesso.grupo,tampa:tampa.grupo};
 }

@@ -1,9 +1,22 @@
 export class Fisica {
- constructor(){this.colisores=[];this.raio=.24;this.pisos=[];this.rampas=[];this.areas=[];this.nivel=0;}
+ constructor(){this.colisores=[];this.raio=.24;this.pisos=[];this.rampas=[];this.areas=[];this.vazios=[];this.nivel=0;}
  registrar(x,z,largura,profundidade,minY=0,maxY=3.2){const c={minX:x-largura/2,maxX:x+largura/2,minZ:z-profundidade/2,maxZ:z+profundidade/2,minY,maxY};this.colisores.push(c);return c;}
  registrarPiso(x,z,l,p,y){this.pisos.push({x,z,l,p,y});}
- registrarRampa(x,l,inicio,fim,h){this.rampas.push({x,l,inicio,fim,h});}
- suporte(x,z,atual=this.nivel){const op=[0];for(const p of this.pisos)if(Math.abs(x-p.x)<=p.l/2&&Math.abs(z-p.z)<=p.p/2&&Math.abs(p.y-atual)<=.32)op.push(p.y);for(const r of this.rampas)if(Math.abs(x-r.x)<=r.l/2&&z<=r.inicio&&z>=r.fim){const y=r.h*(r.inicio-z)/(r.inicio-r.fim);if(Math.abs(y-atual)<=.32)op.push(y);}return Math.max(...op);}
+ // Rampa ao longo de z (padrão) ou x: altura base em "inicio" e base+h em "fim"; x/l são centro e largura no outro eixo.
+ registrarRampa(x,l,inicio,fim,h,base=0,eixo='z'){this.rampas.push({x,l,inicio,fim,h,base,eixo});}
+ // Vãos no chão padrão (y = 0), como a abertura da escada do porão.
+ registrarVazio(x,z,l,p){this.vazios.push({x,z,l,p});}
+ suporte(x,z,atual=this.nivel){
+  // O chão padrão só vale perto do térreo e fora dos vãos; níveis abaixo dele usam pisos registrados.
+  const op=Math.abs(atual)<=.32&&!this.vazios.some(v=>Math.abs(x-v.x)<=v.l/2&&Math.abs(z-v.z)<=v.p/2)?[0]:[];
+  for(const p of this.pisos)if(Math.abs(x-p.x)<=p.l/2&&Math.abs(z-p.z)<=p.p/2&&Math.abs(p.y-atual)<=.32)op.push(p.y);
+  for(const r of this.rampas){
+   const s=r.eixo==='x'?x:z,c=r.eixo==='x'?z:x;
+   if(Math.abs(c-r.x)>r.l/2||s<Math.min(r.inicio,r.fim)||s>Math.max(r.inicio,r.fim))continue;
+   const y=r.base+r.h*(s-r.inicio)/(r.fim-r.inicio);if(Math.abs(y-atual)<=.32)op.push(y);
+  }
+  return op.length?Math.max(...op):-Infinity;
+ }
  toca(colisor,x,z){
   const {folha}=colisor;
   if(folha){

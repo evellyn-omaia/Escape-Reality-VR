@@ -8,7 +8,8 @@ export class Energia {
   if(this.iluminacaoTotal)return {sucesso:false,mensagem:'Iluminação de inspeção ativa.'};
   this.registrar(id);this.ambientes.set(id,!this.ambientes.get(id));this.atualizarMateriais();return {sucesso:true};
  }
- restaurar(){this.disponivel=true;this.atualizarMateriais();}
+ // acender: ambientes ligados automaticamente na restauração (ex.: corredor dos quartos).
+ restaurar(acender=[]){this.disponivel=true;for(const id of acender){this.registrar(id);this.ambientes.set(id,true);}this.atualizarMateriais();}
  definirInspecao(ativa){this.iluminacaoTotal=!!ativa;this.atualizarMateriais();}
  registrarMaterial(id,material){this.registrar(id);if(!this.materiais.has(material))this.materiais.set(material,{id,intensidade:material.emissiveIntensity});this.atualizarMateriais();}
  atualizarMateriais(){for(const [material,{id,intensidade}] of this.materiais)material.emissiveIntensity=this.acesa(id)?intensidade:0;}

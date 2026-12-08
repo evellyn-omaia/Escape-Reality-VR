@@ -18,7 +18,12 @@ const ambientes = {
  particular: {nome:'Escritório particular',liberado:true},
  costura: {nome:'Sala de costura',liberado:true},
  interditado: {nome:'Quarto interditado',liberado:false},
- exterior: {nome:'Saída da mansão', liberado:false}
+ exterior: {nome:'Saída da mansão', liberado:false},
+ porao: {nome:'Porão',liberado:false},
+ sotao: {nome:'Sótão',liberado:false},
+ subterraneo: {nome:'Subterrâneo',liberado:false},
+ camara: {nome:'Câmara de experimentos',liberado:false},
+ final: {nome:'Sala final',liberado:false}
 };
 
 export class Acessos {

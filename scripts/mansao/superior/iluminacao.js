@@ -25,7 +25,7 @@ export function iluminarSuperior(cena,ambientes,energia){
  const luar=new THREE.SpotLight(0x749de2,3,7,1.05,.8,2);luar.castShadow=true;Object.assign(luar.userData,{prioridadeSombra:2,vagaSombra:'luz principal do andar',andar:'superior'});luar.shadow.autoUpdate=false;luar.shadow.mapSize.set(256,256);cena.add(luar,luar.target);
  let ultimaSombra=-Infinity,assinaturaAnterior='';
  return (posicao,animacao=false)=>{
-  const superior=posicao.y>alturaSuperior+.8;
+  const superior=posicao.y>alturaSuperior+.8&&posicao.y<alturaSuperior+4.2;
   const atual=ambientes.find(({sala:s})=>Math.abs(posicao.x-s.x)<=s.l/2&&Math.abs(posicao.z-s.z)<=s.p/2)?.sala;
   const proximos=registros.filter(r=>energia.acesa(r.id)).sort((a,b)=>Math.hypot(a.x-posicao.x,a.z-posicao.z)-Math.hypot(b.x-posicao.x,b.z-posicao.z));
   if(atual&&atual.id!=='corredor'&&energia.acesa(atual.id)){

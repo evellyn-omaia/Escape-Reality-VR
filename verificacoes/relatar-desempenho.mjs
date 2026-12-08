@@ -27,7 +27,7 @@ const data=new Date().toLocaleDateString('pt-BR',{timeZone:'America/Sao_Paulo'})
 const hw=final.resultados[0];
 const texto=`## Desempenho — otimização (${data})
 
-Estado: **etapa de otimização concluída e validada** no hardware de teste abaixo. As alterações estão na working tree da \`develop\` (base \`480d3fa\`), **sem commit**. Acompanhamento detalhado e próximo passo: [ACOMPANHAMENTO.md](ACOMPANHAMENTO.md).
+Estado: **etapa de otimização concluída e validada** no hardware de teste abaixo. As alterações foram registradas na \`develop\` no commit \`06ce75e\` (sem push). Acompanhamento detalhado e próximo passo: [ACOMPANHAMENTO.md](ACOMPANHAMENTO.md).
 
 ### O que foi otimizado
 
@@ -144,7 +144,7 @@ node verificacoes/relatar-desempenho.mjs
 - O carregamento prepara a mansão inteira antes de liberar o jogo (cerca de 9–28 s nesta máquina, dependendo do cache); não há carregamento progressivo.
 - Modelos e texturas não foram simplificados nem recomprimidos; não há LOD de GLB.
 
-### Arquivos alterados (working tree, sem commit)
+### Arquivos alterados (commit 06ce75e)
 
 ${arquivos.map(p=>'- `'+p+'`').join('\n')}
 `;

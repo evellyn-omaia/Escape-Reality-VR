@@ -15,6 +15,10 @@ import {Lanterna} from '../sistemas/lanterna.js';
 import {AudioJogo} from '../sistemas/audio.js';
 import {Cronometro,formatarTempo} from '../sistemas/cronometro.js';
 import {Interacao} from '../sistemas/interacao.js';
+import {Progressao} from '../sistemas/progressao.js';
+import {construirNiveis} from '../mansao/niveis/niveis.js';
+
+const nomeAndar=y=>y>8.2?'sótão':y>4.44?'andar superior':y<-3.6?'subterrâneo':y<-.6?'porão':'térreo';
 
 export class MotorJogo {
  constructor(elemento,aoAlterar){
@@ -29,12 +33,15 @@ export class MotorJogo {
   this.interacao=new Interacao(grupo,this.fisica,this.camera,this.controles,this.acessos);
   this.iluminar=construirMansao(this.cena,this.fisica,grupo,this.interacao.mecanismos,this.acessos,this.energia);
   this.superior=construirAndarSuperior(this.cena,this.fisica,grupo,this.interacao.mecanismos,this.acessos,this.energia);
-  this.lanterna=new Lanterna(this.cena,this.camera);this.lanterna.luz.userData.prioridadeSombra=4;
-  this.renderizador.configurarCena(this.cena,this.camera);
   this.audio=new AudioJogo();this.cronometro=new Cronometro();
   this.interacao.cronometro=this.cronometro;this.interacao.audio=this.audio;
+  this.progressao=new Progressao({interacao:this.interacao,acessos:this.acessos,energia:this.energia,audio:this.audio,cronometro:this.cronometro,controles:this.controles});
+  this.niveis=construirNiveis({cena:this.cena,fisica:this.fisica,grupo,mecanismos:this.interacao.mecanismos,acessos:this.acessos,energia:this.energia,audio:this.audio,progressao:this.progressao});
+  // Os níveis ficam visíveis até o primeiro quadro: assim a pré-compilação (compileAsync) inclui seus materiais.
+  this.lanterna=new Lanterna(this.cena,this.camera);this.lanterna.luz.userData.prioridadeSombra=4;
+  this.renderizador.configurarCena(this.cena,this.camera);
   this.tempoHud=document.getElementById('tempo-investigacao');this.estadoLanterna=document.getElementById('estado-lanterna');
-  this.monitor=new MonitorDesempenho(this.renderizador.webgl,()=>this.renderizador.efetivo+' · '+(this.camera.position.y>4.44?'andar superior':'térreo'));
+  this.monitor=new MonitorDesempenho(this.renderizador.webgl,()=>this.renderizador.efetivo+' · '+nomeAndar(this.camera.position.y));
   document.addEventListener('keydown',e=>{
    if(e.code==='KeyF'&&!e.repeat&&this.controles.ativo&&!this.interacao.modal&&!this.interacao.finalizada){this.lanterna.alternar();this.audio.som();}
   });
@@ -87,7 +94,7 @@ export class MotorJogo {
   if(this.estadoLanterna.textContent!==lanternaTexto)this.estadoLanterna.textContent=lanternaTexto;
   this.interacao.atualizar(this.interacao.modal||this.controles.ativo?dt:0);
   const animacao=mecanismos.some(m=>m.valor!==m.alvo);
-  this.iluminar(this.camera.position,tempo,animacao);this.superior.atualizar(this.camera.position,animacao);
+  this.iluminar(this.camera.position,tempo,animacao);this.superior.atualizar(this.camera.position,animacao);this.niveis.atualizar(this.camera.position,dt);
   this.renderizador.atualizar(intervalo,tempo,ativo);
   const webgl=this.renderizador.webgl;webgl.info.autoReset=false;webgl.info.reset();webgl.render(this.cena,this.camera);
   this.monitor.atualizar(tempo,tempo-(this.ultimoRender??tempo));this.ultimoRender=tempo;

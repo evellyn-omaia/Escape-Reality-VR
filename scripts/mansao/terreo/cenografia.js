@@ -99,7 +99,19 @@ export function bancada(grupo, fisica, m, mecanismos = [], deslocamentoX = 0, ac
    for(let i=0;i<3;i++)h.bola(lado*(l/2+.026),a*(.27-i*.27),.079,.025,m.ouro,.6,1.7,.45);
   }
  };
- return {grupo, m, fisica, mecanismos, acessos, malha, caixa, cil, bola, linha, tubo, torno, torus, sub, colisor, modelo, quadro};
+ // Caixa horizontal com um vão retangular (x0..x1, z0..z1) nas mesmas coordenadas.
+ // As partes mantêm o UV da face superior da caixa inteira, sem esticar a textura.
+ const caixaComVao = (nome, x, y, z, l, a, p, mat, vao) => {
+  const minX = x - l / 2, maxX = x + l / 2, minZ = z - p / 2, maxZ = z + p / 2;
+  const partes = [[minX, vao.x0, minZ, maxZ], [vao.x1, maxX, minZ, maxZ], [vao.x0, vao.x1, minZ, vao.z0], [vao.x0, vao.x1, vao.z1, maxZ]];
+  return partes.filter(([a0, a1, b0, b1]) => a1 - a0 > .001 && b1 - b0 > .001).map(([a0, a1, b0, b1]) => {
+   const geo = new THREE.BoxGeometry(a1 - a0, a, b1 - b0), pos = geo.attributes.position, uv = geo.attributes.uv;
+   const cx = (a0 + a1) / 2, cz = (b0 + b1) / 2;
+   for (let i = 0; i < pos.count; i++) uv.setXY(i, (pos.getX(i) + cx - minX) / l, (maxZ - (pos.getZ(i) + cz)) / p);
+   return malha(nome, geo, mat, cx, y, cz);
+  });
+ };
+ return {grupo, m, fisica, mecanismos, acessos, malha, caixa, caixaComVao, cil, bola, linha, tubo, torno, torus, sub, colisor, modelo, quadro};
 }
 
 // Agrupa malhas opacas por material dentro de cada cômodo, mantendo malhas de interação separadas.

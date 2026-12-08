@@ -21,6 +21,8 @@ export const salas = [
     nome: "Cozinha",
     x: 14.5,
     z: 6.5,
+    // Vão da escada do porão, entre a bancada sul e a passagem para a despensa.
+    vao: { x0: 15.9, x1: 17.3, z0: 3.95, z1: 6.3 },
     cor: 0x92908a,
     piso: "pedra",
   },
@@ -524,16 +526,19 @@ function parede(h, sala, dx, dz) {
 export function construirSala(h, sala) {
   const { x, z, l = 7, p = 7, h: altura = 3.42 } = sala;
   const { caixa, m } = h;
-  caixa(
-    "assoalho",
-    x,
-    -0.085,
-    z,
-    l + 0.04,
-    0.17,
-    p + 0.04,
-    m[sala.piso ?? "piso"]
-  );
+  if (sala.vao)
+    h.caixaComVao("assoalho", x, -0.085, z, l + 0.04, 0.17, p + 0.04, m[sala.piso ?? "piso"], sala.vao);
+  else
+    caixa(
+      "assoalho",
+      x,
+      -0.085,
+      z,
+      l + 0.04,
+      0.17,
+      p + 0.04,
+      m[sala.piso ?? "piso"]
+    );
   if (sala.id !== "jardim") {
     caixa("teto de gesso", x, altura + 0.06, z, l, 0.12, p, m.teto);
     for (let dz = -p / 2 + 0.66; dz < p / 2; dz += 1.67)

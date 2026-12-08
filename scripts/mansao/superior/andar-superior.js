@@ -31,7 +31,7 @@ export function construirAndarSuperior(cena,fisica,grupo,mecanismos,acessos,ener
   for(const {grupo,sala} of ambientes){
    const anterior=grupo.decoracaoCenario.visible;
    const limite=anterior?13:11;
-   definirVisibilidade(grupo,posicao.y>alturaSuperior+.4&&(sala.id==='corredor'||Math.hypot(posicao.x-sala.x,posicao.z-sala.z)<limite));
+   definirVisibilidade(grupo,posicao.y>alturaSuperior+.4&&posicao.y<alturaSuperior+4.2&&(sala.id==='corredor'||Math.hypot(posicao.x-sala.x,posicao.z-sala.z)<limite));
   }
  }};
 }
