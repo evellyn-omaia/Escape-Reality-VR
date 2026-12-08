@@ -1,0 +1,371 @@
+{
+  "data": "2026-12-08T14:01:40.635Z",
+  "verificacoes": 91,
+  "falhas": 0,
+  "resultados": [
+    [
+      "identificadores únicos",
+      true
+    ],
+    [
+      "revelação excluída dos pré-requisitos",
+      true
+    ],
+    [
+      "três pistas em todos os objetivos",
+      true
+    ],
+    [
+      "partida nova bloqueada",
+      true
+    ],
+    [
+      "capítulo final isolado não permite vitória",
+      true
+    ],
+    [
+      "nenhum enigma desconhecido é concluído",
+      true
+    ],
+    [
+      "penalidades originais",
+      true
+    ],
+    [
+      "conclusão recusa pendência: quadro",
+      true
+    ],
+    [
+      "conclusão recusa pendência: chave-gaveta",
+      true
+    ],
+    [
+      "conclusão recusa pendência: gaveta",
+      true
+    ],
+    [
+      "conclusão recusa pendência: carta",
+      true
+    ],
+    [
+      "conclusão recusa pendência: cofre",
+      true
+    ],
+    [
+      "conclusão recusa pendência: chave-saida",
+      true
+    ],
+    [
+      "conclusão recusa pendência: saida",
+      true
+    ],
+    [
+      "conclusão recusa pendência: mesa",
+      true
+    ],
+    [
+      "conclusão recusa pendência: biblioteca",
+      true
+    ],
+    [
+      "conclusão recusa pendência: musica",
+      true
+    ],
+    [
+      "conclusão recusa pendência: jogos",
+      true
+    ],
+    [
+      "conclusão recusa pendência: jardim-memoria",
+      true
+    ],
+    [
+      "conclusão recusa pendência: chave-porao",
+      true
+    ],
+    [
+      "conclusão recusa pendência: porao",
+      true
+    ],
+    [
+      "conclusão recusa pendência: bobina",
+      true
+    ],
+    [
+      "conclusão recusa pendência: caderno-zelador",
+      true
+    ],
+    [
+      "conclusão recusa pendência: gerador",
+      true
+    ],
+    [
+      "conclusão recusa pendência: diario",
+      true
+    ],
+    [
+      "conclusão recusa pendência: infantil-memoria",
+      true
+    ],
+    [
+      "conclusão recusa pendência: costura-padrao",
+      true
+    ],
+    [
+      "conclusão recusa pendência: chave-interditado",
+      true
+    ],
+    [
+      "conclusão recusa pendência: interditado",
+      true
+    ],
+    [
+      "conclusão recusa pendência: registro-interditado",
+      true
+    ],
+    [
+      "conclusão recusa pendência: reflexo",
+      true
+    ],
+    [
+      "conclusão recusa pendência: bilhetes",
+      true
+    ],
+    [
+      "conclusão recusa pendência: cofre-particular",
+      true
+    ],
+    [
+      "conclusão recusa pendência: sotao",
+      true
+    ],
+    [
+      "conclusão recusa pendência: retratos",
+      true
+    ],
+    [
+      "conclusão recusa pendência: compartimento",
+      true
+    ],
+    [
+      "conclusão recusa pendência: subterraneo",
+      true
+    ],
+    [
+      "conclusão recusa pendência: relatorio",
+      true
+    ],
+    [
+      "conclusão recusa pendência: terminal",
+      true
+    ],
+    [
+      "conclusão recusa pendência: protocolo",
+      true
+    ],
+    [
+      "conclusão recusa pendência: camara",
+      true
+    ],
+    [
+      "todos os pré-requisitos permitem conclusão legítima",
+      true
+    ],
+    [
+      "conclusão não se repete",
+      true
+    ],
+    [
+      "resposta realizável: mesa",
+      true
+    ],
+    [
+      "dependências válidas: mesa",
+      true
+    ],
+    [
+      "resposta realizável: biblioteca",
+      true
+    ],
+    [
+      "dependências válidas: biblioteca",
+      true
+    ],
+    [
+      "resposta realizável: musica",
+      true
+    ],
+    [
+      "dependências válidas: musica",
+      true
+    ],
+    [
+      "resposta realizável: jogos",
+      true
+    ],
+    [
+      "dependências válidas: jogos",
+      true
+    ],
+    [
+      "resposta realizável: jardim-memoria",
+      true
+    ],
+    [
+      "dependências válidas: jardim-memoria",
+      true
+    ],
+    [
+      "resposta realizável: infantil-memoria",
+      true
+    ],
+    [
+      "dependências válidas: infantil-memoria",
+      true
+    ],
+    [
+      "resposta realizável: costura-padrao",
+      true
+    ],
+    [
+      "dependências válidas: costura-padrao",
+      true
+    ],
+    [
+      "resposta realizável: registro-interditado",
+      true
+    ],
+    [
+      "dependências válidas: registro-interditado",
+      true
+    ],
+    [
+      "resposta realizável: reflexo",
+      true
+    ],
+    [
+      "dependências válidas: reflexo",
+      true
+    ],
+    [
+      "lugares possuem solução única",
+      true
+    ],
+    [
+      "arquivo da família possui solução única",
+      true
+    ],
+    [
+      "tabuleiro possui solução única",
+      true
+    ],
+    [
+      "salvamento válido é aceito",
+      true
+    ],
+    [
+      "rejeita versão antiga",
+      true
+    ],
+    [
+      "rejeita versão futura",
+      true
+    ],
+    [
+      "rejeita tempo negativo",
+      true
+    ],
+    [
+      "rejeita NaN",
+      true
+    ],
+    [
+      "rejeita objetivo desconhecido",
+      true
+    ],
+    [
+      "rejeita nível de pista inválido",
+      true
+    ],
+    [
+      "rejeita mecanismo inválido",
+      true
+    ],
+    [
+      "rejeita inventário incompleto",
+      true
+    ],
+    [
+      "rejeita energia incompleta",
+      true
+    ],
+    [
+      "rejeita retratos corrompidos",
+      true
+    ],
+    [
+      "rejeita retrato fora da lista",
+      true
+    ],
+    [
+      "rejeita configuração ausente",
+      true
+    ],
+    [
+      "salvamento de vitória exige revalidação no núcleo",
+      true
+    ],
+    [
+      "JSON corrompido não interrompe o menu",
+      true
+    ],
+    [
+      "adaptador local preserva dados",
+      true
+    ],
+    [
+      "exclusão remove progresso",
+      true
+    ],
+    [
+      "armazenamento indisponível não causa exceção",
+      true
+    ],
+    [
+      "teleporte livre",
+      true
+    ],
+    [
+      "teleporte não muda nível durante validação",
+      true
+    ],
+    [
+      "teleporte respeita distância",
+      true
+    ],
+    [
+      "teleporte rejeita outro piso",
+      true
+    ],
+    [
+      "teleporte rejeita coordenadas inválidas",
+      true
+    ],
+    [
+      "teleporte não atravessa parede",
+      true
+    ],
+    [
+      "teleporte não atravessa sala final trancada",
+      true
+    ],
+    [
+      "sala final bloqueia colisão mesmo após liberar acesso de desenvolvimento",
+      true
+    ],
+    [
+      "sala final libera após todos os objetivos",
+      true
+    ]
+  ]
+}

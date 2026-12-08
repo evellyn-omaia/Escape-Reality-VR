@@ -1,0 +1,760 @@
+{
+  "data": "2026-12-08T14:18:24.733Z",
+  "metodo": "Textos desenhados, materiais, UV/orientação e DOM reais; sem renderização de fontes ou teste visual de legibilidade",
+  "verificacoes": 188,
+  "falhas": 0,
+  "resultados": [
+    [
+      "acróstico exato RELOGIO",
+      true
+    ],
+    [
+      "frente contém as sete linhas exatas",
+      true
+    ],
+    [
+      "verso contém as quatro linhas exatas",
+      true
+    ],
+    [
+      "nenhum realce nas iniciais",
+      true
+    ],
+    [
+      "as duas superfícies têm texturas distintas",
+      true
+    ],
+    [
+      "convite-jantar · sem descrição e sem botão de uso",
+      true
+    ],
+    [
+      "convite-jantar · instrução preservada",
+      true
+    ],
+    [
+      "convite-jantar · não seleciona nem aceita uso",
+      true
+    ],
+    [
+      "convite-jantar · modelo do mundo tem texto nas faces",
+      true
+    ],
+    [
+      "convite-jantar · frente é a superfície visível da inspeção",
+      true
+    ],
+    [
+      "convite-jantar · frente tem orientação correta do texto",
+      true
+    ],
+    [
+      "convite-jantar · verso visível ao virar a folha",
+      true
+    ],
+    [
+      "convite-jantar · verso não fica invertido ou espelhado",
+      true
+    ],
+    [
+      "bilhete-clara · sem descrição e sem botão de uso",
+      true
+    ],
+    [
+      "bilhete-clara · instrução preservada",
+      true
+    ],
+    [
+      "bilhete-clara · não seleciona nem aceita uso",
+      true
+    ],
+    [
+      "bilhete-clara · modelo do mundo tem texto nas faces",
+      true
+    ],
+    [
+      "bilhete-clara · frente é a superfície visível da inspeção",
+      true
+    ],
+    [
+      "bilhete-clara · frente tem orientação correta do texto",
+      true
+    ],
+    [
+      "bilhete-clara · verso visível ao virar a folha",
+      true
+    ],
+    [
+      "bilhete-clara · verso não fica invertido ou espelhado",
+      true
+    ],
+    [
+      "nota-estar · sem descrição e sem botão de uso",
+      true
+    ],
+    [
+      "nota-estar · instrução preservada",
+      true
+    ],
+    [
+      "nota-estar · não seleciona nem aceita uso",
+      true
+    ],
+    [
+      "nota-estar · modelo do mundo tem texto nas faces",
+      true
+    ],
+    [
+      "nota-estar · frente é a superfície visível da inspeção",
+      true
+    ],
+    [
+      "nota-estar · frente tem orientação correta do texto",
+      true
+    ],
+    [
+      "nota-estar · verso visível ao virar a folha",
+      true
+    ],
+    [
+      "nota-estar · verso não fica invertido ou espelhado",
+      true
+    ],
+    [
+      "ficha-arquivo · sem descrição e sem botão de uso",
+      true
+    ],
+    [
+      "ficha-arquivo · instrução preservada",
+      true
+    ],
+    [
+      "ficha-arquivo · não seleciona nem aceita uso",
+      true
+    ],
+    [
+      "ficha-arquivo · modelo do mundo tem texto nas faces",
+      true
+    ],
+    [
+      "ficha-arquivo · frente é a superfície visível da inspeção",
+      true
+    ],
+    [
+      "ficha-arquivo · frente tem orientação correta do texto",
+      true
+    ],
+    [
+      "ficha-arquivo · verso visível ao virar a folha",
+      true
+    ],
+    [
+      "ficha-arquivo · verso não fica invertido ou espelhado",
+      true
+    ],
+    [
+      "fotografia-jantar · sem descrição e sem botão de uso",
+      true
+    ],
+    [
+      "fotografia-jantar · instrução preservada",
+      true
+    ],
+    [
+      "fotografia-jantar · não seleciona nem aceita uso",
+      true
+    ],
+    [
+      "fotografia-jantar · modelo do mundo tem texto nas faces",
+      true
+    ],
+    [
+      "fotografia-jantar · frente é a superfície visível da inspeção",
+      true
+    ],
+    [
+      "fotografia-jantar · frente tem orientação correta do texto",
+      true
+    ],
+    [
+      "fotografia-jantar · verso visível ao virar a folha",
+      true
+    ],
+    [
+      "fotografia-jantar · verso não fica invertido ou espelhado",
+      true
+    ],
+    [
+      "carta-jardim · sem descrição e sem botão de uso",
+      true
+    ],
+    [
+      "carta-jardim · instrução preservada",
+      true
+    ],
+    [
+      "carta-jardim · não seleciona nem aceita uso",
+      true
+    ],
+    [
+      "carta-jardim · modelo do mundo tem texto nas faces",
+      true
+    ],
+    [
+      "carta-jardim · frente é a superfície visível da inspeção",
+      true
+    ],
+    [
+      "carta-jardim · frente tem orientação correta do texto",
+      true
+    ],
+    [
+      "carta-jardim · verso visível ao virar a folha",
+      true
+    ],
+    [
+      "carta-jardim · verso não fica invertido ou espelhado",
+      true
+    ],
+    [
+      "partitura · sem descrição e sem botão de uso",
+      true
+    ],
+    [
+      "partitura · instrução preservada",
+      true
+    ],
+    [
+      "partitura · não seleciona nem aceita uso",
+      true
+    ],
+    [
+      "partitura · modelo do mundo tem texto nas faces",
+      true
+    ],
+    [
+      "partitura · frente é a superfície visível da inspeção",
+      true
+    ],
+    [
+      "partitura · frente tem orientação correta do texto",
+      true
+    ],
+    [
+      "partitura · verso visível ao virar a folha",
+      true
+    ],
+    [
+      "partitura · verso não fica invertido ou espelhado",
+      true
+    ],
+    [
+      "registro-biblioteca · sem descrição e sem botão de uso",
+      true
+    ],
+    [
+      "registro-biblioteca · instrução preservada",
+      true
+    ],
+    [
+      "registro-biblioteca · não seleciona nem aceita uso",
+      true
+    ],
+    [
+      "registro-biblioteca · modelo do mundo tem texto nas faces",
+      true
+    ],
+    [
+      "registro-biblioteca · capa visível com o livro fechado",
+      true
+    ],
+    [
+      "registro-biblioteca · abre e mostra a primeira página",
+      true
+    ],
+    [
+      "registro-biblioteca · página tem orientação correta do texto",
+      true
+    ],
+    [
+      "registro-biblioteca · todas as páginas alcançáveis (6)",
+      true
+    ],
+    [
+      "registro-biblioteca · cache limitado às duplas próximas",
+      true
+    ],
+    [
+      "registro-biblioteca · página anterior",
+      true
+    ],
+    [
+      "registro-biblioteca · fecha o livro",
+      true
+    ],
+    [
+      "caderno-partidas · sem descrição e sem botão de uso",
+      true
+    ],
+    [
+      "caderno-partidas · instrução preservada",
+      true
+    ],
+    [
+      "caderno-partidas · não seleciona nem aceita uso",
+      true
+    ],
+    [
+      "caderno-partidas · modelo do mundo tem texto nas faces",
+      true
+    ],
+    [
+      "caderno-partidas · capa visível com o livro fechado",
+      true
+    ],
+    [
+      "caderno-partidas · abre e mostra a primeira página",
+      true
+    ],
+    [
+      "caderno-partidas · página tem orientação correta do texto",
+      true
+    ],
+    [
+      "caderno-partidas · todas as páginas alcançáveis (4)",
+      true
+    ],
+    [
+      "caderno-partidas · cache limitado às duplas próximas",
+      true
+    ],
+    [
+      "caderno-partidas · página anterior",
+      true
+    ],
+    [
+      "caderno-partidas · fecha o livro",
+      true
+    ],
+    [
+      "caderno-zelador · sem descrição e sem botão de uso",
+      true
+    ],
+    [
+      "caderno-zelador · instrução preservada",
+      true
+    ],
+    [
+      "caderno-zelador · não seleciona nem aceita uso",
+      true
+    ],
+    [
+      "caderno-zelador · modelo do mundo tem texto nas faces",
+      true
+    ],
+    [
+      "caderno-zelador · capa visível com o livro fechado",
+      true
+    ],
+    [
+      "caderno-zelador · abre e mostra a primeira página",
+      true
+    ],
+    [
+      "caderno-zelador · página tem orientação correta do texto",
+      true
+    ],
+    [
+      "caderno-zelador · todas as páginas alcançáveis (6)",
+      true
+    ],
+    [
+      "caderno-zelador · cache limitado às duplas próximas",
+      true
+    ],
+    [
+      "caderno-zelador · página anterior",
+      true
+    ],
+    [
+      "caderno-zelador · fecha o livro",
+      true
+    ],
+    [
+      "diario · sem descrição e sem botão de uso",
+      true
+    ],
+    [
+      "diario · instrução preservada",
+      true
+    ],
+    [
+      "diario · não seleciona nem aceita uso",
+      true
+    ],
+    [
+      "diario · modelo do mundo tem texto nas faces",
+      true
+    ],
+    [
+      "diario · capa visível com o livro fechado",
+      true
+    ],
+    [
+      "diario · abre e mostra a primeira página",
+      true
+    ],
+    [
+      "diario · página tem orientação correta do texto",
+      true
+    ],
+    [
+      "diario · todas as páginas alcançáveis (8)",
+      true
+    ],
+    [
+      "diario · cache limitado às duplas próximas",
+      true
+    ],
+    [
+      "diario · página anterior",
+      true
+    ],
+    [
+      "diario · fecha o livro",
+      true
+    ],
+    [
+      "caderno-lia · sem descrição e sem botão de uso",
+      true
+    ],
+    [
+      "caderno-lia · instrução preservada",
+      true
+    ],
+    [
+      "caderno-lia · não seleciona nem aceita uso",
+      true
+    ],
+    [
+      "caderno-lia · modelo do mundo tem texto nas faces",
+      true
+    ],
+    [
+      "caderno-lia · capa visível com o livro fechado",
+      true
+    ],
+    [
+      "caderno-lia · abre e mostra a primeira página",
+      true
+    ],
+    [
+      "caderno-lia · página tem orientação correta do texto",
+      true
+    ],
+    [
+      "caderno-lia · todas as páginas alcançáveis (4)",
+      true
+    ],
+    [
+      "caderno-lia · cache limitado às duplas próximas",
+      true
+    ],
+    [
+      "caderno-lia · página anterior",
+      true
+    ],
+    [
+      "caderno-lia · fecha o livro",
+      true
+    ],
+    [
+      "nota-visitante · sem descrição e sem botão de uso",
+      true
+    ],
+    [
+      "nota-visitante · instrução preservada",
+      true
+    ],
+    [
+      "nota-visitante · não seleciona nem aceita uso",
+      true
+    ],
+    [
+      "nota-visitante · modelo do mundo tem texto nas faces",
+      true
+    ],
+    [
+      "nota-visitante · frente é a superfície visível da inspeção",
+      true
+    ],
+    [
+      "nota-visitante · frente tem orientação correta do texto",
+      true
+    ],
+    [
+      "nota-visitante · verso visível ao virar a folha",
+      true
+    ],
+    [
+      "nota-visitante · verso não fica invertido ou espelhado",
+      true
+    ],
+    [
+      "bilhetes · sem descrição e sem botão de uso",
+      true
+    ],
+    [
+      "bilhetes · instrução preservada",
+      true
+    ],
+    [
+      "bilhetes · não seleciona nem aceita uso",
+      true
+    ],
+    [
+      "bilhetes · modelo do mundo tem texto nas faces",
+      true
+    ],
+    [
+      "bilhetes · frente é a superfície visível da inspeção",
+      true
+    ],
+    [
+      "bilhetes · frente tem orientação correta do texto",
+      true
+    ],
+    [
+      "bilhetes · verso visível ao virar a folha",
+      true
+    ],
+    [
+      "bilhetes · verso não fica invertido ou espelhado",
+      true
+    ],
+    [
+      "molde · sem descrição e sem botão de uso",
+      true
+    ],
+    [
+      "molde · instrução preservada",
+      true
+    ],
+    [
+      "molde · não seleciona nem aceita uso",
+      true
+    ],
+    [
+      "molde · modelo do mundo tem texto nas faces",
+      true
+    ],
+    [
+      "molde · frente é a superfície visível da inspeção",
+      true
+    ],
+    [
+      "molde · frente tem orientação correta do texto",
+      true
+    ],
+    [
+      "molde · verso visível ao virar a folha",
+      true
+    ],
+    [
+      "molde · verso não fica invertido ou espelhado",
+      true
+    ],
+    [
+      "registros-interditado · sem descrição e sem botão de uso",
+      true
+    ],
+    [
+      "registros-interditado · instrução preservada",
+      true
+    ],
+    [
+      "registros-interditado · não seleciona nem aceita uso",
+      true
+    ],
+    [
+      "registros-interditado · modelo do mundo tem texto nas faces",
+      true
+    ],
+    [
+      "registros-interditado · frente é a superfície visível da inspeção",
+      true
+    ],
+    [
+      "registros-interditado · frente tem orientação correta do texto",
+      true
+    ],
+    [
+      "registros-interditado · verso visível ao virar a folha",
+      true
+    ],
+    [
+      "registros-interditado · verso não fica invertido ou espelhado",
+      true
+    ],
+    [
+      "album-familia · sem descrição e sem botão de uso",
+      true
+    ],
+    [
+      "album-familia · instrução preservada",
+      true
+    ],
+    [
+      "album-familia · não seleciona nem aceita uso",
+      true
+    ],
+    [
+      "album-familia · modelo do mundo tem texto nas faces",
+      true
+    ],
+    [
+      "album-familia · capa visível com o livro fechado",
+      true
+    ],
+    [
+      "album-familia · abre e mostra a primeira página",
+      true
+    ],
+    [
+      "album-familia · página tem orientação correta do texto",
+      true
+    ],
+    [
+      "album-familia · todas as páginas alcançáveis (4)",
+      true
+    ],
+    [
+      "album-familia · cache limitado às duplas próximas",
+      true
+    ],
+    [
+      "album-familia · página anterior",
+      true
+    ],
+    [
+      "album-familia · fecha o livro",
+      true
+    ],
+    [
+      "relatorio · sem descrição e sem botão de uso",
+      true
+    ],
+    [
+      "relatorio · instrução preservada",
+      true
+    ],
+    [
+      "relatorio · não seleciona nem aceita uso",
+      true
+    ],
+    [
+      "relatorio · modelo do mundo tem texto nas faces",
+      true
+    ],
+    [
+      "relatorio · capa visível com o livro fechado",
+      true
+    ],
+    [
+      "relatorio · abre e mostra a primeira página",
+      true
+    ],
+    [
+      "relatorio · página tem orientação correta do texto",
+      true
+    ],
+    [
+      "relatorio · todas as páginas alcançáveis (4)",
+      true
+    ],
+    [
+      "relatorio · cache limitado às duplas próximas",
+      true
+    ],
+    [
+      "relatorio · página anterior",
+      true
+    ],
+    [
+      "relatorio · fecha o livro",
+      true
+    ],
+    [
+      "protocolo · sem descrição e sem botão de uso",
+      true
+    ],
+    [
+      "protocolo · instrução preservada",
+      true
+    ],
+    [
+      "protocolo · não seleciona nem aceita uso",
+      true
+    ],
+    [
+      "protocolo · modelo do mundo tem texto nas faces",
+      true
+    ],
+    [
+      "protocolo · frente é a superfície visível da inspeção",
+      true
+    ],
+    [
+      "protocolo · frente tem orientação correta do texto",
+      true
+    ],
+    [
+      "protocolo · verso visível ao virar a folha",
+      true
+    ],
+    [
+      "protocolo · verso não fica invertido ou espelhado",
+      true
+    ],
+    [
+      "carta · sem descrição e sem botão de uso",
+      true
+    ],
+    [
+      "carta · instrução preservada",
+      true
+    ],
+    [
+      "carta · não seleciona nem aceita uso",
+      true
+    ],
+    [
+      "carta · modelo do mundo tem texto nas faces",
+      true
+    ],
+    [
+      "carta · frente é a superfície visível da inspeção",
+      true
+    ],
+    [
+      "carta · frente tem orientação correta do texto",
+      true
+    ],
+    [
+      "carta · verso visível ao virar a folha",
+      true
+    ],
+    [
+      "carta · verso não fica invertido ou espelhado",
+      true
+    ],
+    [
+      "H continua abrindo pistas graduais",
+      true
+    ],
+    [
+      "itens de mecanismo conservam o botão de uso",
+      true
+    ]
+  ]
+}

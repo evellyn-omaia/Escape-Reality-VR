@@ -85,7 +85,7 @@ export function construirPorao(ctx){
  d.colisor(0,0,.64,.52,.5);
  let caixoteAberto=false;
  tornarInterativo(despensa,()=>caixoteAberto?'':'Abrir caixote de conservas',()=>{
-  if(caixoteAberto)return;caixoteAberto=true;tampaCaixote.grupo.rotation.x=-1.9;chavePorao.visible=!prog.possui('chave-porao');ctx.audio?.som('mecanismo');
+  if(caixoteAberto)return;caixoteAberto=true;tampaCaixote.grupo.rotation.x=-1.9;chavePorao.visible=!prog.possui('chave-porao');ctx.audio?.som('mecanismo');prog.aoSalvar?.();
   prog.avisar('Entre os potes, uma chave de ferro com etiqueta: "porão".');
  });
 
@@ -119,7 +119,7 @@ export function construirPorao(ctx){
  ad.caixa('mesa de degustação',-1,.8,1.4,1.2,.06,.7,m.carvalho);ad.cil(-1,.4,1.4,.08,.12,.75,m.carvalho);ad.cil(-.8,.92,1.35,.035,.03,.22,m.vinho);ad.colisor(-1,1.4,1.2,.7,.9);
 
  const ger=sala('porao-gerador');
- const motor=ger.sub('gerador elétrico',-.6,0,-1.6);
+ const motor=ger.sub('gerador elétrico',-.6,0,-1.6);motor.grupo.userData.preparacaoEnigma={id:'motor-gerador',tipo:'vibracao'};
  motor.caixa('base de concreto',0,.15,0,3,.3,1.4,m.concreto);
  motor.caixa('bloco do motor',-.6,.75,0,1.3,.9,1,m.metalPintado,.04);
  const alternador=motor.cil(.75,.8,0,.48,.48,1.3,m.metal);alternador.rotation.z=Math.PI/2;
@@ -145,19 +145,28 @@ export function construirPorao(ctx){
  ger.caixa('placa de aviso',2.3,1.8,3.36,.7,.4,.02,m.vinho);
  tornarInterativo(painelGer.grupo,()=>prog.resolvido('gerador')?'Painel do gerador · em funcionamento':'Usar painel do gerador',()=>{
   if(prog.resolvido('gerador')){prog.avisar('O gerador está em funcionamento.');return;}
-  const temBobina=prog.possui('bobina');
-  if(temBobina)bobinaInstalada.visible=true;
-  prog.abrirPainel({titulo:'PAINEL DO GERADOR',
+  const temBobina=bobinaInstalada.visible;
+  prog.abrirPainel({titulo:'PAINEL DO GERADOR',estilo:'industrial',
    texto:(temBobina?'Bobina de ignição instalada. ':'O compartimento de ignição está vazio. ')+'Ajuste os quatro seletores de símbolos e acione a alavanca.',
    campos:[1,2,3,4].map(n=>({tipo:'opcoes',rotulo:'Seletor '+n,opcoes:simbolosGerador})),
    botao:'Acionar alavanca',bloqueado:!temBobina,aviso:temBobina?'':'Falta uma peça: a bobina de ignição.',
    validar:v=>{
-    if(v.join(',')!==sequenciaGerador){ctx.audio?.som('mecanismo');return {ok:false,mensagem:'A alavanca trava. A sequência de símbolos está incorreta.'};}
+    if(!bobinaInstalada.visible)return {ok:false,mensagem:'Instale a bobina no compartimento usando o inventário.'};
+    if(v.join(',')!==sequenciaGerador){ctx.audio?.som('metalico',painelGer.grupo.getWorldPosition(new THREE.Vector3()));return {ok:false,mensagem:'A alavanca trava. A sequência de símbolos está incorreta.'};}
     ativarGerador();return {ok:true,mensagem:'O motor tosse, gira e estabiliza. Os indicadores acendem.',atraso:1600};
    }});
  });
+ tornarInterativo(encaixe.grupo,()=>bobinaInstalada.visible?'Bobina instalada':'Examinar compartimento da bobina',()=>{
+  if(bobinaInstalada.visible){prog.avisar('A bobina já está encaixada. Configure o painel.');return;}
+  if(!prog.inventario.usar('bobina')){prog.avisar('Encaixe vazio. Encontre a bobina na oficina e selecione-a no inventário.');return;}
+  bobinaInstalada.visible=true;ctx.audio?.som('engrenagem',encaixe.grupo.getWorldPosition(new THREE.Vector3()));prog.mostrarAviso('Peça instalada','A bobina ocupa o encaixe. Os seletores do painel estão disponíveis.');
+ });
+ let vibracao=0;const posMotor=motor.grupo.position.clone();
+ prog.aoAtualizar(dt=>{if(vibracao<=0)return;vibracao-=dt||.016;const a=Math.max(0,vibracao)*.006;motor.grupo.position.set(posMotor.x+(Math.random()-.5)*a,posMotor.y+(Math.random()-.5)*a,posMotor.z+(Math.random()-.5)*a);if(vibracao<=0)motor.grupo.position.copy(posMotor);});
  const ativarGerador=()=>{
-  energia.restaurar(['corredor']);alavanca.grupo.rotation.x=-1.1;
+  energia.restaurar(['corredor']);
+  if(ctx.audio){ctx.audio.geradorLigado=true;ctx.audio.som('energia',painelGer.grupo.getWorldPosition(new THREE.Vector3()));ctx.audio.definirAndar?.(ctx.audio.andar,true);}
+  vibracao=1.8;
   prog.concluir('gerador','Energia restaurada');
   prog.mostrarAviso('Energia restaurada','A eletricidade voltou. O corredor dos quartos acendeu; os demais cômodos dependem dos interruptores.',6000);
  };
@@ -219,14 +228,20 @@ export function construirPorao(ctx){
  const itemGrupo=(nome,x,y,z)=>{const g=new THREE.Group();g.name=nome;g.position.set(x,y,z);nivel.add(g);return g;};
  const chavePorao=itemGrupo('chave do porão',19.9,.575,4.25);grupo.add(chavePorao);
  {const ch=bancada(chavePorao,fisica,m);ch.torus(0,0,0,.03,.008,m.ferro).rotation.x=Math.PI/2;ch.caixa('haste',.08,0,0,.11,.014,.014,m.ferro);ch.caixa('dente',.12,0,.015,.02,.014,.03,m.ferro);}
- prog.item('chave-porao','Chave do porão','Chave de ferro com etiqueta: "porão". Abre o cadeado do alçapão da cozinha.',chavePorao);
+ prog.item('chave-porao','Chave do porão','Chave de ferro com uma etiqueta: "porão".',chavePorao);
  const bobina=itemGrupo('bobina de ignição',21.8,yPorao+.98,-6.95);
  {const b=bancada(bobina,fisica,m);b.cil(0,.05,0,.06,.06,.18,m.cobre).rotation.z=Math.PI/2;b.cil(.11,.05,0,.025,.025,.06,m.ceramica).rotation.z=Math.PI/2;}
  prog.item('bobina','Bobina de ignição','Peça de reposição do gerador, enrolada em fio de cobre. Encaixa no compartimento de ignição do painel.',bobina);
- const caderno=itemGrupo('caderno do zelador',6.1,yPorao+.83,4.55);
+ const caderno=itemGrupo('caderno do zelador',5.75,yPorao+.83,4.5);
  {const c=bancada(caderno,fisica,m);c.caixa('capa',0,0,0,.22,.03,.3,m.couro);c.caixa('folhas',0,.017,0,.2,.012,.28,m.papel);}
- prog.item('caderno-zelador','Caderno do zelador','"Para despertar a máquina, gire os seletores do painel na ordem que o patrão me ensinou: primeiro a LUA, depois a CHAVE, em seguida o OLHO e, por último, a AMPULHETA. Sem a bobina de ignição, nada feito."',caderno);
+ prog.item('caderno-zelador','Caderno do zelador','',caderno);
 
+ prog.registrarEstado('porao',()=>({caixoteAberto,bobinaInstalada:bobinaInstalada.visible}),dados=>{
+  caixoteAberto=dados?.caixoteAberto===true;tampaCaixote.grupo.rotation.x=caixoteAberto?-1.9:0;
+  chavePorao.visible=caixoteAberto&&!prog.possui('chave-porao');
+  bobinaInstalada.visible=prog.resolvido('gerador')||dados?.bobinaInstalada===true&&prog.possui('bobina');
+  if(ctx.audio)ctx.audio.geradorLigado=prog.resolvido('gerador');
+ });
  let tempoGerador=0;
  prog.aoAtualizar((dt,pos)=>{
   aberturaAlcapao=THREE.MathUtils.damp(aberturaAlcapao,acessos.permite('porao')?1:0,4,dt||.016);
@@ -234,9 +249,10 @@ export function construirPorao(ctx){
   const aberta=acessos.permite('subterraneo');colisorPorta.ativo=!aberta;
   folha.grupo.position.z=THREE.MathUtils.damp(folha.grupo.position.z,aberta?-1.55:0,3,dt||.016);
   luzPorta.material=aberta?m.indicadorVerde:m.indicadorVermelho;
+  alavanca.grupo.rotation.x=THREE.MathUtils.damp(alavanca.grupo.rotation.x,prog.resolvido('gerador')?-1.1:0,6,dt||.016);
   const ligado=energia.disponivel;
   m.lampadaAcesa.emissiveIntensity=ligado?2.2:0;m.indicadorVerde.emissiveIntensity=ligado?1.8:0;
-  for(let i=0;i<indicadores.length;i+=2)indicadores[i+1].visible=!ligado;
+  for(let i=0;i<indicadores.length;i+=2){indicadores[i].visible=ligado;indicadores[i+1].visible=!ligado;}
   if(ligado){tempoGerador+=dt;volante.grupo.rotation.x=tempoGerador*9;}
   const noNivel=pos.y<-.6&&pos.y>-5.2&&pos.x>-9.2;
   nivel.visible=noNivel||Math.hypot(pos.x-cx,pos.z-5)<7||pos.y<-.6&&pos.y>-5.2&&pos.x>-16;
@@ -244,7 +260,7 @@ export function construirPorao(ctx){
  });
  prog.aoReiniciar(()=>{
   caixoteAberto=false;tampaCaixote.grupo.rotation.x=0;chavePorao.visible=false;
-  bobinaInstalada.visible=false;alavanca.grupo.rotation.x=0;tempoGerador=0;
+  bobinaInstalada.visible=false;alavanca.grupo.rotation.x=0;tempoGerador=0;if(ctx.audio)ctx.audio.geradorLigado=false;vibracao=0;
  });
  chavePorao.visible=false;
  const luzServico=()=>energia.disponivel;

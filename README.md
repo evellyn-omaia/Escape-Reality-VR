@@ -1,5 +1,115 @@
 # Escape Reality VR — A Mansão dos Esquecidos
 
+## Refinamento de imersão e jogabilidade — 08/12/2026 (mais recente)
+
+**Estado: partida completa validada no motor (CPU) e capturas reais no navegador; revisão manual completa ainda recomendada.**
+
+- **Causa dos documentos antigos no teste manual:** o navegador misturava módulos novos e antigos em cache (o inventário antigo permitia selecionar o diário). Agora `sw.js` revalida scripts/estilos no servidor a cada carga e o menu mostra a versão (*Salvamento → Créditos*). O save mudou para a versão 2 (`escape-reality-vr:investigacao:v2`); saves antigos não são carregados.
+- **Partitura corrigida e refeita** como jogo de memória: *Reproduzir lembrança* (entradas bloqueadas durante a reprodução, luz + som por símbolo, lâmpadas 3D na pianola), sequência visível, símbolos repetíveis, *Apagar último*, *Limpar*, seta ← / Esc. Nova sequência: Lua, Olho, Sol, Lua, Sol, Olho.
+- **Cadeia do cofre particular corrigida:** diário (dia 23, mala ≠ baú, chave no bolso) → caixa de música → costura → chave → porta do quarto interditado (com mensagem que orienta) → registros coletáveis → quadro de registros. Mala de couro real com segredo 2·7·4 obtido no reflexo do espelho do banheiro; bilhetes físicos dentro dela (22/X → outubro). O cofre aceita 2310 e lista exatamente os requisitos que faltam.
+- **Placas “Arquivo da Família” removidas** (uma cobria um retrato da sala de jantar; outras também sobrepunham quadros). Os nove desafios viraram mecanismos físicos: mesa em miniatura, estante com quatro volumes 3D, pianola, tabuleiro, bancada de vasos, caixa de música, máquina de costura, quadro de cortiça e mala. Posições verificadas por interseção de triângulos e raycast real.
+- **Pistas fora dos painéis:** 20 documentos/livros com texto real nas superfícies 3D (manuscritos, datilografados, fotografia, bilhetes, partitura, mapas, carimbos, rasuras, margens). Livros com abrir/fechar/folhear/contracapa/ampliar; folhas com frente/verso. Sem descrição e sem *Selecionar para uso*.
+- **Espelhos:** no perfil Baixo (e no Automático em GPUs integradas) os espelhos viravam metal e mostravam só o brilho da lanterna; agora há reflexo real de baixa resolução, opção de desativar e inspeção funcional do reflexo. Personagem visível apenas nos espelhos.
+- **Atmosfera e áudio procedural posicional:** ambientes sonoros por andar, sons de portas (madeira/metal), gavetas, baús, livros e páginas; eventos ambientais ocasionais e configuráveis que nunca alteram trancas, itens ou progressão.
+- **Menu redesenhado** em painel central com abas (Investigação, Gráficos, Controles, Áudio e atmosfera, Salvamento, Desenvolvimento local); fundo renderizado no máximo 1×/s com o menu aberto.
+- **Agachar:** Ctrl ou C. Ctrl+D e similares ficam bloqueados durante o jogo; Ctrl+W só pode ser capturado em tela cheia (opção em Controles), por isso C foi adicionado.
+- Objetos antigos sobrepostos corrigidos: urso e boneca dentro do baú de brinquedos, molde enterrado sob carretéis, diário encostado no castiçal, caderno do zelador sobre outro objeto, ficha sob a pilha de papéis.
+
+Testes (Node + Three.js real, raycast/física reais): `validar-investigacao-node.mjs` (partida completa, 244), `validar-documentos-node.mjs` (188), `validar-percurso-node.mjs` (121), `validar-cenarios-node.mjs` (129), `validar-finalizacao.mjs` (91), `validar-resolucao.mjs` (22), `validar-vr-node.mjs` (14). Capturas reais (Edge headless, WebGL SwiftShader) em `capturas/refinamento/`, sem erros de console. Gabarito: `GABARITO_ENIGMAS.md`.
+
+**Pendências:** a inscrição do banheiro aparece corretamente na parede, mas ainda não foi vista no reflexo renderizado nas capturas (a inspeção do espelho permanece funcional); revisão manual com mouse e headset; medição de FPS em hardware real.
+
+## Validação e acabamento — atualização de 08/12/2026
+
+**Parecer atual: candidata à apresentação, ainda não homologada.** O navegador automatizado estava bloqueado no ambiente e não foi iniciado por outro caminho. A validação permitida usou Node, Three.js 0.170.0 e a geometria real dos GLB, com DOM sem layout e adaptadores sem WebGL. Isso comprova regras, eventos e amostras de geometria; não comprova aparência, fontes, shaders, áudio, FPS ou rastreamento de headset.
+
+| Verificação executada | Resultado | Limite da evidência |
+| --- | --- | --- |
+| Ações da investigação, portas, escadas, gerador, save e conclusão | 120/120 | Ações e trechos de caminhada exercitados no motor CPU; não é uma partida manual contínua |
+| Estrutura dos 39 ambientes e acesso aos nove mecanismos novos | 129/129 | Amostras de piso, cobertura e espaço livre; raycasts reais; sem revisão de imagem |
+| Documentos: conteúdo, faces, orientação e inventário | 42/42 | Não renderiza as fontes nem confirma leitura nas telas reais |
+| Interface e ciclo WebXR com sessão/controles simulados | 14/14 | Sem navegador, renderização estéreo, rastreamento ou headset |
+| Regras críticas, pré-requisitos e saves inválidos | 87/87 | Testes de regras |
+| Resolução dinâmica existente | 22/22 | Sem medição nova de FPS |
+| Sintaxe e imports locais | 59 módulos | Não é teste de inicialização WebGL |
+
+Relatórios atuais: `capturas/validacao-final/`. O inventário de ambientes em `cenarios-cpu.json` contém uma entrada para cada sala e para o túnel, com revisão visual marcada como pendente. O jardim não tem teto por projeto; os outros ambientes tiveram cobertura amostrada. Arquivos JPEG referenciados foram conferidos quanto à presença e integridade básica; cores, escala UV e decodificação final continuam exigindo navegador.
+
+Foram corrigidos três mecanismos que o raycast não alcançava porque estavam atrás de armários: quarto infantil, hóspedes e interditado. As placas foram deslocadas para partes livres das mesmas paredes, sem alterar móveis, colisores, salas ou soluções. O gabarito foi regenerado com as coordenadas novas.
+
+### Documentos de pistas
+
+O documento reservado agora traz o acróstico **RELOGIO** na frente e o texto das duas testemunhas no verso. A solução do cofre continua **0900**. Os dois textos exatos estão nas superfícies 3D, com uma única fonte regular e uma única cor por face, sem realçar iniciais. A primeira face já fica voltada ao jogador na inspeção; a outra fica em pé e sem espelhamento ao virar a folha.
+
+Carta, caderno do zelador, diário, relatório e protocolo exibem o conteúdo diretamente nas faces dos objetos. O inventário não apresenta descrição abaixo desses documentos nem botão “Selecionar para uso”; mantém nome, visualização, rotação 360°, zoom e “Arraste para girar · Role para aproximar”. Esses itens também não substituem a ferramenta selecionada ao serem coletados. A recuperação de saves antigos descarta apenas uma seleção indevida de documento. A ajuda gradual por **H**, suas penalidades e os identificadores dos objetivos foram preservados.
+
+A área de inspeção foi ampliada. Em VR, o documento 3D tem rotação e aproximação pelos controles, sem depender da descrição HTML; os testes geométricos verificam que folha e caderno, no zoom máximo, não cobrem o cabeçalho nem a área de ações. A legibilidade final permanece pendente de verificação visual.
+
+### Repetir a validação CPU permitida
+
+As dependências abaixo são ferramentas isoladas em uma pasta temporária; não foram adicionadas dependências ao jogo. Os scripts usam `ESCAPE_QA_DEPS` se for necessário escolher outra pasta.
+
+```powershell
+$taskQaRoot = Join-Path $env:TEMP 'escape-reality-vr-validacao-node'
+npm.cmd install --prefix $taskQaRoot --ignore-scripts --no-audit --no-fund --package-lock=false three@0.170.0 linkedom@0.18.12
+node --no-warnings --experimental-loader ./verificacoes/node-loader.mjs verificacoes/validar-percurso-node.mjs
+node --no-warnings --experimental-loader ./verificacoes/node-loader.mjs verificacoes/validar-cenarios-node.mjs
+node --no-warnings --experimental-loader ./verificacoes/node-loader.mjs verificacoes/validar-documentos-node.mjs
+node --no-warnings --experimental-loader ./verificacoes/node-loader.mjs verificacoes/validar-vr-node.mjs
+```
+
+O DOM desse ambiente não calcula layout; o contexto 2D registra chamadas de desenho, e texturas têm imagem substituta. Os GLB são lidos e suas geometrias montadas pelo loader real. Não usar seus resultados como capturas de tela, aprovação visual ou benchmark. As suítes CDP existentes continuam disponíveis, incluindo `validar-interface.mjs` para **1280×720, 1366×768 e 1920×1080**.
+
+### Antes de apresentar
+
+Falta jogar a investigação em navegador real; conferir mouse e teclado, leitura e rotação de todos os documentos, retorno de todos os painéis nas três resoluções, salvar/recarregar/excluir pela interface, áudio, passagens, escada do sótão, console e uma medição curta de FPS. A revisão visual completa dos 39 ambientes ainda deve procurar interseções, objetos suspensos, proporções, UVs e iluminação. VR precisa de headset para escala, rastreamento, controles, conforto e cadência. Nenhuma dessas pendências foi marcada como aprovada por simulação. Stash preservado; sem aplicação/exclusão, push ou merge.
+
+## Finalização em validação — 08/12/2026
+
+Esta seção descreve as alterações locais posteriores ao commit `4ad5b61`. As seções históricas abaixo registram as etapas anteriores e suas medições; os resultados antigos **não validam as alterações atuais**. Ainda não é uma versão final homologada para apresentação.
+
+- `develop` foi atualizada por fast-forward e tem a mesma base de `origin/develop`: `4ad5b61`. Sem commit, push ou merge na `main` nesta sessão.
+- O trabalho local encontrado em `feat/refinamento-andar-superior` foi preservado, incluindo arquivos não versionados, no stash `preservacao-novo-computador-2026-12-08`. Não reaplicar esse stash inteiro sobre a `develop`: ele contém versões anteriores de sistemas já atualizados no remoto. Compare os refinamentos individualmente antes de integrá-los.
+- Painéis de enigmas, cofre inicial, inventário/documentos e pistas têm seta dourada no cabeçalho, fora da rolagem. Esc também retorna à investigação. O gerador pode ser fechado sem bobina; campos bloqueados não submetem respostas. Temporizadores antigos não fecham painéis novos. A captura do mouse é solicitada ao voltar; se o navegador recusar após Esc, clique em Continuar.
+- A sala final tem porta/colisor, área física protegida e validação na interação e em `Progressao.finalizar()`. Os **31 objetivos obrigatórios** vêm da lista central, excluindo apenas `revelacao`. Acesso de desenvolvimento não dispensa essa validação. Pendências são identificadas por título, sem resposta automática.
+- Nove desafios foram acrescentados aos ambientes existentes. Eles usam montagem por peças, sequência de símbolos com som opcional, relações lógicas, cronologia e comparação de relatos. Biblioteca libera jardim; costura libera quarto interditado; diário, mala e registro interditado são necessários ao cofre particular. O jogo agora registra **32 objetivos**, incluindo a revelação final.
+- Gerador: colete a bobina na oficina, selecione-a para uso em I e interaja com o compartimento inferior. Só depois configure os quatro seletores. A instalação fica visível, a alavanca é animada e os indicadores mudam para verde. Energia do corredor e interruptores mantêm suas regras anteriores. O mecanismo é ficcional.
+- Respostas preservadas: cofre inicial `0900`; gerador Lua/Chave/Olho/Ampulheta; cofre particular `2310`; compartimento `LETE`; terminal `MNEMOSINE`; câmara `7/3/9`. Caderno, diário, mala e protocolo exigem interpretação. O relógio inicial também pode ser examinado com E.
+- [GABARITO_ENIGMAS.md](GABARITO_ENIGMAS.md) contém os 32 objetivos, requisitos, coordenadas, pistas, passos, respostas e consequências. É destinado ao desenvolvedor e à apresentação; não há opção pública do jogo que mostre o gabarito completo. Gere novamente com `node verificacoes/gerar-gabarito.mjs` se alterar seus dados.
+
+### Salvamento e menu
+
+`scripts/sistemas/persistencia.js` fornece um adaptador local substituível para futura integração remota, sem dependência de Firebase. Usa a chave `escape-reality-vr:investigacao:v1` no `localStorage`, por origem do navegador. Guarda inventário/seleção, objetivos, acesso às áreas, mecanismos, energia/interruptores, retratos parciais, instalação da bobina, posição, tempo, pistas/penalidades, lanterna e configurações. O capítulo é derivado dos objetivos ao recuperar.
+
+Salva após alterações relevantes com atraso agrupado de 250 ms, a cada 30 segundos e ao pausar/sair da página. Não grava por quadro. Nova investigação e exclusão exigem confirmação quando há progresso. “Continuar investigação” recupera o save após reabrir a página. O menu não apaga a investigação ao voltar. Saves inválidos, incompatíveis ou de outra versão são recusados; uma posição sem suporte ou dentro de colisão retorna ao escritório inicial, preservando os objetivos. O modo de inspeção não grava a partida normal. Falhas de armazenamento são tratadas sem impedir o jogo; a recuperação entre navegadores/origens não é automática.
+
+O menu inclui controles, créditos e volumes separados para geral, música, efeitos e ambiente. Os sons continuam sintetizados localmente; passos usam timbres diferentes para madeira, pedra e metal. Ferramentas locais incluem destinos verificados pela física para os seis pontos de visita, iluminação e monitor de desempenho. Destinos não são teletransportes normais da investigação.
+
+### WebXR experimental — validação em headset pendente
+
+Os módulos em `scripts/vr/` usam o mesmo motor, inventário, enigmas e condições de vitória. Incluem detecção, sessão `immersive-vr`, câmera rastreada, raios dos controles, interação, teclado virtual, documentos paginados, inventário com inspeção 3D, pistas, objetivos, tempo e resultados em uma superfície 3D. Não exigem teclado físico para as respostas.
+
+Gatilho: selecionar/interagir. Segurar e soltar o botão de pegar: teletransportar para o marcador válido. Direcional direito: rotação discreta de 30°. Movimento contínuo é opcional no painel flutuante. A trajetória de teletransporte percorre a física de caminhada e não atravessa paredes, pisos ou áreas trancadas; não oferece saltos livres entre andares. O limite é seis metros. O perfil Baixo e escala de framebuffer 0,8 são usados em VR; a configuração de computador é restaurada ao sair. Menus imersivos continuam renderizando na cadência da sessão. A textura da interface só é reenviada quando muda.
+
+WebXR exige contexto seguro e dispositivo/navegador compatível, conforme a [documentação da API](https://developer.mozilla.org/en-US/docs/Web/API/XRSystem/requestSession). A integração foi conferida contra o [WebXRManager da versão r170](https://github.com/mrdoob/three.js/blob/r170/src/renderers/webxr/WebXRManager.js). **Não houve execução com headset, emulador WebXR ou teste de conforto.** Mapeamento dos controles, escala, leitura, mudança de modo e desempenho imersivo precisam de validação em equipamento real. Não declarar o modo VR homologado.
+
+### Verificações desta sessão
+
+Executadas:
+
+```powershell
+node verificacoes/verificar-modulos.mjs
+node verificacoes/validar-finalizacao.mjs
+node verificacoes/validar-resolucao.mjs
+git diff --check
+```
+
+Resultado: sintaxe/imports locais dos **56 módulos** válidos, **87/87 verificações das regras críticas** e **22/22 verificações existentes de resolução dinâmica** aprovadas. Relatório novo em `capturas/finalizacao/regras.json`. Esses testes não comprovam renderização, posicionamento dos novos mecanismos nem uma partida completa no navegador.
+
+Preparados, mas **não executados nesta sessão**: `validar-interface.mjs` em 1280×720, 1366×768 e 1920×1080; `validar-niveis.mjs` ampliado com escritório real, novos desafios, retorno sem bobina, bloqueio de vitória em desenvolvimento e recuperação de save; regressões anteriores de térreo/superior/perfis/raycasts. O lançamento do Edge headless foi rejeitado pela política automática do ambiente, antes de abrir o navegador. Não foram removidas verificações para ocultar falhas.
+
+Para retomar, inicie o servidor e o Chromium dedicado como descrito em ACOMPANHAMENTO.md; execute primeiro `validar-terreo.cjs` (também expõe o motor apenas na sessão CDP), depois os novos testes e as regressões, um por vez, com recarga entre suítes. Permanecem pendentes a revisão visual dos mecanismos/ambientes, a circulação manual pela escada íngreme do sótão, o áudio em equipamento real e a medição curta de regressão de desempenho. Nenhum resultado novo de FPS foi presumido. Firebase segue opcional; multiplayer e ranking permanecem fora do escopo.
+
 Jogo de investigação em Three.js, JavaScript, HTML e CSS. O térreo contém 11 ambientes e o andar superior contém os oito ambientes do nível 04, conectados fisicamente pela escadaria e pelo mezanino. Abaixo da cozinha fica o porão; do porão, um túnel leva ao subterrâneo; um alçapão no fim do corredor dos quartos leva ao sótão. A investigação tem oito capítulos, do escritório inicial até a conclusão no subterrâneo.
 
 ## Executar
@@ -95,7 +205,7 @@ Há diferenças visuais relevantes em relação às referências: tecidos, ornam
 
 A resolução dos reflexos, o orçamento de sombras e o pixel ratio agora dependem do perfil de qualidade. A iluminação reutiliza fontes próximas e atualiza as sombras apenas quando a iluminação muda ou há animação. Benchmarks, validações e limitações de desempenho estão na seção **Desempenho — otimização** ao final deste arquivo. Não houve teste com headset VR.
 
-Persistência, multiplayer, ranking e conquistas continuam pendentes. A abertura do quarto interditado ainda precisa de planejamento narrativo. Porão, gerador, sótão e subterrâneo estão descritos na seção **Investigação completa** abaixo.
+Esse registro pertence à etapa anterior. A persistência local e a abertura do quarto interditado estão descritas nas atualizações acima. Multiplayer e ranking estão fora do escopo. Porão, gerador, sótão e subterrâneo estão descritos na seção **Investigação completa** abaixo.
 
 ## Investigação completa — porão, sótão e subterrâneo
 

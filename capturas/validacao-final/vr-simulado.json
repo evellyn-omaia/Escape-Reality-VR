@@ -1,0 +1,64 @@
+{
+  "data": "2026-12-08T13:59:50.658Z",
+  "metodo": "Controlador e eventos de sessão simulados em Node, lógica/geometry reais; sem navegador, renderização estéreo, rastreamento ou headset",
+  "verificacoes": 14,
+  "falhas": 0,
+  "resultados": [
+    [
+      "sessão simulada ativa o mesmo motor e baixa qualidade",
+      true
+    ],
+    [
+      "documento aparece em 3D com frente voltada ao jogador",
+      true
+    ],
+    [
+      "botão de uso e descrição não aparecem em VR",
+      true
+    ],
+    [
+      "zoom de documento limitado sem perder controles",
+      true
+    ],
+    [
+      "folha em zoom máximo não cobre cabeçalho nem ações",
+      true
+    ],
+    [
+      "caderno em zoom máximo não cobre cabeçalho nem ações",
+      true
+    ],
+    [
+      "rotação do modelo pelo controle",
+      true
+    ],
+    [
+      "retorno do inventário retoma partida VR",
+      true
+    ],
+    [
+      "teclado virtual cabe na textura e tem todas as letras",
+      true
+    ],
+    [
+      "resposta de texto digitada sem teclado físico",
+      true
+    ],
+    [
+      "formulário do jogo recebe resposta da interface VR",
+      true
+    ],
+    [
+      "seletores funcionam sem teclado ou mouse físico",
+      true
+    ],
+    [
+      "teleporte continua respeitando colisões",
+      true
+    ],
+    [
+      "saída simulada restaura modo computador e qualidade",
+      true
+    ]
+  ]
+}

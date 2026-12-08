@@ -1,1 +1,109 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Escape Reality VR</title><link rel="stylesheet" href="estilos/global.css"><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script></head><body><div id="cenario"></div><div id="hud" hidden><span>A MANSÃO DOS ESQUECIDOS</span><div id="tempo-investigacao" aria-label="Tempo da investigação">00:00</div><div id="estado-lanterna">F: lanterna desligada</div><span class="mira">+</span><small>WASD · Mouse · E Interagir · I Inventário · R Inspecionar · H Pistas · F Lanterna · Esc</small></div><main id="menu" class="sobreposicao"><section><p class="rotulo">VR EXPERIENCE / A MANSÃO</p><h1>ESCAPE<br>REALITY</h1><p id="mensagem">Uma mansão. Muitos segredos. Uma saída.</p><button id="iniciar">Iniciar investigação</button><button id="reiniciar" hidden>Reiniciar investigação</button><button id="voltar" hidden>Voltar ao menu</button><details><summary>Configurações</summary><label>Sensibilidade <input id="sensibilidade" type="range" min="0.5" max="2" step="0.1" value="1"></label><label>Exposição <input id="exposicao" type="range" min="0.6" max="2" step="0.05" value="1.05"></label><label>Qualidade <select id="qualidade"><option value="automatica" selected>Autom&#225;tico</option><option value="baixa">Baixo</option><option value="media">M&#233;dio</option><option value="alta">Alto</option><option value="ultra">Ultra</option></select></label><label>Música <input id="volume-musica" type="range" min="0" max="1" step="0.05" value="0.25"></label><label>Adapta&#231;&#227;o autom&#225;tica <input id="adaptacao" type="checkbox" checked></label><label>Efeitos <input id="volume-efeitos" type="range" min="0" max="1" step="0.05" value="0.45"></label></details><small>WASD para caminhar · Mouse para olhar · Shift para correr · Ctrl para agachar · Esc para pausar</small></section></main><script type="module">import('./scripts/principal.js').catch(erro=>{document.querySelector('#mensagem').textContent='Falha ao iniciar: '+erro.message;document.querySelector('#iniciar').disabled=true;console.error(erro);});</script></body></html>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+ <title>Escape Reality VR — A Mansão dos Esquecidos</title>
+ <link rel="stylesheet" href="estilos/global.css?v=20261208-refinamento">
+ <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
+</head>
+<body>
+ <div id="cenario"></div>
+ <div id="hud" hidden>
+  <span>A MANSÃO DOS ESQUECIDOS</span>
+  <div id="tempo-investigacao" aria-label="Tempo da investigação">00:00</div>
+  <div id="estado-lanterna">F: lanterna desligada</div><span class="mira">+</span>
+  <small>WASD · Mouse · Ctrl/C Agachar · E Interagir · I Inventário · R Inspecionar · H Pistas · F Lanterna · Esc</small>
+ </div>
+ <main id="menu" class="sobreposicao">
+  <section class="menu-painel" aria-labelledby="menu-titulo">
+   <header class="menu-cabecalho">
+    <div>
+     <p class="rotulo">A MANSÃO DOS ESQUECIDOS</p>
+     <h1 id="menu-titulo">Escape Reality</h1>
+    </div>
+    <p id="mensagem" role="status">Preparando a investigação…</p>
+   </header>
+   <div class="menu-corpo">
+    <nav class="menu-abas" role="tablist" aria-label="Categorias do menu">
+     <button type="button" role="tab" id="aba-btn-investigacao" aria-controls="aba-investigacao" aria-selected="true"><span aria-hidden="true">◆</span> Investigação</button>
+     <button type="button" role="tab" id="aba-btn-graficos" aria-controls="aba-graficos" aria-selected="false" tabindex="-1"><span aria-hidden="true">◐</span> Gráficos</button>
+     <button type="button" role="tab" id="aba-btn-controles" aria-controls="aba-controles" aria-selected="false" tabindex="-1"><span aria-hidden="true">✥</span> Controles</button>
+     <button type="button" role="tab" id="aba-btn-audio" aria-controls="aba-audio" aria-selected="false" tabindex="-1"><span aria-hidden="true">♪</span> Áudio e atmosfera</button>
+     <button type="button" role="tab" id="aba-btn-salvamento" aria-controls="aba-salvamento" aria-selected="false" tabindex="-1"><span aria-hidden="true">▣</span> Salvamento</button>
+     <button type="button" role="tab" id="aba-btn-desenvolvimento" aria-controls="aba-desenvolvimento" aria-selected="false" tabindex="-1" hidden><span aria-hidden="true">⚙</span> Desenvolvimento local</button>
+    </nav>
+    <div class="menu-conteudo">
+     <section class="menu-aba" id="aba-investigacao" role="tabpanel" aria-labelledby="aba-btn-investigacao">
+      <h2>Investigação</h2>
+      <div class="menu-acoes">
+       <button id="iniciar" class="acao-principal" hidden>Continuar investigação</button>
+       <button id="nova-investigacao">Nova investigação</button>
+       <button id="reiniciar" hidden>Nova investigação</button>
+       <button id="entrar-vr" disabled>Verificando realidade virtual…</button>
+       <button id="voltar" hidden>Voltar ao menu</button>
+      </div>
+      <p id="estado-vr" role="status"></p>
+      <div id="confirmacao-menu" class="confirmacao" hidden role="alertdialog" aria-live="assertive">
+       <p data-texto></p><div class="linha-botoes"><button type="button" data-sim>Confirmar</button><button type="button" data-nao>Cancelar</button></div>
+      </div>
+      <small>Investigue os objetos, folheie os documentos, compare os relatos e recupere a memória da mansão.</small>
+     </section>
+     <section class="menu-aba" id="aba-graficos" role="tabpanel" aria-labelledby="aba-btn-graficos" hidden>
+      <h2>Gráficos</h2>
+      <label>Qualidade gráfica <select id="qualidade"><option value="automatica" selected>Automático</option><option value="baixa">Baixo</option><option value="media">Médio</option><option value="alta">Alto</option><option value="ultra">Ultra</option></select></label>
+      <label>Exposição <input id="exposicao" type="range" min="0.6" max="2" step="0.05" value="1.05"></label>
+      <label>Resolução dinâmica <input id="resolucao-dinamica" type="checkbox" checked></label>
+      <label>Reflexos reais nos espelhos <input id="reflexos" type="checkbox" checked></label>
+      <label>Adaptação automática do perfil <input id="adaptacao" type="checkbox" checked></label>
+      <p class="nota">No perfil Baixo os espelhos usam reflexo de baixa resolução. Desativar reflexos mantém a inspeção do espelho disponível com E.</p>
+     </section>
+     <section class="menu-aba" id="aba-controles" role="tabpanel" aria-labelledby="aba-btn-controles" hidden>
+      <h2>Controles</h2>
+      <label>Sensibilidade do mouse <input id="sensibilidade" type="range" min="0.5" max="2" step="0.1" value="1"></label>
+      <label>Tela cheia (captura Ctrl+W ao andar agachado) <input id="tela-cheia" type="checkbox"></label>
+      <p class="nota">Agachar: Ctrl ou C. Fora da tela cheia, o navegador reserva Ctrl+W; use C para caminhar agachado com segurança. Ctrl+D e outros atalhos ficam bloqueados durante o jogo.</p>
+      <div class="colunas">
+       <div><h3>Computador</h3><p>WASD: caminhar · Mouse: olhar · Shift: correr · Ctrl ou C: agachar · E: interagir · I: inventário · R: inspecionar · H: pistas · F: lanterna · Esc: voltar ou pausar.</p><p>Em livros: setas ← → viram as páginas; Espaço abre ou fecha.</p></div>
+       <div><h3>Realidade virtual</h3><p>Aponte e use o gatilho. Segure e solte o botão de pegar para teleportar. Direcional direito: girar 30°. Inventário, livros, pistas, teclado e mecanismos estão no painel flutuante. Movimento contínuo é opcional.</p></div>
+      </div>
+     </section>
+     <section class="menu-aba" id="aba-audio" role="tabpanel" aria-labelledby="aba-btn-audio" hidden>
+      <h2>Áudio e atmosfera</h2>
+      <label>Volume geral <input id="volume-geral" type="range" min="0" max="1" step="0.05" value="0.8"></label>
+      <label>Música <input id="volume-musica" type="range" min="0" max="1" step="0.05" value="0.25"></label>
+      <label>Efeitos <input id="volume-efeitos" type="range" min="0" max="1" step="0.05" value="0.45"></label>
+      <label>Ambiente <input id="volume-ambiente" type="range" min="0" max="1" step="0.05" value="0.4"></label>
+      <label>Eventos ambientais <select id="intensidade-atmosfera"><option value="0">Desativados</option><option value="1">Raros</option><option value="2" selected>Normais</option><option value="3">Frequentes</option></select></label>
+      <p class="nota">Eventos ambientais são apenas sons e movimentos breves. Nunca destrancam portas, alteram itens ou a progressão.</p>
+     </section>
+     <section class="menu-aba" id="aba-salvamento" role="tabpanel" aria-labelledby="aba-btn-salvamento" hidden>
+      <h2>Salvamento</h2>
+      <div id="info-progresso" class="info-progresso">Nenhuma investigação salva neste navegador.</div>
+      <button id="excluir-progresso" hidden>Excluir progresso salvo</button>
+      <p class="nota">O progresso é salvo automaticamente neste navegador.</p>
+      <details><summary>Créditos</summary>
+       <p>Escape Reality VR — A Mansão dos Esquecidos. Projeto de Evellyn O. Maia. Three.js 0.170.0. Sons sintetizados pelo jogo; recursos visuais e suas atribuições estão documentados no repositório.</p>
+       <p id="versao-jogo" class="nota"></p>
+      </details>
+     </section>
+     <section class="menu-aba" id="aba-desenvolvimento" role="tabpanel" aria-labelledby="aba-btn-desenvolvimento" hidden>
+      <h2>Desenvolvimento local</h2>
+     </section>
+    </div>
+   </div>
+  </section>
+ </main>
+ <script type="module">
+  // Revalida scripts no servidor antes de carregar os módulos: evita misturar versões em cache.
+  const VERSAO='20261208-refinamento';
+  async function prepararCache(){
+   if(!('serviceWorker' in navigator)||!isSecureContext)return;
+   try{
+    await navigator.serviceWorker.register('./sw.js?v='+VERSAO);
+    if(!navigator.serviceWorker.controller)await Promise.race([new Promise(r=>navigator.serviceWorker.addEventListener('controllerchange',r,{once:true})),new Promise(r=>setTimeout(r,2000))]);
+   }catch(erro){console.warn('Revalidação de cache indisponível',erro);}
+  }
+  prepararCache().then(()=>import('./scripts/principal.js?v='+VERSAO)).catch(erro=>{document.querySelector('#mensagem').textContent='Falha ao iniciar: '+erro.message;document.querySelector('#iniciar').disabled=true;console.error(erro);});
+ </script>
+</body>
+</html>

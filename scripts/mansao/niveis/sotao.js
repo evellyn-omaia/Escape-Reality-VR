@@ -89,18 +89,22 @@ export function construirSotao(ctx){
  }
 
  // Capítulo 4 no andar superior: diário no quarto principal e cofre do escritório particular.
- const diario=new THREE.Group();diario.name='diário da família';diario.position.set(-9.25,alturaSuperior+.655,5.88);diario.rotation.y=.3;grupo.add(diario);
+ const diario=new THREE.Group();diario.name='diário da família';diario.position.set(-5.2,alturaSuperior+.833,9.05);diario.rotation.y=.1;grupo.add(diario);
  {const d=bancada(diario,fisica,m);d.caixa('capa do diário',0,0,0,.2,.035,.27,m.vinho);d.caixa('páginas',.005,.002,0,.18,.03,.25,m.papel);}
- prog.item('diario','Diário da família','"23 de outubro. Hoje os homens da organização desceram ao subterrâneo pela primeira vez. Alarico disse que é para o nosso bem. Guardei a chave do sótão no cofre do escritório; a combinação é o dia e o mês em que tudo começou. No sótão, cobri os retratos — cada um guarda uma letra do rio do esquecimento."',diario);
+ prog.item('diario','Diário da família','',diario);
  const chaveSotao=new THREE.Group();chaveSotao.name='chave do sótão';chaveSotao.position.set(16.9,alturaSuperior+1.13,4.85);grupo.add(chaveSotao);
  {const c=bancada(chaveSotao,fisica,m);c.torus(0,0,0,.028,.007,m.ouro).rotation.x=Math.PI/2;c.caixa('haste',.08,0,0,.11,.012,.012,m.ouro);c.caixa('dente',.12,0,.014,.02,.012,.026,m.ouro);}
- prog.item('chave-sotao','Chave do sótão','Chave de latão com cabeça trabalhada. Abre o alçapão no fim do corredor dos quartos.',chaveSotao);
+ prog.item('chave-sotao','Chave do sótão','Chave de latão com cabeça trabalhada.',chaveSotao);
  let cofre=null;grupo.traverse(o=>{if(o.name==='cofre de documentos confidenciais')cofre=o;});
  if(cofre)tornarInterativo(cofre,()=>prog.resolvido('cofre-particular')?'':'Usar cofre de documentos',()=>{
   if(prog.resolvido('cofre-particular'))return;
   prog.abrirPainel({titulo:'COFRE DO ESCRITÓRIO PARTICULAR',texto:'Um mostrador de quatro algarismos. Uma plaqueta gravada: "dia e mês".',
    campos:[{tipo:'texto',rotulo:'Combinação',tamanho:4,numerico:true}],botao:'Girar maçaneta',
    validar:([v])=>{
+    // Requisitos explícitos: o jogador vê exatamente o que ainda falta.
+    const requisitos=[['diario','o diário da família (quarto principal)'],['bilhetes','os bilhetes da mala do visitante (quarto de hóspedes)'],['registro-interditado','a comparação dos registros do quarto interditado']];
+    const faltam=requisitos.filter(([id])=>!prog.resolvido(id)).map(([,t])=>t);
+    if(faltam.length){ctx.audio?.som('trancada');return {ok:false,mensagem:'Os ferrolhos internos não cedem. Antes de abrir os documentos, ainda falta: '+faltam.join('; ')+'.'};}
     if(v!=='2310'){ctx.audio?.som('mecanismo');return {ok:false,mensagem:'A maçaneta não cede.'};}
     chaveSotao.visible=!prog.possui('chave-sotao');ctx.audio?.som('mecanismo');
     prog.concluir('cofre-particular','O cofre se abre. Dentro, uma chave de latão.');
@@ -123,7 +127,7 @@ export function construirSotao(ctx){
  arq.colisor(-2.4,-2.2,2.4,.5,2);
  arq.caixa('mesa',1.5,.75,-1.5,1.4,.06,.8,m.nogueira);arq.cil(1.5,.38,-1.5,.06,.1,.72,m.nogueira);arq.colisor(1.5,-1.5,1.45,.85,.9);
  const album=arq.sub('álbum da família',1.4,.8,-1.5);album.caixa('álbum',0,0,0,.4,.05,.3,m.couro);album.caixa('foto',.05,.03,0,.18,.005,.13,m.papel);
- tornarInterativo(album.grupo,'Folhear álbum da família',()=>prog.mostrarAviso('Álbum da família','Fotos de 1928 a 1931. Nas últimas páginas, os rostos foram raspados com cuidado — como se alguém quisesse que a família esquecesse de si mesma.',7000));
+ for(const f of [...album.grupo.children])album.grupo.remove(f);prog.item('album-familia','Álbum da família','',album.grupo);
  arq.caixa('baú de cartas',2.8,.3,1.8,.9,.6,.6,m.nogueira,.03);arq.colisor(2.8,1.8,.95,.65,.6);
  const dep=sala('sotao-deposito');
  dep.caixa('cavalo de balanço',-2.5,.45,1.5,.9,.6,.25,m.madeira,.06);dep.colisor(-2.5,1.5,1,.4,.9);
@@ -149,12 +153,18 @@ export function construirSotao(ctx){
   const tela=new THREE.Mesh(new THREE.PlaneGeometry(.66,.84),new THREE.MeshStandardMaterial({map:texturaRetrato(r.numero,r.letra,i),roughness:.8}));tela.position.set(0,1.4,.035);g.add(tela);
   const capa=q.caixa('lençol sobre o retrato',0,1.33,.08,.92,1.22,.05,m.lencol,.02);capas.push(capa);
   tornarInterativo(g,()=>capa.visible?'Retirar lençol':'',()=>{
-   if(!capa.visible)return;capa.visible=false;revelados.add(i);ctx.audio?.som('interacao');
+   if(!capa.visible)return;capa.visible=false;revelados.add(i);ctx.audio?.som('interacao');prog.aoSalvar?.();
    prog.avisar('Retrato '+r.numero+': no canto da pintura, a letra "'+r.letra+'".');
    if(revelados.size===retratos.length)prog.concluir('retratos','Quatro retratos, quatro letras. A ordem está nos algarismos.');
   });
  });
 
+ prog.registrarEstado('sotao',()=>({retratos:[...revelados]}),dados=>{
+  revelados.clear();for(const n of dados?.retratos??[])if(Number.isInteger(n)&&n>=0&&n<capas.length)revelados.add(n);
+  if(prog.resolvido('retratos'))capas.forEach((_,n)=>revelados.add(n));
+  capas.forEach((c,n)=>c.visible=!revelados.has(n));
+  chaveSotao.visible=prog.resolvido('cofre-particular')&&!prog.possui('chave-sotao');
+ });
  finalizarSalas(salas);
 
  // Painel entalhado que oculta o compartimento secreto (parede oeste do quarto de objetos esquecidos).
@@ -168,6 +178,7 @@ export function construirSotao(ctx){
   prog.abrirPainel({titulo:'PAINEL ENTALHADO',texto:'Quatro placas de latão giram e mostram letras. Gravado acima: "O que se bebe para esquecer".',
    campos:[{tipo:'texto',rotulo:'Palavra',tamanho:4}],botao:'Pressionar placas',
    validar:([v])=>{
+    if(!prog.resolvido('retratos'))return {ok:false,mensagem:'Revele primeiro os quatro retratos para estabelecer a ordem das letras.'};
     if(v!=='LETE'){ctx.audio?.som('mecanismo');return {ok:false,mensagem:'As placas voltam à posição inicial.'};}
     ctx.audio?.som('mecanismo');prog.concluir('compartimento','O painel desliza e revela um compartimento escondido.');
     return {ok:true,mensagem:'Um trinco se solta atrás da madeira.'};
@@ -175,7 +186,7 @@ export function construirSotao(ctx){
  });
  const medalhao=new THREE.Group();medalhao.name='medalhão';medalhao.position.set(-5.5,ySotao+1.04,5);nivel.add(medalhao);
  {const md=bancada(medalhao,fisica,m);md.cil(0,0,0,.09,.09,.02,m.ouro);md.torus(0,.012,0,.06,.008,m.escuro).rotation.x=Math.PI/2;md.bola(0,.015,0,.02,m.jade);}
- prog.item('medalhao','Medalhão do rio Lete','Medalhão de ouro com o símbolo de um olho sobre ondas. O verso diz: "acesso restrito — subterrâneo".',medalhao);
+ prog.item('medalhao','Medalhão do rio Lete','Medalhão de ouro com o símbolo de um olho sobre ondas. No verso, um encaixe circular gravado.',medalhao);
 
  // Poeira ao luar: pontos estáticos, sem luz extra.
  const pos=new Float32Array(420*3);for(let i=0;i<420;i++){pos[i*3]=-6+Math.random()*31;pos[i*3+1]=ySotao+.2+Math.random()*2.3;pos[i*3+2]=Math.random()*10;}

@@ -56,7 +56,7 @@ export function cama(h,x,z,{infantil=false,dossel=false,material=h.m.veludo}={})
  return b;
 }
 
-export function bau(h,x,z,id,l=1.1){
+export function bau(h,x,z,id,l=1.1,conteudo='roupas'){
  h.colisor(x,z,l,.58,.65);const b=h.sub('baú com ferragens',x,0,z),m=h.m;
  b.caixa('fundo',0,.12,0,l,.15,.58,m.nogueira,.03);
  for(const lado of [-1,1]){
@@ -67,6 +67,10 @@ export function bau(h,x,z,id,l=1.1){
  tampa.caixa('tampa abaulada',0,.02,0,l+.04,.16,.63,m.nogueira,.075);
  for(const dx of [-l*.33,l*.33]){tampa.caixa('cinta de latão',dx,.11,0,.045,.022,.59,m.ouro);b.caixa('ferragem',dx,.31,.302,.05,.4,.018,m.ouro);}
  tampa.caixa('fechadura',0,-.015,.336,.12,.15,.035,m.ouro,.02);
+ // Conteúdo visível ao abrir: nem todo recipiente guarda pistas, mas nenhum fica vazio por engano.
+ if(conteudo==='roupas'){b.caixa('enxoval dobrado',-l*.2,.23,0,l*.45,.1,.44,m.pano,.03);b.caixa('colcha dobrada',l*.22,.22,.02,l*.4,.08,.42,m.veludo,.03);}
+ if(conteudo==='brinquedos'){b.bola(l*.38,.25,.12,.07,m.vinho);b.caixa('blocos de madeira',l*.25,.24,-.08,.12,.1,.12,m.madeira,.01);b.caixa('pano de boneca',l*.05,.21,.1,.22,.04,.14,m.pano,.02);}
+ if(conteudo==='cartas'){for(let i=0;i<5;i++)b.caixa('maço de cartas',-l*.3+i*l*.14,.205,(i%2)*.08-.04,.12,.02,.17,m.papel,.004);b.caixa('fotografia antiga',l*.25,.22,.05,.1,.004,.14,m.marfim);}
  const mecanismo=new Mecanismo(b.grupo,[tampa.grupo.name],[0,.54,-.29],h.fisica,(p,t)=>p.rotation.x=-t*1.3,'baú antigo');
  h.mecanismos.push(mecanismo);preparar(h,id,'bau',b.grupo);return b;
 }
@@ -82,7 +86,29 @@ export function escrivaninha(h,x,z,id){
  volumeDeitado(t,.48,.8,-.05,1);return t;
 }
 
-export function guardaRoupa(h,x,z,id,rot=0){const a=armario(h,x,z,1.65,.62,2.35,rot);preparar(h,id,'guarda-roupa',a.grupo);return a;}
+// Guarda-roupa com duas portas articuladas e interior (barra, cabides, roupas e caixas).
+let contadorGuardaRoupa=0;
+export function guardaRoupa(h,x,z,id,rot=0){
+ const l=1.65,p=.62,alt=2.35,m=h.m,n=contadorGuardaRoupa++;
+ h.colisor(x,z,l,p,alt,rot);const a=h.sub('guarda-roupa',x,0,z,rot);
+ a.caixa('fundo do guarda-roupa',0,alt/2,-p/2+.02,l,alt,.04,m.nogueira);
+ for(const s of [-1,1])a.caixa('lateral do guarda-roupa',s*(l/2-.02),alt/2,0,.04,alt,p,m.nogueira,.01);
+ a.caixa('base do guarda-roupa',0,.07,0,l,.14,p,m.nogueira,.01);a.caixa('teto do guarda-roupa',0,alt-.03,0,l,.06,p,m.nogueira,.01);
+ a.caixa('cornija do guarda-roupa',0,alt+.04,.01,l+.1,.09,p+.08,m.carvalho,.02);
+ a.linha([-l/2+.05,1.95,0],[l/2-.05,1.95,0],.012,m.ouro);
+ for(let i=0;i<5;i++){const xx=-.6+i*.3;a.linha([xx-.12,1.86,0],[xx,1.93,0],.006,m.ouro);a.linha([xx+.12,1.86,0],[xx,1.93,0],.006,m.ouro);
+  if(i!==2)tecido(a,xx,1.86,0,.32,.38,i%2?m.veludo:m.pano,.9);}
+ a.caixa('caixa de chapéu',-.45,.3,0,.36,.3,.36,m.papel,.03);a.caixa('caixa de sapatos',.35,.24,.05,.42,.18,.3,m.couro,.02);
+ for(const s of [-1,1]){
+  const nome='folha-guarda-roupa-'+n+'-'+(s<0?'e':'d');
+  const folha=a.caixa(nome,s*l/4,alt*.5+.04,p/2+.012,l/2-.02,alt-.2,.03,m.nogueira,.01);
+  a.caixa(nome+'-almofada',s*l/4,alt*.5+.04,p/2+.03,l/2-.2,alt-.6,.02,m.madeira,.008);a.bola(s*.06,alt*.5,p/2+.05,.025,m.ouro);
+  const g=a.grupo,ultimo=g.children.at(-1);ultimo.name=nome+'-puxador';
+  const mec=new Mecanismo(g,[nome,nome+'-almofada',nome+'-puxador'],[s*(l/2-.01),0,p/2+.012],h.fisica,(gr,t)=>gr.rotation.y=s*t*1.75,'guarda-roupa');
+  h.mecanismos.push(mec);void folha;
+ }
+ preparar(h,id,'guarda-roupa',a.grupo);return a;
+}
 
 export function urso(h,x,y,z,tamanho=.32){
  const b=h.sub('urso de pelúcia antigo',x,y,z),m=h.m.couro,s=tamanho;

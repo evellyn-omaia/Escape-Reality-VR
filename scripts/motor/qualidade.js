@@ -1,7 +1,7 @@
 // Limites explícitos; o perfil Médio conserva PBR e reflexos reais.
 import * as THREE from 'three';
 export const perfis = {
- baixa: {pixelRatio:.75, sombras:0, mapaSombra:256, reflexo:0, intervaloReflexo:250, anisotropia:2},
+ baixa: {pixelRatio:.75, sombras:0, mapaSombra:256, reflexo:160, intervaloReflexo:220, anisotropia:2},
  media: {pixelRatio:.9, sombras:3, mapaSombra:512, reflexo:256, intervaloReflexo:100, anisotropia:4},
  alta: {pixelRatio:1.5, sombras:5, mapaSombra:1024, reflexo:384, intervaloReflexo:33, anisotropia:8},
  ultra: {pixelRatio:2, sombras:Infinity, mapaSombra:1024, reflexo:512, intervaloReflexo:0, anisotropia:8}
@@ -17,7 +17,7 @@ export function configurarReflexos(cena, renderizador) {
   let ultimo=-Infinity,preenchido=false;
   espelho.onBeforeRender=function(renderer,scene,camera,...resto){
    const perfil=renderizador.perfil;
-   if(perfil.reflexo===0)return;
+   if(perfil.reflexo===0||renderizador.reflexosAtivos===false)return;
    if(camera!==renderizador.cameraPrincipal)return;
    const agora=performance.now();
    if(!espelho.userData.invalidarReflexo&&preenchido&&camera.position.distanceToSquared(ultimaCamera)<.25&&agora-ultimo<perfil.intervaloReflexo)return;

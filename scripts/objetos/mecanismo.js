@@ -23,6 +23,6 @@ export class Mecanismo {
   this.alvo=this.alvo===1?0:1;
   return true;
  }
- atualizar(dt,posicao,fisica){if(this.valor===this.alvo)return;const anterior=this.valor;this.valor+=Math.sign(this.alvo-this.valor)*Math.min(dt*2,Math.abs(this.alvo-this.valor));this.aplicar();if(posicao.y>this.colisor.minY&&posicao.y-1.7<this.colisor.maxY&&fisica.toca(this.colisor,posicao.x,posicao.z)){this.valor=anterior;this.alvo=anterior;this.aplicar();}}
+ atualizar(dt,posicao,fisica){if(this.valor===this.alvo)return;const anterior=this.valor;this.valor+=Math.sign(this.alvo-this.valor)*Math.min(dt*2,Math.abs(this.alvo-this.valor));this.aplicar();if(posicao.y>this.colisor.minY&&posicao.y-1.7<this.colisor.maxY&&fisica.toca(this.colisor,posicao.x,posicao.z)){this.valor=anterior;this.aplicar();this.bloqueada=true;}else this.bloqueada=false;}
  reiniciar(){this.valor=this.alvo=0;this.aplicar();}
 }

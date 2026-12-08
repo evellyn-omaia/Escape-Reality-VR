@@ -90,18 +90,19 @@ export function construirSubterraneo(ctx){
  };
  const portaCamara=portaDeslizante('porta da câmara',-25.5,2.3,'x','camara');
  const portaFinal=portaDeslizante('porta da sala final',-29,.8,'z','final');
+ fisica.areas.push({x:-32.5,z:.8,l:7,p:7,minY:ySub-.2,maxY:ySub+3.6,permite:()=>prog.enigmas.podeFinalizar()});
  tornarInterativo(portaCamara.g,()=>acessos.permite('camara')?'':'Examinar porta da câmara',()=>{if(!acessos.permite('camara'))prog.avisar('Porta lacrada. "Liberação pelo terminal da sala de controle."');});
- tornarInterativo(portaFinal.g,()=>acessos.permite('final')?'':'Examinar porta da sala final',()=>{if(!acessos.permite('final'))prog.avisar('Porta lacrada. "Abre somente com a câmara estabilizada."');});
+ tornarInterativo(portaFinal.g,()=>prog.enigmas.podeFinalizar()?'':'Examinar porta da sala final',()=>{prog.validarConclusao();});
 
  // Terminal da sala de controle.
  const terminal=new THREE.Group();terminal.name='terminal da sala de controle';terminal.position.set(-18.5,ySub+1,-6.85);nivel.add(terminal);
  {const tm=bancada(terminal,fisica,m);tm.caixa('teclado',0,.03,.35,.6,.04,.22,m.escuro,.01);tm.caixa('tela do terminal',0,.45,.1,.7,.5,.05,m.tela);}
  tornarInterativo(terminal,()=>prog.resolvido('terminal')?'Terminal · acesso concedido':'Usar terminal',()=>{
   if(prog.resolvido('terminal')){prog.avisar('ACESSO CONCEDIDO. Câmara de experimentos liberada.');return;}
-  prog.abrirPainel({titulo:'TERMINAL · SALA DE CONTROLE',texto:'> IDENTIFIQUE O PROJETO PARA LIBERAR A CÂMARA DE EXPERIMENTOS',
+  prog.abrirPainel({titulo:'TERMINAL · SALA DE CONTROLE',estilo:'terminal',texto:'> IDENTIFIQUE O PROJETO PARA LIBERAR A CÂMARA DE EXPERIMENTOS',
    campos:[{tipo:'texto',rotulo:'Nome do projeto',tamanho:12}],botao:'Enviar',
    validar:([v])=>{
-    if(v!=='MNEMOSINE'){ctx.audio?.som('mecanismo');return {ok:false,mensagem:'> PROJETO NÃO RECONHECIDO.'};}
+    if(v!=='MNEMOSINE'){ctx.audio?.som('interferencia',terminal.position);return {ok:false,mensagem:'> PROJETO NÃO RECONHECIDO.'};}
     acessos.liberar('camara');ctx.audio?.som('mecanismo');prog.concluir('terminal','A porta da câmara de experimentos foi destravada.');
     return {ok:true,mensagem:'> ACESSO CONCEDIDO.'};
    }});
@@ -113,11 +114,12 @@ export function construirSubterraneo(ctx){
  const digitos=['0','1','2','3','4','5','6','7','8','9'];
  tornarInterativo(consoleCamara,()=>prog.resolvido('camara')?'Câmara estabilizada':'Usar console da câmara',()=>{
   if(prog.resolvido('camara'))return;
-  prog.abrirPainel({titulo:'CONSOLE DA CÂMARA DE EXPERIMENTOS',texto:'Campo instável. Ajuste os reguladores conforme o protocolo de estabilização.',
+  prog.abrirPainel({titulo:'CONSOLE DA CÂMARA DE EXPERIMENTOS',estilo:'industrial',texto:'Campo instável. Ajuste os reguladores conforme o protocolo de estabilização.',
    campos:['Frequência','Intensidade','Fase'].map(r=>({tipo:'opcoes',rotulo:r,opcoes:digitos})),botao:'Estabilizar',
    validar:v=>{
     if(v.join()!==protocolo.join()){ctx.audio?.som('mecanismo');return {ok:false,mensagem:'O campo oscila e volta ao estado instável.'};}
-    acessos.liberar('final');ctx.audio?.som('mecanismo');prog.concluir('camara','A câmara se estabiliza. A porta da sala final se abre.');
+    ctx.audio?.som('mecanismo');prog.concluir('camara','A câmara se estabiliza. A sala final aguarda a conclusão de todos os objetivos.');
+    if(prog.enigmas.podeFinalizar())acessos.liberar('final');
     return {ok:true,mensagem:'Campo estável.',atraso:1400};
    }});
  });
@@ -128,23 +130,35 @@ export function construirSubterraneo(ctx){
  const esfera=new THREE.Mesh(new THREE.IcosahedronGeometry(.32,1),brilho);esfera.name='núcleo';nucleo.add(esfera);
  const aro=new THREE.Mesh(new THREE.TorusGeometry(.5,.025,8,32),m.metal);aro.name='aro do núcleo';nucleo.add(aro);
  tornarInterativo(nucleo,()=>prog.interacao.finalizada?'':'Tocar o núcleo de memória',()=>{
-  prog.concluir('revelacao','As memórias da mansão voltam a tocar.');prog.finalizar();
+  if(!prog.validarConclusao())return;
+  // Enigma final: combina descobertas do andar superior, do quarto interditado e do sótão.
+  prog.abrirPainel({titulo:'NÚCLEO DE MEMÓRIA',estilo:'terminal',
+   texto:'> REGISTROS ORIGINAIS BLOQUEADOS. A restauração exige três confirmações: a data da primeira sessão, a lembrança apagada e o nome do esquecimento.',
+   campos:[{tipo:'texto',rotulo:'Data da primeira sessão (dia e mês, quatro algarismos)',tamanho:4,numerico:true},{tipo:'opcoes',rotulo:'Lembrança apagada',opcoes:['Acordar','Jantar','Jardim','Dormir']},{tipo:'texto',rotulo:'Rio do esquecimento',tamanho:8}],
+   botao:'Restaurar memória',
+   validar:([data,lembranca,rio])=>{
+    const erros=[data!=='2310'&&'data',lembranca!=='JARDIM'&&'lembrança',rio!=='LETE'&&'esquecimento'].filter(Boolean);
+    if(erros.length){ctx.audio?.som('interferencia',nucleo.position);return {ok:false,mensagem:'> RESTAURAÇÃO RECUSADA. '+erros.length+' confirmação(ões) não corresponde(m) aos registros.'};}
+    setTimeout(()=>prog.finalizar(),900);return {ok:true,mensagem:'> MEMÓRIA RESTAURADA.',atraso:800};
+   }});
  });
 
  // Itens.
  const item=(nome,x,y,z)=>{const g=new THREE.Group();g.name=nome;g.position.set(x,y,z);nivel.add(g);return g;};
  const relatorio=item('relatório do projeto',-23.7,ySub+.8,-3.4);
  {const r=bancada(relatorio,fisica,m);r.caixa('pasta',0,0,0,.24,.02,.32,m.metalPintado);r.caixa('carimbo',0,.012,.05,.12,.002,.06,m.indicadorVermelho);}
- prog.item('relatorio','Relatório do projeto','"CONFIDENCIAL — PROJETO MNEMOSINE. Objetivo: substituir lembranças por narrativas controladas. Os moradores da mansão aceitaram o tratamento em 23/10. Resultados: esquecimento total da vida anterior. Acesso à câmara: digitar o nome do projeto no terminal da sala de controle."',relatorio);
+ prog.item('relatorio','Relatório do projeto','',relatorio);
  const ficha=item('ficha de protocolo',-16.75,ySub+.95,7.15);
  {const f=bancada(ficha,fisica,m);f.caixa('prancheta',0,0,0,.24,.015,.32,m.madeiraVelha);f.caixa('ficha',0,.01,0,.2,.004,.27,m.papel);}
- prog.item('protocolo','Ficha de protocolo','"Protocolo de estabilização da câmara: FREQUÊNCIA 7 · INTENSIDADE 3 · FASE 9. Nunca inverter a ordem."',ficha);
+ prog.item('protocolo','Ficha de protocolo','',ficha);
 
  let tempo=0;
  prog.aoAtualizar((dt,p)=>{
   tempo+=dt||0;
+  const pronto=prog.enigmas.podeFinalizar();
+  acessos.estados.get('final').liberado=pronto;
   for(const porta of [portaCamara,portaFinal]){
-   const aberta=acessos.permite(porta.id);porta.colisor.ativo=!aberta;
+   const aberta=porta.id==='final'?pronto:acessos.permite(porta.id);porta.colisor.ativo=!aberta;
    const alvo=aberta?1.55:0,eixo=porta.eixo==='x'?'x':'z';
    porta.folha.grupo.position[eixo]=THREE.MathUtils.damp(porta.folha.grupo.position[eixo],alvo,3,dt||.016);
    porta.luz.material=aberta?m.indicadorVerde:m.indicadorVermelho;

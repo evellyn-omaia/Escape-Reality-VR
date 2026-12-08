@@ -57,7 +57,7 @@ export class Acessos {
   const painel=document.createElement('fieldset');
   painel.id='configuracao-desenvolvimento';
   painel.innerHTML='<legend>Desenvolvimento local</legend><label><input type="checkbox" data-modo> Liberar acessos para inspeção</label><label><input type="checkbox" data-trancas> Aplicar trancas originais</label><label><input type="checkbox" data-iluminacao> Iluminação total da mansão</label><p>A troca de modo reinicia a investigação.</p><details><summary>Estado das trancas</summary><div data-estados></div></details>';
-  document.querySelector('#menu details').append(painel);
+  (document.querySelector('#aba-desenvolvimento')??document.body).append(painel);document.querySelector('#aba-btn-desenvolvimento')?.removeAttribute('hidden');
   const modo=painel.querySelector('[data-modo]'),trancas=painel.querySelector('[data-trancas]');
   modo.checked=this.desenvolvimento;
   const iluminacao=painel.querySelector('[data-iluminacao]');

@@ -1,0 +1,613 @@
+{
+  "data": "2026-12-08T14:04:33.616Z",
+  "metodo": "Node, Three.js real, GLB reais, DOM sem layout, sem WebGL/decodificação de texturas",
+  "verificacoes": 121,
+  "falhas": 0,
+  "resultados": [
+    [
+      "núcleo recusa partida incompleta",
+      true,
+      ""
+    ],
+    [
+      "função final recusa partida incompleta",
+      true,
+      ""
+    ],
+    [
+      "colisão da sala final impede entrada prematura",
+      true,
+      ""
+    ],
+    [
+      "desenvolvimento não registra vitória incompleta",
+      true,
+      ""
+    ],
+    [
+      "quadro revela chave",
+      true,
+      ""
+    ],
+    [
+      "chave pequena coletada",
+      true,
+      ""
+    ],
+    [
+      "gaveta destrancada",
+      true,
+      ""
+    ],
+    [
+      "carta coletada",
+      true,
+      ""
+    ],
+    [
+      "cofre inicial resolvido",
+      true,
+      ""
+    ],
+    [
+      "chave da saída coletada",
+      true,
+      ""
+    ],
+    [
+      "escritório completo sem marcar objetivos artificialmente",
+      true,
+      ""
+    ],
+    [
+      "objetivo aponta capítulo 2",
+      true,
+      "mesa"
+    ],
+    [
+      "trancas novas fechadas",
+      true,
+      ""
+    ],
+    [
+      "energia começa desligada",
+      true,
+      ""
+    ],
+    [
+      "mecanismo acessível: mesa",
+      true,
+      ""
+    ],
+    [
+      "montagem correta: mesa",
+      true,
+      ""
+    ],
+    [
+      "mecanismo acessível: biblioteca",
+      true,
+      ""
+    ],
+    [
+      "montagem correta: biblioteca",
+      true,
+      ""
+    ],
+    [
+      "mecanismo acessível: musica",
+      true,
+      ""
+    ],
+    [
+      "montagem correta: musica",
+      true,
+      ""
+    ],
+    [
+      "mecanismo acessível: jogos",
+      true,
+      ""
+    ],
+    [
+      "montagem correta: jogos",
+      true,
+      ""
+    ],
+    [
+      "mecanismo acessível: jardim-memoria",
+      true,
+      ""
+    ],
+    [
+      "montagem correta: jardim-memoria",
+      true,
+      ""
+    ],
+    [
+      "biblioteca libera jardim",
+      true,
+      ""
+    ],
+    [
+      "alçapão trancado bloqueia a escada",
+      true,
+      "{\"x\":16.6,\"z\":6.4,\"y\":0}"
+    ],
+    [
+      "alçapão sem chave continua trancado",
+      true,
+      ""
+    ],
+    [
+      "chave do porão oculta antes do caixote",
+      true,
+      ""
+    ],
+    [
+      "caixote revela a chave",
+      true,
+      ""
+    ],
+    [
+      "coleta da chave do porão",
+      true,
+      ""
+    ],
+    [
+      "chave libera o alçapão",
+      true,
+      ""
+    ],
+    [
+      "escada desce ao porão",
+      true,
+      "{\"x\":16.6,\"z\":1.2,\"y\":-3.4}"
+    ],
+    [
+      "iluminação do térreo apagada no porão",
+      true,
+      ""
+    ],
+    [
+      "luzes dos níveis ativas no porão",
+      true,
+      ""
+    ],
+    [
+      "corredor → sala do gerador",
+      true,
+      "{\"x\":14.5,\"z\":-2.5,\"y\":-3.4}"
+    ],
+    [
+      "corredor → oficina",
+      true,
+      "{\"x\":21.5,\"z\":-1.8,\"y\":-3.4}"
+    ],
+    [
+      "corredor → depósito",
+      true,
+      "{\"x\":21.5,\"z\":4.5,\"y\":-3.4}"
+    ],
+    [
+      "corredor → arquivo antigo",
+      true,
+      "{\"x\":7.5,\"z\":3.5,\"y\":-3.4}"
+    ],
+    [
+      "corredor → adega",
+      true,
+      "{\"x\":7.5,\"z\":-2,\"y\":-3.4}"
+    ],
+    [
+      "corredor → sala técnica",
+      true,
+      "{\"x\":0.5,\"z\":-2,\"y\":-3.4}"
+    ],
+    [
+      "corredor → acesso ao subterrâneo",
+      true,
+      "{\"x\":-5,\"z\":0.8,\"y\":-3.4}"
+    ],
+    [
+      "porta reforçada bloqueia o túnel",
+      true,
+      "{\"x\":-8.65,\"z\":0.8,\"y\":-3.4}"
+    ],
+    [
+      "parede do porão colide",
+      true,
+      "{\"x\":11,\"z\":-0.3,\"y\":-3.4}"
+    ],
+    [
+      "painel sem bobina fica bloqueado",
+      true,
+      ""
+    ],
+    [
+      "seta fora da rolagem",
+      true,
+      ""
+    ],
+    [
+      "seta fecha sem bobina e retoma controles",
+      true,
+      ""
+    ],
+    [
+      "Esc fecha sem bobina e retoma controles",
+      true,
+      ""
+    ],
+    [
+      "coleta da bobina",
+      true,
+      ""
+    ],
+    [
+      "coleta do caderno",
+      true,
+      ""
+    ],
+    [
+      "coletar não instala automaticamente",
+      true,
+      ""
+    ],
+    [
+      "sequência errada é recusada",
+      true,
+      "A alavanca trava. A sequência de símbolos está incorreta."
+    ],
+    [
+      "sequência correta restaura a energia",
+      true,
+      "O motor tosse, gira e estabiliza. Os indicadores acendem."
+    ],
+    [
+      "corredor superior acende automaticamente",
+      true,
+      ""
+    ],
+    [
+      "demais cômodos continuam apagados",
+      true,
+      ""
+    ],
+    [
+      "interruptores habilitados",
+      true,
+      ""
+    ],
+    [
+      "aviso de energia restaurada",
+      true,
+      ""
+    ],
+    [
+      "painel fecha após sucesso",
+      true,
+      ""
+    ],
+    [
+      "inspeção total independente",
+      true,
+      ""
+    ],
+    [
+      "salvamento grava após gerador",
+      true,
+      ""
+    ],
+    [
+      "continuar recupera o salvamento",
+      true,
+      ""
+    ],
+    [
+      "recuperação preserva bobina, energia e enigma",
+      true,
+      ""
+    ],
+    [
+      "recuperação preserva tempo e penalidades",
+      true,
+      ""
+    ],
+    [
+      "recuperação usa posição livre",
+      true,
+      ""
+    ],
+    [
+      "porta exige medalhão",
+      true,
+      ""
+    ],
+    [
+      "coleta do diário",
+      true,
+      ""
+    ],
+    [
+      "mecanismo acessível: infantil-memoria",
+      true,
+      ""
+    ],
+    [
+      "montagem correta: infantil-memoria",
+      true,
+      ""
+    ],
+    [
+      "mecanismo acessível: costura-padrao",
+      true,
+      ""
+    ],
+    [
+      "montagem correta: costura-padrao",
+      true,
+      ""
+    ],
+    [
+      "mecanismo acessível: registro-interditado",
+      true,
+      ""
+    ],
+    [
+      "montagem correta: registro-interditado",
+      true,
+      ""
+    ],
+    [
+      "mecanismo acessível: reflexo",
+      true,
+      ""
+    ],
+    [
+      "montagem correta: reflexo",
+      true,
+      ""
+    ],
+    [
+      "chave da costura abre o quarto interditado",
+      true,
+      ""
+    ],
+    [
+      "combinação errada recusada",
+      true,
+      "A maçaneta não cede."
+    ],
+    [
+      "cofre particular abre com 2310",
+      true,
+      "Clique. A porta blindada se abre."
+    ],
+    [
+      "coleta da chave do sótão",
+      true,
+      ""
+    ],
+    [
+      "escada do sótão bloqueada antes do alçapão",
+      true,
+      "{\"x\":21.55,\"z\":0.9,\"y\":3.97}"
+    ],
+    [
+      "não atravessa a parte alta da escada pelo corredor",
+      true,
+      "{\"x\":23,\"z\":1.7,\"y\":3.64}"
+    ],
+    [
+      "chave abre o alçapão",
+      true,
+      ""
+    ],
+    [
+      "escada sobe ao sótão",
+      true,
+      "{\"x\":24.45,\"z\":3,\"y\":7.1}"
+    ],
+    [
+      "nível do sótão visível",
+      true,
+      ""
+    ],
+    [
+      "guarda-corpo impede cair pelo vão",
+      true,
+      "{\"x\":22,\"z\":1.85,\"y\":7.1}"
+    ],
+    [
+      "sótão → arquivo familiar",
+      true,
+      "{\"x\":8.02,\"z\":2.5,\"y\":7.1}"
+    ],
+    [
+      "arquivo → quarto de objetos esquecidos",
+      true,
+      "{\"x\":0.02,\"z\":4.99,\"y\":7.1}"
+    ],
+    [
+      "painel entalhado fecha o compartimento",
+      true,
+      "{\"x\":-3.53,\"z\":5,\"y\":7.1}"
+    ],
+    [
+      "retratos parciais sobrevivem à restauração",
+      true,
+      ""
+    ],
+    [
+      "quatro retratos revelados",
+      true,
+      ""
+    ],
+    [
+      "palavra errada recusada",
+      true,
+      "As placas voltam à posição inicial."
+    ],
+    [
+      "LETE abre o compartimento",
+      true,
+      "Um trinco se solta atrás da madeira."
+    ],
+    [
+      "compartimento secreto acessível",
+      true,
+      "{\"x\":-4.88,\"z\":5,\"y\":7.1}"
+    ],
+    [
+      "coleta do medalhão",
+      true,
+      ""
+    ],
+    [
+      "medalhão + energia liberam o subterrâneo",
+      true,
+      ""
+    ],
+    [
+      "túnel desce ao subterrâneo",
+      true,
+      "{\"x\":-16,\"z\":0.8,\"y\":-6.4}"
+    ],
+    [
+      "porão oculto no subterrâneo profundo",
+      true,
+      ""
+    ],
+    [
+      "segurança → sala de controle",
+      true,
+      "{\"x\":-18.5,\"z\":-3,\"y\":-6.4}"
+    ],
+    [
+      "segurança → arquivo de pesquisas",
+      true,
+      "{\"x\":-25.5,\"z\":-3,\"y\":-6.4}"
+    ],
+    [
+      "segurança → laboratório",
+      true,
+      "{\"x\":-18.5,\"z\":3.4,\"y\":-6.4}"
+    ],
+    [
+      "porta da câmara trancada",
+      true,
+      "{\"x\":-25.5,\"z\":1.95,\"y\":-6.4}"
+    ],
+    [
+      "porta da sala final trancada",
+      true,
+      "{\"x\":-28.65,\"z\":0.8,\"y\":-6.4}"
+    ],
+    [
+      "coleta do relatório",
+      true,
+      ""
+    ],
+    [
+      "terminal recusa nome errado",
+      true,
+      "> PROJETO NÃO RECONHECIDO."
+    ],
+    [
+      "terminal libera a câmara",
+      true,
+      "> ACESSO CONCEDIDO."
+    ],
+    [
+      "coleta da ficha de protocolo",
+      true,
+      ""
+    ],
+    [
+      "câmara acessível",
+      true,
+      "{\"x\":-25.5,\"z\":5,\"y\":-6.4}"
+    ],
+    [
+      "ordem invertida recusada",
+      true,
+      "O campo oscila e volta ao estado instável."
+    ],
+    [
+      "protocolo estabiliza a câmara",
+      true,
+      "Campo estável."
+    ],
+    [
+      "sala final acessível",
+      true,
+      "{\"x\":-31.45,\"z\":0.8,\"y\":-6.4}"
+    ],
+    [
+      "núcleo pede o enigma final combinado",
+      true,
+      ""
+    ],
+    [
+      "conclusão exibida",
+      true,
+      ""
+    ],
+    [
+      "todos os enigmas concluídos",
+      true,
+      "35/35; pendentes: "
+    ],
+    [
+      "resultado mostra tempo e penalidades",
+      true,
+      ""
+    ],
+    [
+      "opções nova investigação e menu",
+      true,
+      ""
+    ],
+    [
+      "cronômetro congelado",
+      true,
+      ""
+    ],
+    [
+      "sem nova conclusão duplicada",
+      true,
+      ""
+    ],
+    [
+      "reinício restaura trancas",
+      true,
+      ""
+    ],
+    [
+      "reinício desliga a energia",
+      true,
+      ""
+    ],
+    [
+      "reinício oculta chaves escondidas",
+      true,
+      ""
+    ],
+    [
+      "reinício recobre retratos",
+      true,
+      ""
+    ],
+    [
+      "reinício limpa enigmas e vitória",
+      true,
+      ""
+    ],
+    [
+      "sem erros de página",
+      true,
+      ""
+    ]
+  ]
+}

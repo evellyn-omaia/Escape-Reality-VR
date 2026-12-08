@@ -10,7 +10,7 @@ export class Renderizador {
   this.webgl.shadowMap.type=THREE.PCFSoftShadowMap;
   elemento.append(this.webgl.domElement);
   this.posicaoEspelho=new THREE.Vector3();this.originais=new WeakMap();
-  this.adaptacao=true;this.dinamica=new ResolucaoDinamica(ratio=>this.definirRatio(ratio));this.seletor=new SeletorAutomatico();
+  this.adaptacao=true;this.resolucaoDinamica=true;this.reflexosAtivos=true;this.dinamica=new ResolucaoDinamica(ratio=>this.definirRatio(ratio));this.seletor=new SeletorAutomatico();
   this.metalEspelho=new THREE.MeshStandardMaterial({color:0x7b868b,metalness:1,roughness:.22});
   this.qualidade('automatica');
  }
@@ -63,7 +63,7 @@ export class Renderizador {
   for(const membros of grupos.values())for(const luz of membros)if(!this.vagasCompartilhadas.includes(membros))luz.castShadow=false;
   this.andarVagas=null;if(this.cameraPrincipal)this.ajustarVagas(this.cameraPrincipal);
   for(const espelho of this.espelhos){
-   espelho.material=this.perfil.reflexo?this.originais.get(espelho).material:this.metalEspelho;
+   espelho.material=this.perfil.reflexo&&this.reflexosAtivos?this.originais.get(espelho).material:this.metalEspelho;
    const alvo=espelho.getRenderTarget(),largura=this.perfil.reflexo||128,altura=Math.round(largura*4/3);
    if(alvo.width!==largura||alvo.height!==altura)alvo.setSize(largura,altura);
    espelho.userData.invalidarReflexo=true;
@@ -84,10 +84,12 @@ export class Renderizador {
    }
   }
  }
+ definirResolucaoDinamica(ativa){this.resolucaoDinamica=ativa;this.dinamica.reiniciar();if(!ativa)this.definirRatio(Math.min(devicePixelRatio,this.perfil.pixelRatio));}
+ definirReflexos(ativos){this.reflexosAtivos=ativos;if(this.cena)this.aplicarPerfil();}
  atualizar(ms,tempo,ativo){
-  if(!this.adaptacao)return;
   const maximo=Math.min(devicePixelRatio,this.perfil.pixelRatio),minimo=Math.min(maximo,.55);
-  this.dinamica.observar(ms,tempo,ativo,this.webgl.getPixelRatio(),minimo,maximo,this.efetivo==='baixa'?60:30);
+  if(this.resolucaoDinamica)this.dinamica.observar(ms,tempo,ativo,this.webgl.getPixelRatio(),minimo,maximo,this.efetivo==='baixa'?60:30);
+  if(!this.adaptacao)return;
   if(this.nivel!=='automatica'||!ativo||ms>250){this.seletor.pausar();return;}
   const proximo=this.seletor.avaliar(this.efetivo,this.dinamica.media,tempo,this.webgl.getPixelRatio(),maximo);
   if(proximo){

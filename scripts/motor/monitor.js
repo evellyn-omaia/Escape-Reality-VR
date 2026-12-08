@@ -5,7 +5,7 @@ export class MonitorDesempenho {
   if(!local)return;
   const rotulo=document.createElement('label');rotulo.textContent='Painel de desempenho ';
   const controle=document.createElement('input');controle.type='checkbox';rotulo.append(controle);
-  document.querySelector('#menu details').append(rotulo);
+  (document.querySelector('#aba-desenvolvimento')??document.body).append(rotulo);document.querySelector('#aba-btn-desenvolvimento')?.removeAttribute('hidden');
   this.painel=document.createElement('pre');this.painel.hidden=true;
   Object.assign(this.painel.style,{position:'fixed',top:'8px',right:'8px',margin:'0',padding:'8px',background:'#000b',color:'#fff',fontSize:'12px',pointerEvents:'none',zIndex:100});
   document.body.append(this.painel);controle.onchange=()=>{this.painel.hidden=!controle.checked;};

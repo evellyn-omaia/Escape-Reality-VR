@@ -8,7 +8,7 @@ export function quartoPrincipal(h){
  for(const x of [-1.95,.85]){mesa(h,x,-.55,.65,.6,0,.64);candelabro(h,x,.64,-.55);}
  guardaRoupa(h,-2.95,-.45,'principal-armario',Math.PI/2);
  escrivaninha(h,2.5,2.55,'principal-penteadeira');espelho(h,2.5,1.5,2.8,Math.PI);
- assento(h,2.45,-1.25,.85,-.5);bau(h,-.55,2.35,'principal-bau',1.35);
+ assento(h,2.45,-1.25,.85,-.5);bau(h,-.55,2.35,'principal-bau',1.35,'cartas');
  h.quadro(-2.2,2.2,3.32,.8,1.02,Math.PI,1);h.quadro(1.7,2.15,-3.35,.7,.95,0,2);
  volumeDeitado(h,1,.65,-.55);h.bola(2.7,.86,2.55,.05,h.m.ouro);
 }
@@ -22,10 +22,10 @@ function boneca(h,x,y,z){
 
 export function quartoInfantil(h){
  cama(h,-1.55,.45,{infantil:true,material:h.m.infantil});tapete(h,0,.5,3.5,4,0xc4acbb);
- guardaRoupa(h,2.35,-2.95,'infantil-armario');bau(h,2.35,2.7,'infantil-brinquedos');
+ guardaRoupa(h,2.35,-2.95,'infantil-armario');bau(h,2.35,2.7,'infantil-brinquedos',1.1,'brinquedos');
  const t=mesa(h,.7,.45,.85,.7,0,.52);vela(h,.85,.52,.35,.16);
  for(const x of [.05,1.35]){const c=h.sub('cadeira infantil',x,0,.8);for(const dx of [-.14,.14])for(const dz of [-.14,.14])c.cil(dx,.17,dz,.018,.023,.34,h.m.madeira);c.caixa('assento',0,.35,0,.36,.06,.36,h.m.madeira,.025);c.caixa('encosto',0,.55,.15,.36,.34,.055,h.m.nogueira,.025);h.colisor(x,.8,.36,.36,.73);}
- urso(h,-1.55,.74,-.1,.19);urso(h,2.3,.15,2.65,.18);boneca(h,2.7,.61,2.65);
+ urso(h,-1.55,.74,-.1,.19);urso(h,2.75,0,1.75,.18);boneca(h,1.02,.52,.62);
  const caixa=h.sub('caixa de música',-2.7,.68,-1.05);caixa.caixa('caixa entalhada',0,0,0,.28,.15,.22,h.m.nogueira,.025);caixa.torus(0,.11,0,.085,.01,h.m.ouro).rotation.x=Math.PI/2;preparar(h,'infantil-caixa-musica','memoria',caixa.grupo);
  mesa(h,-2.7,-1.05,.65,.55,0,.6);
  for(let i=0;i<6;i++){
@@ -50,7 +50,8 @@ export function quartoHospedes(h){
  cama(h,-.7,.45,{material:h.m.verde});tapete(h,0,.5,4.3,4.7,0xaab5a4);
  for(const x of [-2.1,.7]){mesa(h,x,-.7,.6,.55,0,.62);luminaria(h,x,.62,-.7);}
  guardaRoupa(h,2.2,-2.95,'hospedes-armario');escrivaninha(h,2.55,2.6,'hospedes-documentos');cadeira(h,2.55,1.9,Math.PI);
- bau(h,-.7,2.25,'hospedes-bau');bau(h,2.45,-1.6,'hospedes-mala',.72);
+ // Baú de enxoval ao pé da cama (roupas de cama). A mala de couro do visitante é um mecanismo próprio (enigmas-mansao.js).
+ bau(h,-.7,2.25,'hospedes-bau');
  espelho(h,-3.32,1.65,1.2,Math.PI/2);h.quadro(-1.9,2.15,3.32,.7,.9,Math.PI,3);
  const casaco=h.sub('casaco esquecido',2.7,1.25,-2.48);tecido(casaco,0,0,0,.5,.7,h.m.couro,.45);
 }

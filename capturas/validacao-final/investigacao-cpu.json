@@ -1,0 +1,1233 @@
+{
+ "data": "2026-12-08T14:38:09.460Z",
+ "metodo": "Node, Three.js real, GLB reais, raycast/física reais, DOM sem layout; sem WebGL",
+ "verificacoes": 245,
+ "falhas": 0,
+ "resultados": [
+  [
+   "save novo usa versão 2",
+   true,
+   ""
+  ],
+  [
+   "alcançável por raycast: quadro",
+   true,
+   "(-2.07, 2.64) em pé"
+  ],
+  [
+   "quadro revela a chave",
+   true,
+   ""
+  ],
+  [
+   "alcançável por raycast: item chave-gaveta",
+   true,
+   "(-2.02, 2.62) em pé"
+  ],
+  [
+   "coletado: chave-gaveta",
+   true,
+   ""
+  ],
+  [
+   "chave pequena selecionada pela interface",
+   true,
+   ""
+  ],
+  [
+   "alcançável por raycast: gaveta trancada",
+   true,
+   "(-2.52, 0.10) agachado"
+  ],
+  [
+   "gaveta destrancada",
+   true,
+   ""
+  ],
+  [
+   "alcançável por raycast: item carta",
+   true,
+   "(-2.37, 0.74) em pé"
+  ],
+  [
+   "coletado: carta",
+   true,
+   ""
+  ],
+  [
+   "documento reservado: sem descrição e sem “Selecionar para uso”",
+   true,
+   ""
+  ],
+  [
+   "documento reservado: leitor 3D com frente/verso",
+   true,
+   ""
+  ],
+  [
+   "acróstico RELOGIO desenhado na textura da folha",
+   true,
+   ""
+  ],
+  [
+   "cada linha do acróstico cabe inteira em uma linha da folha (iniciais preservadas)",
+   true,
+   "Restos do passado permanecem neste lugar. | Entre as paredes, o silêncio guarda segredos. | Lembranças foram apagadas naquela manhã. | O tempo deixou de seguir seu caminho. | Guarde aquilo que nunca voltou a se mover. | Ignore as palavras que não importam. | O início de cada linha revelará a verdade."
+  ],
+  [
+   "folha do mundo usa o modelo novo (não a folha de linhas decorativas)",
+   true,
+   ""
+  ],
+  [
+   "virar folha mostra o verso",
+   true,
+   ""
+  ],
+  [
+   "alcançável por raycast: cofre",
+   true,
+   "(3.55, -1.02) em pé"
+  ],
+  [
+   "cofre 0900",
+   true,
+   ""
+  ],
+  [
+   "alcançável por raycast: item chave-saida",
+   true,
+   "(3.61, -1.43) em pé"
+  ],
+  [
+   "coletado: chave-saida",
+   true,
+   ""
+  ],
+  [
+   "alcançável por raycast: porta do escritório",
+   true,
+   "(-0.87, 2.62) em pé"
+  ],
+  [
+   "saída do escritório",
+   true,
+   ""
+  ],
+  [
+   "alcançável por raycast: item ficha-arquivo",
+   true,
+   "(0.22, -0.36) em pé"
+  ],
+  [
+   "coletado: ficha-arquivo",
+   true,
+   ""
+  ],
+  [
+   "alcançável por raycast: item convite-jantar",
+   true,
+   "(-6.40, 6.45) em pé"
+  ],
+  [
+   "coletado: convite-jantar",
+   true,
+   ""
+  ],
+  [
+   "alcançável por raycast: item bilhete-clara",
+   true,
+   "(8.45, 4.22) em pé"
+  ],
+  [
+   "coletado: bilhete-clara",
+   true,
+   ""
+  ],
+  [
+   "alcançável por raycast: item nota-estar",
+   true,
+   "(-4.43, 3.78) agachado"
+  ],
+  [
+   "coletado: nota-estar",
+   true,
+   ""
+  ],
+  [
+   "alcançável por raycast: item registro-biblioteca",
+   true,
+   "(-8.05, 13.07) em pé"
+  ],
+  [
+   "coletado: registro-biblioteca",
+   true,
+   ""
+  ],
+  [
+   "alcançável por raycast: item partitura",
+   true,
+   "(12.44, 12.60) em pé"
+  ],
+  [
+   "coletado: partitura",
+   true,
+   ""
+  ],
+  [
+   "alcançável por raycast: item caderno-partidas",
+   true,
+   "(-15.00, 8.45) em pé"
+  ],
+  [
+   "coletado: caderno-partidas",
+   true,
+   ""
+  ],
+  [
+   "alcançável por raycast: porta do jardim trancada",
+   true,
+   "(3.55, 14.28) em pé"
+  ],
+  [
+   "porta do jardim indica a biblioteca",
+   true,
+   "A porta do jardim de inverno está presa por uma lingueta interna. Um cabo de bronze corre pela parede em direção à biblioteca."
+  ],
+  [
+   "alcançável por raycast: mesa",
+   true,
+   "(6.75, 3.59) em pé"
+  ],
+  [
+   "painel aberto: mesa",
+   true,
+   ""
+  ],
+  [
+   "painel não revela a resposta: mesa",
+   true,
+   ""
+  ],
+  [
+   "resolvido pelo mecanismo: mesa",
+   true,
+   "Uma gaveta da miniatura se abre: dentro há uma fotografia do jantar."
+  ],
+  [
+   "fotografia aparece na gaveta da miniatura",
+   true,
+   ""
+  ],
+  [
+   "alcançável por raycast: item fotografia-jantar",
+   true,
+   "(6.75, 3.88) em pé"
+  ],
+  [
+   "coletado: fotografia-jantar",
+   true,
+   ""
+  ],
+  [
+   "alcançável por raycast: biblioteca",
+   true,
+   "(-5.14, 15.94) em pé"
+  ],
+  [
+   "painel aberto: biblioteca",
+   true,
+   ""
+  ],
+  [
+   "painel não revela a resposta: biblioteca",
+   true,
+   ""
+  ],
+  [
+   "estante reorganizada pelos cliques",
+   true,
+   ""
+  ],
+  [
+   "resolvido pelo mecanismo: biblioteca",
+   true,
+   "Um estalo na estante: a lingueta da porta do jardim de inverno se recolhe."
+  ],
+  [
+   "biblioteca libera o jardim",
+   true,
+   ""
+  ],
+  [
+   "alcançável por raycast: pianola",
+   true,
+   "(12.52, 12.60) em pé"
+  ],
+  [
+   "partitura/pianola não mostram a sequência",
+   true,
+   ""
+  ],
+  [
+   "clique registra símbolo e atualiza a sequência",
+   true,
+   "☾23456"
+  ],
+  [
+   "o mesmo símbolo pode ser repetido",
+   true,
+   ""
+  ],
+  [
+   "apagar último símbolo",
+   true,
+   ""
+  ],
+  [
+   "limpar sequência",
+   true,
+   ""
+  ],
+  [
+   "entradas bloqueadas durante a reprodução",
+   true,
+   ""
+  ],
+  [
+   "clique durante reprodução é ignorado",
+   true,
+   ""
+  ],
+  [
+   "reprodução ilumina os símbolos em sequência",
+   true,
+   "0,2,1,0,1,2"
+  ],
+  [
+   "entradas liberadas após a reprodução",
+   true,
+   ""
+  ],
+  [
+   "sequência errada é recusada",
+   true,
+   ""
+  ],
+  [
+   "sequência visível com seis símbolos",
+   true,
+   ""
+  ],
+  [
+   "resolvido pelo mecanismo: musica",
+   true,
+   ""
+  ],
+  [
+   "alcançável por raycast: jogos",
+   true,
+   "(-11.39, 9.47) em pé"
+  ],
+  [
+   "painel aberto: jogos",
+   true,
+   ""
+  ],
+  [
+   "painel não revela a resposta: jogos",
+   true,
+   ""
+  ],
+  [
+   "resolvido pelo mecanismo: jogos",
+   true,
+   "As peças se encaixam: os testemunhos da família seguem uma ordem verificável."
+  ],
+  [
+   "alcançável por raycast: vasos",
+   true,
+   "(7.40, 12.00) em pé"
+  ],
+  [
+   "vaso errado trava o mecanismo",
+   true,
+   ""
+  ],
+  [
+   "alcançável por raycast: vasos travados",
+   true,
+   "(7.40, 12.00) em pé"
+  ],
+  [
+   "mecanismo travado informa a espera",
+   true,
+   ""
+  ],
+  [
+   "alcançável por raycast: jardim-memoria",
+   true,
+   "(7.40, 12.00) em pé"
+  ],
+  [
+   "painel aberto: jardim-memoria",
+   true,
+   ""
+  ],
+  [
+   "painel não revela a resposta: jardim-memoria",
+   true,
+   ""
+  ],
+  [
+   "resolvido pelo mecanismo: jardim-memoria",
+   true,
+   "Sob o vaso da Rosa há uma carta dobrada."
+  ],
+  [
+   "carta sob o vaso visível",
+   true,
+   ""
+  ],
+  [
+   "alcançável por raycast: item carta-jardim",
+   true,
+   "(7.40, 12.07) em pé"
+  ],
+  [
+   "coletado: carta-jardim",
+   true,
+   ""
+  ],
+  [
+   "alcançável por raycast: caixote",
+   true,
+   "(20.80, 4.35) em pé"
+  ],
+  [
+   "alcançável por raycast: item chave-porao",
+   true,
+   "(20.85, 4.25) em pé"
+  ],
+  [
+   "coletado: chave-porao",
+   true,
+   ""
+  ],
+  [
+   "alcançável por raycast: alçapão",
+   true,
+   "(15.44, 5.44) em pé"
+  ],
+  [
+   "porão liberado",
+   true,
+   ""
+  ],
+  [
+   "caminho a pé do hall até a biblioteca, jardim, música e jogos",
+   true,
+   ""
+  ],
+  [
+   "escada da cozinha leva ao porão",
+   true,
+   ""
+  ],
+  [
+   "alcançável por raycast: item bobina",
+   true,
+   "(22.46, -6.31) em pé"
+  ],
+  [
+   "coletado: bobina",
+   true,
+   ""
+  ],
+  [
+   "alcançável por raycast: item caderno-zelador",
+   true,
+   "(6.20, 5.28) em pé"
+  ],
+  [
+   "coletado: caderno-zelador",
+   true,
+   ""
+  ],
+  [
+   "caderno: livro com controles de leitura",
+   true,
+   ""
+  ],
+  [
+   "virar página atualiza contador",
+   true,
+   "Páginas 2–3 de 6"
+  ],
+  [
+   "apenas a dupla atual tem texturas (cache ≤ 4)",
+   true,
+   ""
+  ],
+  [
+   "alcançável por raycast: gerador sem bobina",
+   true,
+   "(17.60, -6.74) em pé"
+  ],
+  [
+   "painel sem bobina bloqueado e com retorno",
+   true,
+   ""
+  ],
+  [
+   "seta de retorno fecha o painel",
+   true,
+   ""
+  ],
+  [
+   "alcançável por raycast: compartimento",
+   true,
+   "(17.22, -6.29) agachado"
+  ],
+  [
+   "alcançável por raycast: gerador",
+   true,
+   "(17.60, -6.74) em pé"
+  ],
+  [
+   "gerador restaurado",
+   true,
+   ""
+  ],
+  [
+   "escadaria leva ao andar superior",
+   true,
+   ""
+  ],
+  [
+   "alcançável por raycast: item diario",
+   true,
+   "(-6.07, 9.28) em pé"
+  ],
+  [
+   "coletado: diario",
+   true,
+   ""
+  ],
+  [
+   "diário: dia 23, mala ≠ baú, chave no bolso, dia e mês",
+   true,
+   ""
+  ],
+  [
+   "diário não contém a senha nem o mês",
+   true,
+   ""
+  ],
+  [
+   "alcançável por raycast: porta do quarto interditado (trancada)",
+   true,
+   "(-6.72, 0.49) em pé"
+  ],
+  [
+   "porta interditada explica a pista",
+   true,
+   "Tábuas, correntes e uma fechadura de latão em forma de agulha. O diário de Clara fala de uma chave guardada no bolso de um vestido."
+  ],
+  [
+   "quarto interditado inacessível a pé antes da chave",
+   true,
+   ""
+  ],
+  [
+   "alcançável por raycast: baú de brinquedos",
+   true,
+   "(-13.02, 9.45) em pé"
+  ],
+  [
+   "alcançável por raycast: item caderno-lia",
+   true,
+   "(-13.13, 9.59) em pé"
+  ],
+  [
+   "coletado: caderno-lia",
+   true,
+   ""
+  ],
+  [
+   "alcançável por raycast: infantil-memoria",
+   true,
+   "(-16.30, 5.45) em pé"
+  ],
+  [
+   "painel aberto: infantil-memoria",
+   true,
+   ""
+  ],
+  [
+   "painel não revela a resposta: infantil-memoria",
+   true,
+   ""
+  ],
+  [
+   "resolvido pelo mecanismo: infantil-memoria",
+   true,
+   "A caixa de música toca. Lia contou o dia inteiro — inclusive o jardim."
+  ],
+  [
+   "alcançável por raycast: item molde",
+   true,
+   "(22.10, 6.65) em pé"
+  ],
+  [
+   "coletado: molde",
+   true,
+   ""
+  ],
+  [
+   "alcançável por raycast: costura-padrao",
+   true,
+   "(20.18, 6.12) em pé"
+  ],
+  [
+   "painel aberto: costura-padrao",
+   true,
+   ""
+  ],
+  [
+   "painel não revela a resposta: costura-padrao",
+   true,
+   ""
+  ],
+  [
+   "resolvido pelo mecanismo: costura-padrao",
+   true,
+   "O bolso do vestido se abre. Dentro, uma chave escurecida."
+  ],
+  [
+   "chave do quarto de Lia aparece",
+   true,
+   ""
+  ],
+  [
+   "alcançável por raycast: item chave-interditado",
+   true,
+   "(22.19, 7.10) agachado"
+  ],
+  [
+   "coletado: chave-interditado",
+   true,
+   ""
+  ],
+  [
+   "alcançável por raycast: porta do quarto interditado",
+   true,
+   "(-6.72, 0.49) em pé"
+  ],
+  [
+   "chave abre o quarto interditado",
+   true,
+   ""
+  ],
+  [
+   "porta bloqueada pelo jogador aguarda, sem atravessá-lo",
+   true,
+   ""
+  ],
+  [
+   "porta termina de abrir quando o caminho fica livre",
+   true,
+   ""
+  ],
+  [
+   "quarto interditado acessível a pé",
+   true,
+   ""
+  ],
+  [
+   "alcançável por raycast: quadro sem registros",
+   true,
+   "(-4.99, -4.27) em pé"
+  ],
+  [
+   "quadro exige os registros",
+   true,
+   ""
+  ],
+  [
+   "alcançável por raycast: item registros-interditado",
+   true,
+   "(-9.36, -5.51) em pé"
+  ],
+  [
+   "coletado: registros-interditado",
+   true,
+   ""
+  ],
+  [
+   "alcançável por raycast: registro-interditado",
+   true,
+   "(-4.99, -4.27) em pé"
+  ],
+  [
+   "painel aberto: registro-interditado",
+   true,
+   ""
+  ],
+  [
+   "painel não revela a resposta: registro-interditado",
+   true,
+   ""
+  ],
+  [
+   "resolvido pelo mecanismo: registro-interditado",
+   true,
+   "A ficha arrancada é a do jardim: o relato oficial foi fabricado."
+  ],
+  [
+   "alcançável por raycast: cofre particular",
+   true,
+   "(16.67, 5.74) em pé"
+  ],
+  [
+   "cofre lista exatamente o que falta",
+   true,
+   "Os ferrolhos internos não cedem. Antes de abrir os documentos, ainda falta: os bilhetes da mala do visitante (quarto de hóspedes)."
+  ],
+  [
+   "alcançável por raycast: item nota-visitante",
+   true,
+   "(-19.79, 8.45) em pé"
+  ],
+  [
+   "coletado: nota-visitante",
+   true,
+   ""
+  ],
+  [
+   "espelho real do banheiro existe",
+   true,
+   ""
+  ],
+  [
+   "inscrição aparece dentro do contorno do espelho",
+   true,
+   "9.10,5.61,9.82"
+  ],
+  [
+   "posição de observação é livre",
+   true,
+   ""
+  ],
+  [
+   "reflexo da inscrição passa acima da cabeça do personagem",
+   true,
+   "5.90"
+  ],
+  [
+   "inscrição contém o segredo espelhado",
+   true,
+   ""
+  ],
+  [
+   "alcançável por raycast: espelho",
+   true,
+   "(8.32, 9.37) em pé"
+  ],
+  [
+   "inspeção funcional do reflexo sem renderização real",
+   true,
+   ""
+  ],
+  [
+   "alcançável por raycast: reflexo",
+   true,
+   "(-18.42, 5.54) em pé"
+  ],
+  [
+   "painel aberto: reflexo",
+   true,
+   ""
+  ],
+  [
+   "painel não revela a resposta: reflexo",
+   true,
+   ""
+  ],
+  [
+   "resolvido pelo mecanismo: reflexo",
+   true,
+   "Os fechos cedem. A mala se abre."
+  ],
+  [
+   "bilhetes visíveis dentro da mala aberta",
+   true,
+   ""
+  ],
+  [
+   "bilhetes acima do fundo da mala",
+   true,
+   "3.752 > 3.664"
+  ],
+  [
+   "alcançável por raycast: item bilhetes",
+   true,
+   "(-18.44, 5.54) em pé"
+  ],
+  [
+   "coletado: bilhetes",
+   true,
+   ""
+  ],
+  [
+   "bilhetes: 22/X e manhã seguinte, sem a senha",
+   true,
+   "Itinerário RECIFE → SALVADOR Partida 18/X · vagão 3 Assento 14 SALVADOR → RIO Conexão 20/X Bagagem: 1 mala de couro RIO "
+  ],
+  [
+   "alcançável por raycast: cofre particular",
+   true,
+   "(16.67, 5.74) em pé"
+  ],
+  [
+   "cofre particular aceita 2310 com requisitos",
+   true,
+   ""
+  ],
+  [
+   "alcançável por raycast: item chave-sotao",
+   true,
+   "(16.72, 5.72) em pé"
+  ],
+  [
+   "coletado: chave-sotao",
+   true,
+   ""
+  ],
+  [
+   "alcançável por raycast: alçapão do sótão",
+   true,
+   "(24.50, 0.90) em pé"
+  ],
+  [
+   "sótão liberado",
+   true,
+   ""
+  ],
+  [
+   "escada do sótão alcançável",
+   true,
+   ""
+  ],
+  [
+   "alcançável por raycast: retrato I",
+   true,
+   "(24.18, 7.37) em pé"
+  ],
+  [
+   "alcançável por raycast: retrato II",
+   true,
+   "(13.54, 4.20) em pé"
+  ],
+  [
+   "alcançável por raycast: retrato III",
+   true,
+   "(14.13, 9.28) em pé"
+  ],
+  [
+   "alcançável por raycast: retrato IV",
+   true,
+   "(4.37, 8.64) em pé"
+  ],
+  [
+   "retratos revelados",
+   true,
+   ""
+  ],
+  [
+   "alcançável por raycast: item album-familia",
+   true,
+   "(9.85, 1.78) em pé"
+  ],
+  [
+   "coletado: album-familia",
+   true,
+   ""
+  ],
+  [
+   "alcançável por raycast: painel entalhado",
+   true,
+   "(-2.97, 5.00) em pé"
+  ],
+  [
+   "compartimento LETE",
+   true,
+   ""
+  ],
+  [
+   "alcançável por raycast: item medalhao",
+   true,
+   "(-4.60, 5.00) em pé"
+  ],
+  [
+   "coletado: medalhao",
+   true,
+   ""
+  ],
+  [
+   "alcançável por raycast: porta reforçada",
+   true,
+   "(-8.08, 0.80) em pé"
+  ],
+  [
+   "subterrâneo liberado",
+   true,
+   ""
+  ],
+  [
+   "alcançável por raycast: item relatorio",
+   true,
+   "(-23.25, -2.62) em pé"
+  ],
+  [
+   "coletado: relatorio",
+   true,
+   ""
+  ],
+  [
+   "alcançável por raycast: terminal",
+   true,
+   "(-17.72, -6.13) em pé"
+  ],
+  [
+   "terminal",
+   true,
+   ""
+  ],
+  [
+   "alcançável por raycast: item protocolo",
+   true,
+   "(-15.85, 7.15) em pé"
+  ],
+  [
+   "coletado: protocolo",
+   true,
+   ""
+  ],
+  [
+   "alcançável por raycast: console",
+   true,
+   "(-27.30, 6.50) em pé"
+  ],
+  [
+   "câmara",
+   true,
+   ""
+  ],
+  [
+   "todos os obrigatórios concluídos antes do núcleo",
+   true,
+   ""
+  ],
+  [
+   "reinício limpa progresso e esconde recompensas",
+   true,
+   ""
+  ],
+  [
+   "recuperação do save",
+   true,
+   ""
+  ],
+  [
+   "objetivos recuperados",
+   true,
+   ""
+  ],
+  [
+   "recompensas coletadas continuam fora do cenário",
+   true,
+   ""
+  ],
+  [
+   "save não seleciona documentos",
+   true,
+   ""
+  ],
+  [
+   "quarto interditado continua liberado após recuperar",
+   true,
+   ""
+  ],
+  [
+   "alcançável por raycast: núcleo",
+   true,
+   "(-31.30, 0.80) em pé"
+  ],
+  [
+   "núcleo abre o enigma final",
+   true,
+   ""
+  ],
+  [
+   "resposta final parcial é recusada",
+   true,
+   ""
+  ],
+  [
+   "investigação concluída",
+   true,
+   "{\"feitos\":35,\"total\":35,\"pistas\":0,\"penalidade\":0,\"tempo\":0}"
+  ],
+  [
+   "nenhuma pista usada na partida",
+   true,
+   ""
+  ],
+  [
+   "sem interseção: mesa em miniatura",
+   true,
+   ""
+  ],
+  [
+   "sem interseção: estante do arquivo",
+   true,
+   ""
+  ],
+  [
+   "sem interseção: pianola da lembrança",
+   true,
+   ""
+  ],
+  [
+   "sem interseção: tabuleiro de testemunhos",
+   true,
+   ""
+  ],
+  [
+   "sem interseção: bancada de vasos",
+   true,
+   ""
+  ],
+  [
+   "sem interseção: quadro de registros",
+   true,
+   ""
+  ],
+  [
+   "sem interseção: mala do visitante",
+   true,
+   ""
+  ],
+  [
+   "sem interseção: documento convite-jantar",
+   true,
+   ""
+  ],
+  [
+   "sem interseção: documento bilhete-clara",
+   true,
+   ""
+  ],
+  [
+   "sem interseção: documento nota-estar",
+   true,
+   ""
+  ],
+  [
+   "sem interseção: documento ficha-arquivo",
+   true,
+   ""
+  ],
+  [
+   "sem interseção: documento fotografia-jantar",
+   true,
+   ""
+  ],
+  [
+   "sem interseção: documento carta-jardim",
+   true,
+   ""
+  ],
+  [
+   "sem interseção: documento partitura",
+   true,
+   ""
+  ],
+  [
+   "sem interseção: documento registro-biblioteca",
+   true,
+   ""
+  ],
+  [
+   "sem interseção: documento caderno-partidas",
+   true,
+   ""
+  ],
+  [
+   "sem interseção: documento caderno-zelador",
+   true,
+   ""
+  ],
+  [
+   "sem interseção: documento diario",
+   true,
+   ""
+  ],
+  [
+   "sem interseção: documento caderno-lia",
+   true,
+   ""
+  ],
+  [
+   "sem interseção: documento nota-visitante",
+   true,
+   ""
+  ],
+  [
+   "sem interseção: documento bilhetes",
+   true,
+   ""
+  ],
+  [
+   "sem interseção: documento molde",
+   true,
+   ""
+  ],
+  [
+   "sem interseção: documento registros-interditado",
+   true,
+   ""
+  ],
+  [
+   "sem interseção: documento album-familia",
+   true,
+   ""
+  ],
+  [
+   "sem interseção: documento relatorio",
+   true,
+   ""
+  ],
+  [
+   "sem interseção: documento protocolo",
+   true,
+   ""
+  ],
+  [
+   "sem interseção: documento carta",
+   true,
+   ""
+  ],
+  [
+   "documento com conteúdo legível: convite-jantar",
+   true,
+   ""
+  ],
+  [
+   "documento com conteúdo legível: bilhete-clara",
+   true,
+   ""
+  ],
+  [
+   "documento com conteúdo legível: nota-estar",
+   true,
+   ""
+  ],
+  [
+   "documento com conteúdo legível: ficha-arquivo",
+   true,
+   ""
+  ],
+  [
+   "documento com conteúdo legível: fotografia-jantar",
+   true,
+   ""
+  ],
+  [
+   "documento com conteúdo legível: carta-jardim",
+   true,
+   ""
+  ],
+  [
+   "documento com conteúdo legível: partitura",
+   true,
+   ""
+  ],
+  [
+   "documento com conteúdo legível: registro-biblioteca",
+   true,
+   ""
+  ],
+  [
+   "documento com conteúdo legível: caderno-partidas",
+   true,
+   ""
+  ],
+  [
+   "documento com conteúdo legível: caderno-zelador",
+   true,
+   ""
+  ],
+  [
+   "documento com conteúdo legível: diario",
+   true,
+   ""
+  ],
+  [
+   "documento com conteúdo legível: caderno-lia",
+   true,
+   ""
+  ],
+  [
+   "documento com conteúdo legível: nota-visitante",
+   true,
+   ""
+  ],
+  [
+   "documento com conteúdo legível: bilhetes",
+   true,
+   ""
+  ],
+  [
+   "documento com conteúdo legível: molde",
+   true,
+   ""
+  ],
+  [
+   "documento com conteúdo legível: registros-interditado",
+   true,
+   ""
+  ],
+  [
+   "documento com conteúdo legível: album-familia",
+   true,
+   ""
+  ],
+  [
+   "documento com conteúdo legível: relatorio",
+   true,
+   ""
+  ],
+  [
+   "documento com conteúdo legível: protocolo",
+   true,
+   ""
+  ],
+  [
+   "documento com conteúdo legível: carta",
+   true,
+   ""
+  ],
+  [
+   "nenhum documento é selecionável para uso",
+   true,
+   ""
+  ],
+  [
+   "objetivos obrigatórios = 34",
+   true,
+   ""
+  ]
+ ]
+}

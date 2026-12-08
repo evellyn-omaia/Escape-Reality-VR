@@ -1,0 +1,1194 @@
+{
+  "data": "2026-12-08T14:01:40.337Z",
+  "metodo": "Geometria e física reais, GLB reais; sem renderização ou análise de cores/texturas",
+  "verificacoes": 129,
+  "falhas": 0,
+  "ambientes": [
+    {
+      "id": "escritorio-inicial",
+      "nome": "Escritório inicial",
+      "posicaoLivre": {
+        "x": 0.04999999999999982,
+        "y": 0,
+        "z": 0.2500000000000002
+      },
+      "amostrasLivres": 96,
+      "chao": 0.11999999973177909,
+      "teto": 1.3200000013411046,
+      "revisaoVisual": "pendente"
+    },
+    {
+      "id": "hall",
+      "nome": "Hall de entrada",
+      "posicaoLivre": {
+        "x": -0.20000000000000018,
+        "y": 0,
+        "z": 10.100000000000001
+      },
+      "amostrasLivres": 247,
+      "chao": 0.14199999981001019,
+      "teto": 4.650000001341104,
+      "revisaoVisual": "pendente"
+    },
+    {
+      "id": "estar",
+      "nome": "Sala de estar",
+      "posicaoLivre": {
+        "x": -7.749999999999997,
+        "y": 0,
+        "z": 5.699999999999999
+      },
+      "amostrasLivres": 73,
+      "chao": 0.14199999981001019,
+      "teto": 1.7200000013411045,
+      "revisaoVisual": "pendente"
+    },
+    {
+      "id": "jantar",
+      "nome": "Sala de jantar",
+      "posicaoLivre": {
+        "x": 5.6,
+        "y": 0,
+        "z": 6.249999999999999
+      },
+      "amostrasLivres": 72,
+      "chao": 0.14199999981001019,
+      "teto": 1.7200000013411045,
+      "revisaoVisual": "pendente"
+    },
+    {
+      "id": "cozinha",
+      "nome": "Cozinha",
+      "posicaoLivre": {
+        "x": 14.250000000000004,
+        "y": 0,
+        "z": 6.249999999999999
+      },
+      "amostrasLivres": 88,
+      "chao": 0.14999999910593034,
+      "teto": 1.7200000013411045,
+      "revisaoVisual": "pendente"
+    },
+    {
+      "id": "despensa",
+      "nome": "Despensa",
+      "posicaoLivre": {
+        "x": 21.250000000000004,
+        "y": 0,
+        "z": 5.699999999999999
+      },
+      "amostrasLivres": 65,
+      "chao": 0.14999999910593032,
+      "teto": 1.7200000013411045,
+      "revisaoVisual": "pendente"
+    },
+    {
+      "id": "biblioteca",
+      "nome": "Biblioteca",
+      "posicaoLivre": {
+        "x": -7.749999999999997,
+        "y": 0,
+        "z": 12.700000000000003
+      },
+      "amostrasLivres": 70,
+      "chao": 0.14199999981001019,
+      "teto": 1.7200000013411045,
+      "revisaoVisual": "pendente"
+    },
+    {
+      "id": "musica",
+      "nome": "Sala de música",
+      "posicaoLivre": {
+        "x": 13.700000000000003,
+        "y": 0,
+        "z": 13.800000000000004
+      },
+      "amostrasLivres": 94,
+      "chao": 0.14199999981001019,
+      "teto": 1.7200000013411045,
+      "revisaoVisual": "pendente"
+    },
+    {
+      "id": "jogos",
+      "nome": "Sala de jogos",
+      "posicaoLivre": {
+        "x": -15.849999999999998,
+        "y": 0,
+        "z": 6.249999999999999
+      },
+      "amostrasLivres": 96,
+      "chao": 0.14199999981001019,
+      "teto": 1.7200000013411045,
+      "revisaoVisual": "pendente"
+    },
+    {
+      "id": "lavabo",
+      "nome": "Lavabo",
+      "posicaoLivre": {
+        "x": -21.749999999999996,
+        "y": 0,
+        "z": 6.249999999999999
+      },
+      "amostrasLivres": 119,
+      "chao": 0.14999999910593032,
+      "teto": 1.7200000013411045,
+      "revisaoVisual": "pendente"
+    },
+    {
+      "id": "jardim",
+      "nome": "Jardim de inverno",
+      "posicaoLivre": {
+        "x": 6.1499999999999995,
+        "y": 0,
+        "z": 13.250000000000004
+      },
+      "amostrasLivres": 61,
+      "chao": 0.14999999910593034,
+      "revisaoVisual": "pendente"
+    },
+    {
+      "id": "corredor",
+      "nome": "Corredor dos quartos",
+      "posicaoLivre": {
+        "x": 0.2500000000000189,
+        "y": 3.64,
+        "z": 1.6
+      },
+      "amostrasLivres": 312,
+      "chao": 0.11849999964982283,
+      "teto": 1.599999952316285,
+      "revisaoVisual": "pendente"
+    },
+    {
+      "id": "principal",
+      "nome": "Quarto principal",
+      "posicaoLivre": {
+        "x": -6.649999999999998,
+        "y": 3.64,
+        "z": 6.799999999999999
+      },
+      "amostrasLivres": 82,
+      "chao": 0.11849999964982283,
+      "teto": 1.6000000013411046,
+      "revisaoVisual": "pendente"
+    },
+    {
+      "id": "infantil",
+      "nome": "Quarto infantil",
+      "posicaoLivre": {
+        "x": -14.749999999999996,
+        "y": 3.64,
+        "z": 6.249999999999999
+      },
+      "amostrasLivres": 101,
+      "chao": 0.11849999964982283,
+      "teto": 1.6000000013411046,
+      "revisaoVisual": "pendente"
+    },
+    {
+      "id": "hospedes",
+      "nome": "Quarto de hóspedes",
+      "posicaoLivre": {
+        "x": -20.649999999999995,
+        "y": 3.64,
+        "z": 6.799999999999999
+      },
+      "amostrasLivres": 89,
+      "chao": 0.11849999964982283,
+      "teto": 1.6000000013411046,
+      "revisaoVisual": "pendente"
+    },
+    {
+      "id": "banheiro",
+      "nome": "Banheiro antigo",
+      "posicaoLivre": {
+        "x": 7.249999999999999,
+        "y": 3.64,
+        "z": 6.249999999999999
+      },
+      "amostrasLivres": 117,
+      "chao": 0.14999999925494167,
+      "teto": 1.6000000013411046,
+      "revisaoVisual": "pendente"
+    },
+    {
+      "id": "particular",
+      "nome": "Escritório particular",
+      "posicaoLivre": {
+        "x": 14.250000000000004,
+        "y": 3.64,
+        "z": 6.249999999999999
+      },
+      "amostrasLivres": 103,
+      "chao": 0.11849999964982283,
+      "teto": 1.6000000013411046,
+      "revisaoVisual": "pendente"
+    },
+    {
+      "id": "costura",
+      "nome": "Sala de costura",
+      "posicaoLivre": {
+        "x": 21.250000000000004,
+        "y": 3.64,
+        "z": 6.249999999999999
+      },
+      "amostrasLivres": 106,
+      "chao": 0.11849999964982283,
+      "teto": 1.6000000013411046,
+      "revisaoVisual": "pendente"
+    },
+    {
+      "id": "interditado",
+      "nome": "Quarto interditado",
+      "posicaoLivre": {
+        "x": -7.1999999999999975,
+        "y": 3.64,
+        "z": -3.750000000000001
+      },
+      "amostrasLivres": 90,
+      "chao": 0.11849999964982283,
+      "teto": 1.6000000013411046,
+      "revisaoVisual": "pendente"
+    },
+    {
+      "id": "porao-corredor",
+      "nome": "Corredor do porão",
+      "posicaoLivre": {
+        "x": 11.250000000000002,
+        "y": -3.4,
+        "z": 0.9000000000000001
+      },
+      "amostrasLivres": 196,
+      "chao": 0.15000000134110447,
+      "teto": 1.3000000013411046,
+      "revisaoVisual": "pendente"
+    },
+    {
+      "id": "porao-tecnica",
+      "nome": "Sala técnica",
+      "posicaoLivre": {
+        "x": 0.2500000000000002,
+        "y": -3.4,
+        "z": -4.450000000000001
+      },
+      "amostrasLivres": 129,
+      "chao": 0.15000000134110447,
+      "teto": 1.3000000013411046,
+      "revisaoVisual": "pendente"
+    },
+    {
+      "id": "porao-adega",
+      "nome": "Adega",
+      "posicaoLivre": {
+        "x": 7.249999999999999,
+        "y": -3.4,
+        "z": -4.450000000000001
+      },
+      "amostrasLivres": 110,
+      "chao": 0.15000000134110447,
+      "teto": 1.3000000013411046,
+      "revisaoVisual": "pendente"
+    },
+    {
+      "id": "porao-gerador",
+      "nome": "Sala do gerador",
+      "posicaoLivre": {
+        "x": 14.250000000000004,
+        "y": -3.4,
+        "z": -4.450000000000001
+      },
+      "amostrasLivres": 115,
+      "chao": 0.15000000134110447,
+      "teto": 1.3000000013411046,
+      "revisaoVisual": "pendente"
+    },
+    {
+      "id": "porao-oficina",
+      "nome": "Oficina de manutenção",
+      "posicaoLivre": {
+        "x": 21.250000000000004,
+        "y": -3.4,
+        "z": -4.450000000000001
+      },
+      "amostrasLivres": 121,
+      "chao": 0.15000000134110447,
+      "teto": 1.3000000013411046,
+      "revisaoVisual": "pendente"
+    },
+    {
+      "id": "porao-arquivo",
+      "nome": "Arquivo antigo",
+      "posicaoLivre": {
+        "x": 7.249999999999999,
+        "y": -3.4,
+        "z": 5.549999999999999
+      },
+      "amostrasLivres": 123,
+      "chao": 0.15000000134110447,
+      "teto": 1.3000000013411046,
+      "revisaoVisual": "pendente"
+    },
+    {
+      "id": "porao-deposito",
+      "nome": "Depósito",
+      "posicaoLivre": {
+        "x": 21.250000000000004,
+        "y": -3.4,
+        "z": 5.549999999999999
+      },
+      "amostrasLivres": 98,
+      "chao": 0.15000000134110447,
+      "teto": 1.3000000013411046,
+      "revisaoVisual": "pendente"
+    },
+    {
+      "id": "porao-acesso",
+      "nome": "Acesso ao subterrâneo",
+      "posicaoLivre": {
+        "x": -5.750000000000001,
+        "y": -3.4,
+        "z": 0.9000000000000001
+      },
+      "amostrasLivres": 40,
+      "chao": 0.15000000134110447,
+      "teto": 1.3000000013411046,
+      "revisaoVisual": "pendente"
+    },
+    {
+      "id": "sotao-principal",
+      "nome": "Sótão principal",
+      "posicaoLivre": {
+        "x": 18.550000000000008,
+        "y": 7.1,
+        "z": 4.8999999999999995
+      },
+      "amostrasLivres": 323,
+      "chao": 0.15000000134110447,
+      "teto": 1.2000000953674324,
+      "revisaoVisual": "pendente"
+    },
+    {
+      "id": "sotao-arquivo",
+      "nome": "Arquivo familiar",
+      "posicaoLivre": {
+        "x": 7.799999999999999,
+        "y": 7.1,
+        "z": 2.7
+      },
+      "amostrasLivres": 86,
+      "chao": 0.15000000134110447,
+      "teto": 0.8000000000000007,
+      "revisaoVisual": "pendente"
+    },
+    {
+      "id": "sotao-deposito",
+      "nome": "Depósito de objetos antigos",
+      "posicaoLivre": {
+        "x": 7.799999999999999,
+        "y": 7.1,
+        "z": 7.699999999999999
+      },
+      "amostrasLivres": 81,
+      "chao": 0.15000000134110447,
+      "teto": 0.8000000000000007,
+      "revisaoVisual": "pendente"
+    },
+    {
+      "id": "sotao-esquecidos",
+      "nome": "Quarto de objetos esquecidos",
+      "posicaoLivre": {
+        "x": -0.20000000000000018,
+        "y": 7.1,
+        "z": 4.8999999999999995
+      },
+      "amostrasLivres": 199,
+      "chao": 0.15000000134110447,
+      "teto": 0.8000000000000007,
+      "revisaoVisual": "pendente"
+    },
+    {
+      "id": "sotao-secreto",
+      "nome": "Compartimento secreto",
+      "posicaoLivre": {
+        "x": -4.8500000000000005,
+        "y": 7.1,
+        "z": 5.1499999999999995
+      },
+      "amostrasLivres": 20,
+      "chao": 0.15000000134110447,
+      "teto": 0.8000000000000007,
+      "revisaoVisual": "pendente"
+    },
+    {
+      "id": "sub-seguranca",
+      "nome": "Corredor de segurança",
+      "posicaoLivre": {
+        "x": -21.89999999999999,
+        "y": -6.4,
+        "z": 0.9000000000000001
+      },
+      "amostrasLivres": 94,
+      "chao": 0.15000000134110447,
+      "teto": 1.2999999999999998,
+      "revisaoVisual": "pendente"
+    },
+    {
+      "id": "sub-controle",
+      "nome": "Sala de controle",
+      "posicaoLivre": {
+        "x": -18.749999999999996,
+        "y": -6.4,
+        "z": -4.450000000000001
+      },
+      "amostrasLivres": 112,
+      "chao": 0.15000000134110447,
+      "teto": 1.2999999999999998,
+      "revisaoVisual": "pendente"
+    },
+    {
+      "id": "sub-pesquisas",
+      "nome": "Arquivo de pesquisas",
+      "posicaoLivre": {
+        "x": -25.749999999999996,
+        "y": -6.4,
+        "z": -4.450000000000001
+      },
+      "amostrasLivres": 123,
+      "chao": 0.15000000134110447,
+      "teto": 1.2999999999999998,
+      "revisaoVisual": "pendente"
+    },
+    {
+      "id": "sub-laboratorio",
+      "nome": "Laboratório experimental",
+      "posicaoLivre": {
+        "x": -18.749999999999996,
+        "y": -6.4,
+        "z": 5.549999999999999
+      },
+      "amostrasLivres": 110,
+      "chao": 0.15000000134110447,
+      "teto": 1.2999999999999998,
+      "revisaoVisual": "pendente"
+    },
+    {
+      "id": "sub-camara",
+      "nome": "Câmara de experimentos",
+      "posicaoLivre": {
+        "x": -26.299999999999997,
+        "y": -6.4,
+        "z": 5.549999999999999
+      },
+      "amostrasLivres": 130,
+      "chao": 0.03000000268220937,
+      "teto": 1.2999999999999998,
+      "revisaoVisual": "pendente"
+    },
+    {
+      "id": "sub-final",
+      "nome": "Sala final",
+      "posicaoLivre": {
+        "x": -32.750000000000014,
+        "y": -6.4,
+        "z": -0.55
+      },
+      "amostrasLivres": 96,
+      "chao": 0.14972807813009403,
+      "teto": 1.8999999046325682,
+      "revisaoVisual": "pendente"
+    },
+    {
+      "id": "tunel",
+      "nome": "Túnel de entrada",
+      "posicaoLivre": {
+        "x": -11.749999999999996,
+        "y": -4.774999999999999,
+        "z": 0.55
+      },
+      "amostrasLivres": 8,
+      "chao": 0.15173762045430728,
+      "teto": 2.4749999992549405,
+      "revisaoVisual": "pendente"
+    }
+  ],
+  "resultados": [
+    [
+      "todas as malhas têm coordenadas finitas",
+      true,
+      {
+        "malhas": 2041,
+        "triangulos": 2880564
+      }
+    ],
+    [
+      "inventário dos 39 ambientes existentes",
+      true,
+      39
+    ],
+    [
+      "Escritório inicial · possui espaço de circulação",
+      true,
+      96
+    ],
+    [
+      "Escritório inicial · chão geométrico sob a circulação",
+      true,
+      0.11999999973177909
+    ],
+    [
+      "Escritório inicial · cobertura geométrica",
+      true,
+      1.3200000013411046
+    ],
+    [
+      "Hall de entrada · possui espaço de circulação",
+      true,
+      247
+    ],
+    [
+      "Hall de entrada · chão geométrico sob a circulação",
+      true,
+      0.14199999981001019
+    ],
+    [
+      "Hall de entrada · cobertura geométrica",
+      true,
+      4.650000001341104
+    ],
+    [
+      "Sala de estar · possui espaço de circulação",
+      true,
+      73
+    ],
+    [
+      "Sala de estar · chão geométrico sob a circulação",
+      true,
+      0.14199999981001019
+    ],
+    [
+      "Sala de estar · cobertura geométrica",
+      true,
+      1.7200000013411045
+    ],
+    [
+      "Sala de jantar · possui espaço de circulação",
+      true,
+      72
+    ],
+    [
+      "Sala de jantar · chão geométrico sob a circulação",
+      true,
+      0.14199999981001019
+    ],
+    [
+      "Sala de jantar · cobertura geométrica",
+      true,
+      1.7200000013411045
+    ],
+    [
+      "Cozinha · possui espaço de circulação",
+      true,
+      88
+    ],
+    [
+      "Cozinha · chão geométrico sob a circulação",
+      true,
+      0.14999999910593034
+    ],
+    [
+      "Cozinha · cobertura geométrica",
+      true,
+      1.7200000013411045
+    ],
+    [
+      "Despensa · possui espaço de circulação",
+      true,
+      65
+    ],
+    [
+      "Despensa · chão geométrico sob a circulação",
+      true,
+      0.14999999910593032
+    ],
+    [
+      "Despensa · cobertura geométrica",
+      true,
+      1.7200000013411045
+    ],
+    [
+      "Biblioteca · possui espaço de circulação",
+      true,
+      70
+    ],
+    [
+      "Biblioteca · chão geométrico sob a circulação",
+      true,
+      0.14199999981001019
+    ],
+    [
+      "Biblioteca · cobertura geométrica",
+      true,
+      1.7200000013411045
+    ],
+    [
+      "Sala de música · possui espaço de circulação",
+      true,
+      94
+    ],
+    [
+      "Sala de música · chão geométrico sob a circulação",
+      true,
+      0.14199999981001019
+    ],
+    [
+      "Sala de música · cobertura geométrica",
+      true,
+      1.7200000013411045
+    ],
+    [
+      "Sala de jogos · possui espaço de circulação",
+      true,
+      96
+    ],
+    [
+      "Sala de jogos · chão geométrico sob a circulação",
+      true,
+      0.14199999981001019
+    ],
+    [
+      "Sala de jogos · cobertura geométrica",
+      true,
+      1.7200000013411045
+    ],
+    [
+      "Lavabo · possui espaço de circulação",
+      true,
+      119
+    ],
+    [
+      "Lavabo · chão geométrico sob a circulação",
+      true,
+      0.14999999910593032
+    ],
+    [
+      "Lavabo · cobertura geométrica",
+      true,
+      1.7200000013411045
+    ],
+    [
+      "Jardim de inverno · possui espaço de circulação",
+      true,
+      61
+    ],
+    [
+      "Jardim de inverno · chão geométrico sob a circulação",
+      true,
+      0.14999999910593034
+    ],
+    [
+      "Jardim de inverno · abertura superior prevista no projeto",
+      true,
+      null
+    ],
+    [
+      "Corredor dos quartos · possui espaço de circulação",
+      true,
+      312
+    ],
+    [
+      "Corredor dos quartos · chão geométrico sob a circulação",
+      true,
+      0.11849999964982283
+    ],
+    [
+      "Corredor dos quartos · cobertura geométrica",
+      true,
+      1.599999952316285
+    ],
+    [
+      "Quarto principal · possui espaço de circulação",
+      true,
+      82
+    ],
+    [
+      "Quarto principal · chão geométrico sob a circulação",
+      true,
+      0.11849999964982283
+    ],
+    [
+      "Quarto principal · cobertura geométrica",
+      true,
+      1.6000000013411046
+    ],
+    [
+      "Quarto infantil · possui espaço de circulação",
+      true,
+      101
+    ],
+    [
+      "Quarto infantil · chão geométrico sob a circulação",
+      true,
+      0.11849999964982283
+    ],
+    [
+      "Quarto infantil · cobertura geométrica",
+      true,
+      1.6000000013411046
+    ],
+    [
+      "Quarto de hóspedes · possui espaço de circulação",
+      true,
+      89
+    ],
+    [
+      "Quarto de hóspedes · chão geométrico sob a circulação",
+      true,
+      0.11849999964982283
+    ],
+    [
+      "Quarto de hóspedes · cobertura geométrica",
+      true,
+      1.6000000013411046
+    ],
+    [
+      "Banheiro antigo · possui espaço de circulação",
+      true,
+      117
+    ],
+    [
+      "Banheiro antigo · chão geométrico sob a circulação",
+      true,
+      0.14999999925494167
+    ],
+    [
+      "Banheiro antigo · cobertura geométrica",
+      true,
+      1.6000000013411046
+    ],
+    [
+      "Escritório particular · possui espaço de circulação",
+      true,
+      103
+    ],
+    [
+      "Escritório particular · chão geométrico sob a circulação",
+      true,
+      0.11849999964982283
+    ],
+    [
+      "Escritório particular · cobertura geométrica",
+      true,
+      1.6000000013411046
+    ],
+    [
+      "Sala de costura · possui espaço de circulação",
+      true,
+      106
+    ],
+    [
+      "Sala de costura · chão geométrico sob a circulação",
+      true,
+      0.11849999964982283
+    ],
+    [
+      "Sala de costura · cobertura geométrica",
+      true,
+      1.6000000013411046
+    ],
+    [
+      "Quarto interditado · possui espaço de circulação",
+      true,
+      90
+    ],
+    [
+      "Quarto interditado · chão geométrico sob a circulação",
+      true,
+      0.11849999964982283
+    ],
+    [
+      "Quarto interditado · cobertura geométrica",
+      true,
+      1.6000000013411046
+    ],
+    [
+      "Corredor do porão · possui espaço de circulação",
+      true,
+      196
+    ],
+    [
+      "Corredor do porão · chão geométrico sob a circulação",
+      true,
+      0.15000000134110447
+    ],
+    [
+      "Corredor do porão · cobertura geométrica",
+      true,
+      1.3000000013411046
+    ],
+    [
+      "Sala técnica · possui espaço de circulação",
+      true,
+      129
+    ],
+    [
+      "Sala técnica · chão geométrico sob a circulação",
+      true,
+      0.15000000134110447
+    ],
+    [
+      "Sala técnica · cobertura geométrica",
+      true,
+      1.3000000013411046
+    ],
+    [
+      "Adega · possui espaço de circulação",
+      true,
+      110
+    ],
+    [
+      "Adega · chão geométrico sob a circulação",
+      true,
+      0.15000000134110447
+    ],
+    [
+      "Adega · cobertura geométrica",
+      true,
+      1.3000000013411046
+    ],
+    [
+      "Sala do gerador · possui espaço de circulação",
+      true,
+      115
+    ],
+    [
+      "Sala do gerador · chão geométrico sob a circulação",
+      true,
+      0.15000000134110447
+    ],
+    [
+      "Sala do gerador · cobertura geométrica",
+      true,
+      1.3000000013411046
+    ],
+    [
+      "Oficina de manutenção · possui espaço de circulação",
+      true,
+      121
+    ],
+    [
+      "Oficina de manutenção · chão geométrico sob a circulação",
+      true,
+      0.15000000134110447
+    ],
+    [
+      "Oficina de manutenção · cobertura geométrica",
+      true,
+      1.3000000013411046
+    ],
+    [
+      "Arquivo antigo · possui espaço de circulação",
+      true,
+      123
+    ],
+    [
+      "Arquivo antigo · chão geométrico sob a circulação",
+      true,
+      0.15000000134110447
+    ],
+    [
+      "Arquivo antigo · cobertura geométrica",
+      true,
+      1.3000000013411046
+    ],
+    [
+      "Depósito · possui espaço de circulação",
+      true,
+      98
+    ],
+    [
+      "Depósito · chão geométrico sob a circulação",
+      true,
+      0.15000000134110447
+    ],
+    [
+      "Depósito · cobertura geométrica",
+      true,
+      1.3000000013411046
+    ],
+    [
+      "Acesso ao subterrâneo · possui espaço de circulação",
+      true,
+      40
+    ],
+    [
+      "Acesso ao subterrâneo · chão geométrico sob a circulação",
+      true,
+      0.15000000134110447
+    ],
+    [
+      "Acesso ao subterrâneo · cobertura geométrica",
+      true,
+      1.3000000013411046
+    ],
+    [
+      "Sótão principal · possui espaço de circulação",
+      true,
+      323
+    ],
+    [
+      "Sótão principal · chão geométrico sob a circulação",
+      true,
+      0.15000000134110447
+    ],
+    [
+      "Sótão principal · cobertura geométrica",
+      true,
+      1.2000000953674324
+    ],
+    [
+      "Arquivo familiar · possui espaço de circulação",
+      true,
+      86
+    ],
+    [
+      "Arquivo familiar · chão geométrico sob a circulação",
+      true,
+      0.15000000134110447
+    ],
+    [
+      "Arquivo familiar · cobertura geométrica",
+      true,
+      0.8000000000000007
+    ],
+    [
+      "Depósito de objetos antigos · possui espaço de circulação",
+      true,
+      81
+    ],
+    [
+      "Depósito de objetos antigos · chão geométrico sob a circulação",
+      true,
+      0.15000000134110447
+    ],
+    [
+      "Depósito de objetos antigos · cobertura geométrica",
+      true,
+      0.8000000000000007
+    ],
+    [
+      "Quarto de objetos esquecidos · possui espaço de circulação",
+      true,
+      199
+    ],
+    [
+      "Quarto de objetos esquecidos · chão geométrico sob a circulação",
+      true,
+      0.15000000134110447
+    ],
+    [
+      "Quarto de objetos esquecidos · cobertura geométrica",
+      true,
+      0.8000000000000007
+    ],
+    [
+      "Compartimento secreto · possui espaço de circulação",
+      true,
+      20
+    ],
+    [
+      "Compartimento secreto · chão geométrico sob a circulação",
+      true,
+      0.15000000134110447
+    ],
+    [
+      "Compartimento secreto · cobertura geométrica",
+      true,
+      0.8000000000000007
+    ],
+    [
+      "Corredor de segurança · possui espaço de circulação",
+      true,
+      94
+    ],
+    [
+      "Corredor de segurança · chão geométrico sob a circulação",
+      true,
+      0.15000000134110447
+    ],
+    [
+      "Corredor de segurança · cobertura geométrica",
+      true,
+      1.2999999999999998
+    ],
+    [
+      "Sala de controle · possui espaço de circulação",
+      true,
+      112
+    ],
+    [
+      "Sala de controle · chão geométrico sob a circulação",
+      true,
+      0.15000000134110447
+    ],
+    [
+      "Sala de controle · cobertura geométrica",
+      true,
+      1.2999999999999998
+    ],
+    [
+      "Arquivo de pesquisas · possui espaço de circulação",
+      true,
+      123
+    ],
+    [
+      "Arquivo de pesquisas · chão geométrico sob a circulação",
+      true,
+      0.15000000134110447
+    ],
+    [
+      "Arquivo de pesquisas · cobertura geométrica",
+      true,
+      1.2999999999999998
+    ],
+    [
+      "Laboratório experimental · possui espaço de circulação",
+      true,
+      110
+    ],
+    [
+      "Laboratório experimental · chão geométrico sob a circulação",
+      true,
+      0.15000000134110447
+    ],
+    [
+      "Laboratório experimental · cobertura geométrica",
+      true,
+      1.2999999999999998
+    ],
+    [
+      "Câmara de experimentos · possui espaço de circulação",
+      true,
+      130
+    ],
+    [
+      "Câmara de experimentos · chão geométrico sob a circulação",
+      true,
+      0.03000000268220937
+    ],
+    [
+      "Câmara de experimentos · cobertura geométrica",
+      true,
+      1.2999999999999998
+    ],
+    [
+      "Sala final · possui espaço de circulação",
+      true,
+      96
+    ],
+    [
+      "Sala final · chão geométrico sob a circulação",
+      true,
+      0.14972807813009403
+    ],
+    [
+      "Sala final · cobertura geométrica",
+      true,
+      1.8999999046325682
+    ],
+    [
+      "Túnel de entrada · possui espaço de circulação",
+      true,
+      8
+    ],
+    [
+      "Túnel de entrada · chão geométrico sob a circulação",
+      true,
+      0.15173762045430728
+    ],
+    [
+      "Túnel de entrada · cobertura geométrica",
+      true,
+      2.4749999992549405
+    ],
+    [
+      "mecanismo físico presente e interativo: mesa",
+      true,
+      {
+        "acesso": true,
+        "obstaculo": null
+      }
+    ],
+    [
+      "mecanismo físico presente e interativo: biblioteca",
+      true,
+      {
+        "acesso": true,
+        "obstaculo": null
+      }
+    ],
+    [
+      "mecanismo físico presente e interativo: musica",
+      true,
+      {
+        "acesso": true,
+        "obstaculo": null
+      }
+    ],
+    [
+      "mecanismo físico presente e interativo: jogos",
+      true,
+      {
+        "acesso": true,
+        "obstaculo": null
+      }
+    ],
+    [
+      "mecanismo físico presente e interativo: jardim-memoria",
+      true,
+      {
+        "acesso": true,
+        "obstaculo": null
+      }
+    ],
+    [
+      "mecanismo físico presente e interativo: infantil-memoria",
+      true,
+      {
+        "acesso": true,
+        "obstaculo": null
+      }
+    ],
+    [
+      "mecanismo físico presente e interativo: costura-padrao",
+      true,
+      {
+        "acesso": true,
+        "obstaculo": null
+      }
+    ],
+    [
+      "mecanismo físico presente e interativo: registro-interditado",
+      true,
+      {
+        "acesso": true,
+        "obstaculo": null
+      }
+    ],
+    [
+      "mecanismo físico presente e interativo: reflexo",
+      true,
+      {
+        "acesso": true,
+        "obstaculo": null
+      }
+    ],
+    [
+      "arquivos JPEG referenciados presentes e completos",
+      true,
+      {
+        "arquivosValidos": 34,
+        "total": 34
+      }
+    ]
+  ]
+}

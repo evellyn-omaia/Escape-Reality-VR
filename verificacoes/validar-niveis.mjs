@@ -9,6 +9,7 @@ try{
   const a=__qa;await a.pronto;a.renderizador.webgl.setAnimationLoop(null);
   const {Vector3}=await import('three');
   const {desafios,enigmasEscritorio}=await import('/scripts/sistemas/enigmas.js');
+  const {desafiosMansao}=await import('/scripts/sistemas/desafios-mansao.js');
   const resultados=[],t=(nome,ok,detalhe='')=>resultados.push([nome,!!ok,detalhe]);
   const f=a.fisica,i=a.interacao,p=a.progressao,inv=i.inventario;
   const erros=[];addEventListener('error',e=>erros.push(e.message));
@@ -26,11 +27,39 @@ try{
   const esperar=ms=>new Promise(r=>setTimeout(r,ms));
   const fecharPainel=()=>p.fecharPainel(false);
 
-  // Capítulo 1 já validado em validar-terreo: aqui é marcado como resolvido para seguir a partida.
-  a.reiniciar();for(const id of enigmasEscritorio)i.enigmas.concluir(id);i.enigmas.concluir('saida');a.acessos.liberar('hall');a.acessos.liberar('exterior');i.atualizarObjetivos();
+  // Mecanismos físicos (enigmas-mansao.js): respostas dadas pelos mesmos botões que o jogador usa.
+  const nomeMecanismo=d=>d.objeto??(d.id==='reflexo'?'mala de couro do visitante':d.mecanismo);
+  const antes={'jardim-memoria':()=>coletar('fotografia-jantar'),'registro-interditado':()=>{coletar('chave-interditado');const porta=i.mecanismos.find(m=>m.ambiente==='interditado');i.trancas.get('interditado')(porta);coletar('registros-interditado');}};
+  const depois={'jardim-memoria':()=>coletar('carta-jardim'),'reflexo':()=>coletar('bilhetes')};
+  const resolverMansao=capitulo=>{for(const d of desafiosMansao.filter(d=>d.capitulo===capitulo)){
+   antes[d.id]?.();acionarObjeto(nomeMecanismo(d));t('mecanismo acessível: '+d.id,!painel.hidden);
+   const botoes=()=>[...painel.querySelectorAll('[data-campos] button')];const c=d.campo;
+   if(c.tipo==='memoria')for(const v of d.resposta)painel.querySelector(`.simbolo-memoria[data-simbolo="${v}"]`).onclick();
+   else if(c.tipo==='discos'){const discos=[...painel.querySelectorAll('.disco')];d.resposta.forEach((v,k)=>{for(let n=0;n<Number(v);n++)discos[k].querySelector('button').onclick();});}
+   else if(c.tipo==='estante'){for(let k=0;k<d.resposta.length;k++){const atual=[...painel.querySelectorAll('[data-campos] input[type=hidden]')].map(e=>e.value);if(atual[k]===d.resposta[k])continue;const j=atual.indexOf(d.resposta[k]);painel.querySelectorAll('.lombada')[k].onclick();painel.querySelectorAll('.lombada')[j].onclick();}}
+   else for(const v of d.resposta){const b=botoes().find(b=>!b.disabled&&(b.getAttribute('aria-label')??'').toUpperCase().startsWith(v.slice(0,4)));if(!b)throw new Error('Peça ausente: '+d.id+' '+v);b.onclick();}
+   painel.querySelector('form').requestSubmit();t('montagem correta: '+d.id,i.enigmas.resolvidos.has(d.id));fecharPainel();depois[d.id]?.();
+  }};
+  a.reiniciar();
+  acionarObjeto('núcleo de memória');t('núcleo recusa partida incompleta',!i.finalizada&&!i.enigmas.resolvidos.has('revelacao')&&!a.cronometro.encerrado);
+  t('função final recusa partida incompleta',p.finalizar()===false&&!i.finalizada);
+  t('colisão da sala final impede entrada prematura',!f.livre(-31.5,.8,-6.4));
+  const dev=a.acessos.desenvolvimento;a.acessos.desenvolvimento=true;
+  acionarObjeto('núcleo de memória');t('desenvolvimento não registra vitória incompleta',!i.finalizada&&!i.enigmas.resolvidos.has('revelacao'));a.acessos.desenvolvimento=dev;
+  // Escritório completo, pelas mesmas ações e formulário utilizados pelo jogador.
+  Object.assign(i,{fotoAlvo:true,acaoAlvo:null,interruptorAlvo:null,avisoMansao:null,itemAlvo:null,alvo:null});i.acionar();
+  t('quadro revela chave',i.chaveGaveta.visible);t('chave pequena coletada',coletar('chave-gaveta'));
+  Object.assign(i,{fotoAlvo:false,itemAlvo:null,alvo:i.gavetas[3]});i.acionar();
+  t('gaveta destrancada',i.gavetaLiberada);t('carta coletada',coletar('carta'));inv.inspecionar('carta');
+  Object.assign(i,{itemAlvo:null,alvo:i.cofre});i.acionar();
+  i.painel.querySelector('input').value='0900';i.painel.querySelector('form').requestSubmit();t('cofre inicial resolvido',i.cofreLiberado);
+  i.painel.hidden=true;i.modal=false;document.body.classList.remove('modal-interacao');
+  t('chave da saída coletada',coletar('chave-saida'));Object.assign(i,{itemAlvo:null,alvo:i.porta});i.acionar();
+  t('escritório completo sem marcar objetivos artificialmente',enigmasEscritorio.every(id=>i.enigmas.resolvidos.has(id))&&i.enigmas.resolvidos.has('saida'));
   t('objetivo aponta capítulo 2',i.enigmas.atual()?.capitulo===2&&document.body.textContent.includes('Capítulo 2'),i.enigmas.atual()?.id);
   t('trancas novas fechadas',['porao','sotao','subterraneo','camara','final'].every(id=>!a.acessos.permite(id)));
   t('energia começa desligada',!a.energia.disponivel);
+  resolverMansao(2);t('biblioteca libera jardim',a.acessos.permite('jardim'));
 
   // Porão: alçapão trancado impede a descida.
   colocar(16.6,0,7.6);let r=andar([[16.6,1.2]]);
@@ -56,8 +85,15 @@ try{
 
   // Gerador: ordem livre, sem soft-lock.
   acionarObjeto('painel do gerador');
-  t('painel sem bobina fica bloqueado',!painel.hidden&&painel.querySelector('[data-confirmar]').disabled);fecharPainel();
+  t('painel sem bobina fica bloqueado',!painel.hidden&&painel.querySelector('[data-confirmar]').disabled);
+  const seta=painel.querySelector('.voltar-painel');t('seta fora da rolagem',seta?.getAttribute('aria-label')==='Voltar à investigação'&&!seta.closest('.conteudo-painel'));
+  const iniciarOriginal=a.controles.iniciar;let retomadas=0;a.controles.iniciar=()=>{retomadas++;};
+  seta.click();t('seta fecha sem bobina e retoma controles',painel.hidden&&!i.modal&&retomadas===1);
+  acionarObjeto('painel do gerador');document.dispatchEvent(new KeyboardEvent('keydown',{code:'Escape',bubbles:true}));
+  t('Esc fecha sem bobina e retoma controles',painel.hidden&&!i.modal&&retomadas===2);a.controles.iniciar=iniciarOriginal;
   t('coleta da bobina',coletar('bobina'));t('coleta do caderno',coletar('caderno-zelador'));
+  acionarObjeto('painel do gerador');t('coletar não instala automaticamente',painel.querySelector('[data-confirmar]').disabled);fecharPainel();
+  inv.selecionado='bobina';acionarObjeto('compartimento da bobina');
   acionarObjeto('painel do gerador');let ret=responder(['OLHO','LUA','CHAVE','AMPULHETA']);
   t('sequência errada é recusada',!a.energia.disponivel&&/incorreta/.test(ret),ret);
   ret=responder(['LUA','CHAVE','OLHO','AMPULHETA']);
@@ -68,11 +104,23 @@ try{
   t('aviso de energia restaurada',!document.querySelector('#aviso-narrativo').hidden&&/Energia/.test(document.querySelector('#aviso-narrativo').textContent));
   await esperar(1800);t('painel fecha após sucesso',painel.hidden);
   t('inspeção total independente',!a.energia.iluminacaoTotal);
+  // Round-trip no motor real, usando adaptador em memória para preservar o save do usuário.
+  colocar(11,-3.4,.8);const armazenamentoOriginal=a.persistencia.armazenamento,iniciadaOriginal=a.investigacaoIniciada;let salvo=null;
+  a.persistencia.armazenamento={ler:()=>salvo,gravar:d=>salvo=JSON.stringify(d),excluir:()=>{salvo=null;}};
+  a.investigacaoIniciada=true;a.cronometro.acumulado=137000;a.cronometro.inicio=null;
+  i.enigmas.solicitar();const penalidadeSalva=i.enigmas.penalidade;
+  t('salvamento grava após gerador',a.persistencia.salvar());
+  a.reiniciar();t('continuar recupera o salvamento',await a.persistencia.continuar());
+  t('recuperação preserva bobina, energia e enigma',inv.possui('bobina')&&a.energia.disponivel&&p.resolvido('gerador'));
+  t('recuperação preserva tempo e penalidades',a.cronometro.segundos()===137&&i.enigmas.penalidade===penalidadeSalva);
+  t('recuperação usa posição livre',f.livre(a.camera.position.x,a.camera.position.z,f.nivel)&&Math.abs(f.suporte(a.camera.position.x,a.camera.position.z)-f.nivel)<.1);
+  clearTimeout(a.persistencia.timer);a.persistencia.armazenamento=armazenamentoOriginal;a.investigacaoIniciada=iniciadaOriginal;
   // Porta reforçada exige medalhão mesmo com energia.
   acionarObjeto('porta reforçada do subterrâneo');t('porta exige medalhão',!a.acessos.permite('subterraneo'));
 
   // Capítulo 4: diário e cofre do escritório particular.
   t('coleta do diário',coletar('diario'));
+  resolverMansao(4);t('chave da costura abre o quarto interditado',a.acessos.permite('interditado')&&i.enigmas.resolvidos.has('interditado'));
   acionarObjeto('cofre de documentos confidenciais');ret=responder(['1023']);t('combinação errada recusada',!i.enigmas.resolvidos.has('cofre-particular'),ret);
   ret=responder(['2310']);t('cofre particular abre com 2310',i.enigmas.resolvidos.has('cofre-particular')&&objeto('chave do sótão').visible,ret);
   await esperar(1300);t('coleta da chave do sótão',coletar('chave-sotao'));
@@ -87,7 +135,9 @@ try{
   colocar(24.45,7.1,3);r=andar([[18,3],[12.5,2.5],[8,2.5]]);t('sótão → arquivo familiar',perto(r,8,2.5)&&r.y===7.1,JSON.stringify(r));
   r=andar([[3,2.5],[0,5]]);t('arquivo → quarto de objetos esquecidos',perto(r,0,5)&&r.y===7.1,JSON.stringify(r));
   r=andar([[-5.5,5]]);t('painel entalhado fecha o compartimento',r.x>-3.8,JSON.stringify(r));
-  for(const n of ['III','I','IV','II'])acionarObjeto('retrato coberto '+n);
+  for(const n of ['III','I'])acionarObjeto('retrato coberto '+n);
+  const parcial=p.serializar();p.carregar(parcial);t('retratos parciais sobrevivem à restauração',p.serializar().sotao.retratos.length===2);
+  for(const n of ['IV','II'])acionarObjeto('retrato coberto '+n);
   t('quatro retratos revelados',i.enigmas.resolvidos.has('retratos'));
   acionarObjeto('painel entalhado');ret=responder(['LETO']);t('palavra errada recusada',!i.enigmas.resolvidos.has('compartimento'),ret);
   ret=responder(['lete']);t('LETE abre o compartimento',i.enigmas.resolvidos.has('compartimento'),ret);
@@ -118,13 +168,13 @@ try{
 
   // Conclusão real.
   const segundosAntes=a.cronometro.segundos(performance.now());
-  acionarObjeto('núcleo de memória');
+  acionarObjeto('núcleo de memória');t('núcleo pede o enigma final combinado',!painel.hidden);responder(['2310','JARDIM','LETE']);await esperar(1400);
   const v=document.querySelector('#painel-vitoria');
   t('conclusão exibida',i.finalizada&&!v.hidden&&/CONCLUÍDA/.test(v.textContent));
-  t('todos os enigmas concluídos',p.resultadoFinal.feitos===desafios.length,p.resultadoFinal.feitos+'/'+desafios.length);
+  t('todos os enigmas concluídos',p.resultadoFinal?.feitos===desafios.length,(p.resultadoFinal?.feitos??0)+'/'+desafios.length+'; pendentes: '+i.enigmas.pendentes().map(d=>d.id).join(', '));
   t('resultado mostra tempo e penalidades',/Tempo final/.test(v.textContent)&&/Penalidade/.test(v.textContent));
   t('opções nova investigação e menu',!!v.querySelector('[data-repetir]')&&!!v.querySelector('[data-menu]'));
-  await esperar(1200);t('cronômetro congelado',a.cronometro.segundos(performance.now())===p.resultadoFinal.tempo&&p.resultadoFinal.tempo>=segundosAntes);
+  await esperar(1200);t('cronômetro congelado',!!p.resultadoFinal&&a.cronometro.segundos(performance.now())===p.resultadoFinal.tempo&&p.resultadoFinal.tempo>=segundosAntes);
   t('sem nova conclusão duplicada',(acionarObjeto('núcleo de memória'),i.finalizada));
 
   // Reinício completo.

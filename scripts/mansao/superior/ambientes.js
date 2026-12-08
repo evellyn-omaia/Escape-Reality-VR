@@ -63,7 +63,7 @@ export function salaCostura(h){
  mesa(h,2.25,-2.6,1.35,.7,0,.75);luminaria(h,2.65,.75,-2.6);
  for(let i=0;i<8;i++){h.cil(1.8+(i%4)*.19,.82+Math.floor(i/4)*.16,-2.6,.055,.055,.13,i%2?m.veludo:m.pano);for(const y of [.76,.9])h.cil(1.8+(i%4)*.19,y+Math.floor(i/4)*.16,-2.6,.065,.065,.018,m.madeira);}
  for(let i=0;i<4;i++){const r=h.cil(-2.7+i*.28,1.25,-2.95,.1,.1,.85,i%2?m.pano:m.veludo);r.rotation.x=Math.PI/2;}
- tecido(h,-1.35,.815,.4,.6,.7,m.pano,.3);h.caixa('molde de vestido',2,.758,-2.6,.4,.006,.3,m.papel);
+ tecido(h,-1.35,.815,.4,.6,.7,m.pano,.3);
  for(const lado of [-1,1]){h.torus(-.3+lado*.035,.84,.5,.035,.007,m.ouro).rotation.x=Math.PI/2;h.linha([-.3,.84,.47],[-.3+lado*.075,.84,.31],.007,m.ferro);}
  const cesto=h.sub('cesto de tecidos',.8,0,2.6);cesto.cil(0,.25,0,.34,.26,.5,m.madeira);for(let i=0;i<20;i++){const a=i*Math.PI/10;cesto.linha([Math.cos(a)*.26,.04,Math.sin(a)*.26],[Math.cos(a)*.34,.5,Math.sin(a)*.34],.009,m.ouro);}tecido(cesto,0,.53,0,.7,.65,m.pano,.3);h.colisor(.8,2.6,.7,.7,.7);
 }

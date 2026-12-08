@@ -4,6 +4,7 @@ import { criarMateriais, materialParede, texturaTerreo } from '../mansao/terreo/
 import { envelhecerSala } from '../mansao/terreo/desgaste.js';
 import { janela, painel } from '../mansao/terreo/planta.js';
 import { estante, pe, planta, vela, volumeDeitado } from '../mansao/terreo/mobiliario.js';
+import {criarDocumentoInicial} from './documento-inicial.js';
 
 function texturaDocumento() {
   const c = document.createElement('canvas');
@@ -128,7 +129,8 @@ export function construirEscritorio(cena, fisica) {
   fisica.registrar(0, -2.15, .51, .68);
   const documentoMat = new THREE.MeshStandardMaterial({ map: texturaDocumento(), roughness: 1 });
   for (let i = 0; i < 5; i++) {
-    const folha = caixa('documento-' + i, -.55+i*.09, .89+i*.003, -1.1+i*.035, .28, .006, .2, documentoMat);
+    const folha = i===4?criarDocumentoInicial():caixa('documento-' + i, -.55+i*.09, .89+i*.003, -1.1+i*.035, .28, .006, .2, documentoMat);
+    if(i===4){folha.position.set(-.55+i*.09,.89+i*.003,-1.1+i*.035);grupo.add(folha);}
     folha.rotation.y = i*.17;
   }
   h.torno(.7,.883,-1.35,[[0,0],[.165,0],[.155,.033],[.07,.052],[.025,.1],[.021,.36],[.055,.385]],latão);
