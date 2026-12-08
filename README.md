@@ -1,6 +1,6 @@
 # Escape Reality VR — A Mansão dos Esquecidos
 
-Jogo de investigação em Three.js, JavaScript, HTML e CSS. O térreo contém 11 ambientes e o andar superior contém os oito ambientes do nível 04, conectados fisicamente pela escadaria e pelo mezanino.
+Jogo de investigação em Three.js, JavaScript, HTML e CSS. O térreo contém 11 ambientes e o andar superior contém os oito ambientes do nível 04, conectados fisicamente pela escadaria e pelo mezanino. Abaixo da cozinha fica o porão; do porão, um túnel leva ao subterrâneo; um alçapão no fim do corredor dos quartos leva ao sótão. A investigação tem oito capítulos, do escritório inicial até a conclusão no subterrâneo.
 
 ## Executar
 
@@ -22,13 +22,13 @@ WASD: caminhar; mouse: olhar; Shift: correr; Ctrl: agachar; E: interagir; F: lan
 
 `scripts/sistemas/energia.js` centraliza a disponibilidade elétrica e os interruptores dos 19 ambientes. Uma nova partida começa sem energia e com os interruptores desligados. Acioná-los apresenta “Não há energia elétrica.” A lanterna funciona independentemente; luar, velas e lareira preservam sua iluminação residual.
 
-A futura mecânica do gerador poderá chamar `energia.restaurar()`. Isso disponibiliza energia sem acender os ambientes. Os interruptores passam a controlar suas próprias luzes, incluindo as intensidades emissivas dos materiais elétricos.
+O gerador do porão chama `energia.restaurar(['corredor'])`: a energia fica disponível, o corredor dos quartos acende automaticamente e os demais ambientes continuam apagados até o jogador usar os interruptores. `energia.restaurar()` sem argumentos mantém o comportamento anterior (nenhum ambiente aceso).
 
 Em **Configurações → Desenvolvimento local**, ative **Liberar acessos para inspeção** e depois **Iluminação total da mansão**. Esse controle utiliza fontes locais, sem alterar a exposição. Desativá-lo restaura a condição elétrica anterior. Os interruptores ficam protegidos contra mudanças enquanto a inspeção está ativa. **Aplicar trancas originais** continua disponível.
 
 O controle de iluminação não reinicia a investigação nem altera enigmas. A troca do modo de acesso mantém o comportamento anterior de reiniciar a investigação; sair desse modo também desativa a iluminação de inspeção. Esses controles só são criados em localhost, 127.0.0.1 ou ::1.
 
-`energia.serializar()` e `energia.carregar(dados)` fornecem os estados de partida; a sobrescrita de desenvolvimento fica fora desses dados. Ainda não existe persistência de partida/Firebase para integrar esses estados. O gerador físico e seu enigma ficam para a etapa do porão.
+`energia.serializar()` e `energia.carregar(dados)` fornecem os estados de partida; a sobrescrita de desenvolvimento fica fora desses dados. Ainda não existe persistência de partida/Firebase para integrar esses estados.
 
 ## Andar superior e capturas
 
@@ -36,7 +36,7 @@ O piso fica a 3,64 m, acima dos tetos do térreo. A escada existente foi ajustad
 
 | Ambiente | Elementos principais | Captura 1600 × 900 |
 | --- | --- | --- |
-| 18. Corredor dos quartos | Passadeira, retratos, aparadores, vasos, relógio de pêndulo, lustres e acesso selado ao futuro sótão | [Corredor](capturas/superior/18-corredor.png) |
+| 18. Corredor dos quartos | Passadeira, retratos, aparadores, vasos, relógio de pêndulo, lustres e alçapão do sótão | [Corredor](capturas/superior/18-corredor.png) |
 | 19. Quarto principal | Cama com dossel, cortinas, criados-mudos, candelabros, guarda-roupa, penteadeira, espelho, baú e poltrona | [Principal](capturas/superior/19-principal.png) |
 | 20. Quarto infantil | Cama menor, estrelas, desenhos, boneca, ursos, cavalinho, blocos, mesa, cadeiras, livros e caixa de música | [Infantil](capturas/superior/20-infantil.png) |
 | 21. Quarto de hóspedes | Roupa de cama verde, luminárias, guarda-roupa, escrivaninha, cadeira, espelho, baú e mala | [Hóspedes](capturas/superior/21-hospedes.png) |
@@ -68,7 +68,7 @@ Novos arquivos:
 
 Integrações modificadas: `scripts/motor/motor-jogo.js`, `scripts/motor/fisica.js`, `scripts/objetos/mecanismo.js`, `scripts/sistemas/interacao.js`, `scripts/sistemas/acessos.js`, `scripts/mansao/gerenciador-mansao.js`, `scripts/mansao/terreo/cenografia.js`, `scripts/mansao/terreo/estrutura-superior.js` e `scripts/mansao/terreo/planta.js`.
 
-As alterações locais anteriores foram preservadas. Não foram realizados commits ou pushes.
+Essas alterações foram registradas no commit `480d3fa` da `develop`.
 
 ## Validação realizada
 
@@ -95,12 +95,125 @@ Há diferenças visuais relevantes em relação às referências: tecidos, ornam
 
 A resolução dos reflexos, o orçamento de sombras e o pixel ratio agora dependem do perfil de qualidade. A iluminação reutiliza fontes próximas e atualiza as sombras apenas quando a iluminação muda ou há animação. Benchmarks, validações e limitações de desempenho estão na seção **Desempenho — otimização** ao final deste arquivo. Não houve teste com headset VR.
 
-Persistência, multiplayer, ranking e conquistas continuam pendentes. Os enigmas definitivos do andar superior e a abertura do quarto interditado precisam de planejamento narrativo. Sótão, porão, subterrâneo e gerador físico não foram construídos nesta etapa.
+Persistência, multiplayer, ranking e conquistas continuam pendentes. A abertura do quarto interditado ainda precisa de planejamento narrativo. Porão, gerador, sótão e subterrâneo estão descritos na seção **Investigação completa** abaixo.
+
+## Investigação completa — porão, sótão e subterrâneo
+
+Estado: implementada, validada por testes automáticos e publicada na `develop` (commit `0687de4`). A narrativa é provisória e ainda não houve partida manual completa.
+
+A partida agora vai do escritório inicial até uma conclusão real no subterrâneo. A ordem é: escritório → térreo → porão → gerador → andar superior → sótão → subterrâneo → enigma final → conclusão.
+
+### Níveis novos
+
+| Nível | Acesso | Ambientes | Identidade |
+| --- | --- | --- | --- |
+| Porão (y = −3,4 m) | Alçapão com cadeado no piso da cozinha. Escada com corrimão e poço com paredes. | Corredor do porão, sala do gerador, oficina de manutenção, depósito, adega, arquivo antigo, sala técnica e acesso bloqueado ao subterrâneo | Tijolo, concreto, tubulações, caixotes, barris, estantes, armários elétricos |
+| Sótão (y = 7,1 m) | Alçapão do corredor dos quartos (lado leste), com escada íngreme de madeira | Sótão principal, depósito de objetos antigos, arquivo familiar, quarto de objetos esquecidos e compartimento secreto | Madeira envelhecida, tesouras do telhado, lençóis, janelas redondas com luar e poeira em suspensão |
+| Subterrâneo (y = −6,4 m) | Porta reforçada no extremo oeste do porão e túnel em rampa | Túnel de entrada, corredor de segurança, sala de controle, arquivo de pesquisas, laboratório experimental, câmara de experimentos e sala final | Concreto, metal, telas, cilindros de contenção e portas deslizantes |
+
+Todos os ambientes têm piso, teto, paredes com colisão, portas com vãos e mobiliário. Não há salas vazias.
+
+### Capítulos e enigmas
+
+Cada enigma fica em `scripts/sistemas/enigmas.js` com identificador, objetivo, capítulo e três pistas (penalidades de 15, 30 e 60 s). A validação fica no nível correspondente. A conclusão atualiza o objetivo atual, mostra o aviso “Enigma concluído” e libera a consequência.
+
+| Cap. | Id | Objetivo | Solução lógica | Consequência |
+| --- | --- | --- | --- | --- |
+| 1 | `quadro` … `chave-saida`, `saida` | Enigmas originais do escritório | Inalterados | Libera o hall e o térreo |
+| 2 | `chave-porao` | Encontrar a chave do alçapão | A etiqueta do cadeado fala em conservas: o caixote da despensa guarda a chave | Chave no inventário |
+| 2 | `porao` | Descer ao porão | Usar a chave no alçapão da cozinha | Libera a escada |
+| 3 | `bobina` | Peça que falta no gerador | Bobina de ignição na bancada da oficina | Destrava o painel |
+| 3 | `caderno-zelador` | Sequência do painel | O caderno do arquivo antigo cita Lua, Chave, Olho e Ampulheta | Informação |
+| 3 | `gerador` | Restaurar a energia | Com a bobina, ajustar os quatro seletores e acionar a alavanca | `energia.restaurar(['corredor'])`, indicadores verdes, volante girando e som |
+| 4 | `diario` | Passado da família | Diário no quarto principal: “a combinação é o dia e o mês em que tudo começou” (23 de outubro) | Informação |
+| 4 | `cofre-particular` | Abrir o cofre do escritório particular | 2310 (não repete o código do escritório inicial) | Chave do sótão |
+| 5 | `sotao` | Abrir o alçapão do sótão | Chave do sótão | Alçapão abre e a escada é liberada |
+| 5 | `retratos` | Revelar os quadros cobertos | Retirar quatro lençóis: cada retrato tem algarismo romano e letra | Letras I-L, II-E, III-T e IV-E |
+| 5 | `compartimento` | Abrir o compartimento secreto | Letras na ordem dos algarismos: LETE (a plaqueta diz “o que se bebe para esquecer”) | O painel desliza; medalhão |
+| 6 | `subterraneo` | Destravar o acesso | Energia restaurada + medalhão na porta reforçada | Porta desliza e o túnel é liberado |
+| 7 | `relatorio` | Arquivo de pesquisas | Relatório cita o Projeto Mnemosine e o terminal | Informação |
+| 7 | `terminal` | Terminal da sala de controle | Digitar MNEMOSINE | Libera a câmara |
+| 7 | `protocolo` | Protocolo de estabilização | Ficha na bancada do laboratório | Informação |
+| 7 | `camara` | Estabilizar a câmara | Frequência 7, Intensidade 3, Fase 9 | Libera a sala final |
+| 8 | `revelacao` | Concluir a investigação | Tocar o núcleo de memória | Conclusão real |
+
+Sem adivinhação: cada código ou sequência aparece em um item do inventário ou no cenário. Fora de ordem não há bloqueio permanente: o painel do gerador abre sem a bobina, mas fica desabilitado e informa a peça que falta. A porta do subterrâneo informa se falta energia ou o medalhão. As portas lacradas dizem onde fica a liberação. Nenhum item é consumido.
+
+### Conclusão e interface
+
+- O núcleo de memória congela o cronômetro, pausa os controles e mostra a tela de conclusão: enigmas concluídos, pistas usadas, penalidade, tempo real e tempo final, com **Nova investigação** e **Voltar ao menu**.
+- O HUD mostra `Capítulo N · objetivo · H: pistas`. Também há avisos para acesso bloqueado, enigma concluído e energia restaurada.
+- `#painel-enigma` é um painel genérico (texto ou seletores) no estilo do cofre. `#aviso-narrativo` exibe as mensagens narrativas.
+- **Nova investigação** reinicia trancas, energia, itens escondidos, lençóis dos retratos, portas e enigmas.
+
+### Narrativa provisória (para revisão)
+
+Estes elementos são escolhas provisórias, documentadas para aprovação:
+
+- **Projeto Mnemosine:** organização que, a partir de 23 de outubro, conduziu no subterrâneo experimentos para apagar e reescrever memórias dos moradores.
+- **Alarico:** nome do patriarca citado no diário.
+- **Lete:** o rio do esquecimento, usado na palavra do compartimento e no medalhão.
+- Texto final: “os moradores não desapareceram da mansão — tiveram suas memórias apagadas e reescritas…”.
+- Códigos: 2310 (cofre particular), LETE (compartimento), MNEMOSINE (terminal), 7-3-9 (câmara), Lua-Chave-Olho-Ampulheta (gerador).
+
+### Desempenho dos níveis novos
+
+Os níveis reutilizam os sistemas existentes:
+
+- compactação de geometria estática por material (`compactarCenario`);
+- decoração separada da arquitetura e ocultada por distância (11/13 m, histerese);
+- materiais compartilhados e texturas PBR já carregadas, sem texturas novas;
+- iluminação com **duas** luzes pontuais sem sombra, reposicionadas nas âncoras mais próximas e ativas, filtradas pela altura da câmera. Intensidade zero, não `visible=false`: a contagem de luzes nos shaders não muda.
+
+Abaixo do térreo, o andar superior e os cômodos do térreo (exceto a cozinha) ficam ocultos. No sótão, o térreo fica oculto e do superior resta apenas o corredor.
+
+Medição rápida (Edge headless, Intel UHD integrada, Médio, 1280 × 720, câmera em movimento por 9 s em cada ponto): 60 FPS (limite do VSync), p95 de 16,9–17 ms e nenhum quadro acima de 50 ms em porão, sótão e subterrâneo. São 13–248 chamadas de desenho, contra 537 no hall. Os shaders dos níveis são preparados no carregamento: entrar nos três níveis não compila programas novos (108 antes e depois). O loop completo de regressão (`medir-partida.mjs`, Médio 720p) mediu 58,8 FPS e 1 travada, contra 58,2 FPS e 1 travada antes dos níveis.
+
+### Validação
+
+`node verificacoes/validar-niveis.mjs` executa a partida pela física real (`Fisica.mover`), pelas ações de interação e pelos formulários dos painéis. Resultado: **79/79** ([relatório](capturas/desempenho/validacao-niveis.json)). Ele cobre:
+
+- trancas iniciais e acesso e saída de cada nível pelas escadas e pelo túnel;
+- colisões das paredes, portas lacradas e guarda-corpo;
+- inventário;
+- gerador com respostas erradas e certas, corredor aceso automaticamente, demais cômodos apagados, interruptores habilitados e inspeção independente;
+- todos os enigmas com respostas erradas recusadas;
+- conclusão com cronômetro congelado;
+- reinício completo e ausência de erros de página.
+
+Regressão após os níveis: térreo 164/164, superior 154/154, perfis 121/121, resolução 22/22 e 720 raios sem divergência. O teste do superior passou a contar nove áreas de bloqueio no piso 3,64 m (oito cômodos + trava da escada do sótão).
+
+### Arquivos
+
+Novos:
+
+- `scripts/mansao/niveis/construtor.js`: salas, materiais, luzes e interações.
+- `scripts/mansao/niveis/porao.js`, `sotao.js`, `subterraneo.js` e `niveis.js`.
+- `scripts/sistemas/progressao.js`: painel de enigma, avisos e conclusão.
+- `verificacoes/validar-niveis.mjs`.
+
+Alterados:
+
+- `scripts/motor/fisica.js`: rampas em x, vãos no piso e níveis abaixo de zero.
+- `scripts/motor/motor-jogo.js`.
+- `scripts/sistemas/energia.js`, `acessos.js`, `enigmas.js` e `interacao.js`.
+- `scripts/mansao/gerenciador-mansao.js`.
+- `scripts/mansao/terreo/cenografia.js` (`caixaComVao`) e `planta.js` (vão da cozinha).
+- `scripts/mansao/superior/arquitetura.js` (vão e alçapão), `andar-superior.js` e `iluminacao.js`.
+- `estilos/global.css` e `verificacoes/validar-mansao.mjs`.
+
+### Limitações desta etapa
+
+- Cenografia procedural e mais simples que as referências.
+- A escada do sótão é íngreme (cerca de 48°) para não bloquear a passagem ao lado da porta da sala de costura.
+- O salvamento em `localStorage` (opcional) não foi implementado.
+- Não houve teste manual com mouse nem com headset.
+- A narrativa é provisória.
 
 <!-- DESEMPENHO-CONTINUACAO -->
 ## Desempenho — otimização (07/12/2026)
 
-Estado: **etapa de otimização concluída e validada** no hardware de teste abaixo. As alterações estão na working tree da `develop` (base `480d3fa`), **sem commit**. Acompanhamento detalhado e próximo passo: [ACOMPANHAMENTO.md](ACOMPANHAMENTO.md).
+Estado: **etapa de otimização concluída e validada** no hardware de teste abaixo. As alterações foram registradas na `develop` no commit `06ce75e` e publicadas no GitHub. Acompanhamento detalhado e próximo passo: [ACOMPANHAMENTO.md](ACOMPANHAMENTO.md).
 
 ### O que foi otimizado
 
@@ -267,7 +380,7 @@ node verificacoes/relatar-desempenho.mjs
 - O carregamento prepara a mansão inteira antes de liberar o jogo (cerca de 9–28 s nesta máquina, dependendo do cache); não há carregamento progressivo.
 - Modelos e texturas não foram simplificados nem recomprimidos; não há LOD de GLB.
 
-### Arquivos alterados (working tree, sem commit)
+### Arquivos alterados (commit 06ce75e)
 
 - `README.md`
 - `index.html`
